@@ -1,5 +1,5 @@
 --============================================================
---  farfar hub v6.1  |  Blox Fruits  |  Quantum Onyx Next UI
+-- farfar hub v6.3 | Blox Fruits | Complete Build
 --============================================================
 
 local Players         = game:GetService("Players")
@@ -12,7 +12,7 @@ local TeleportService = game:GetService("TeleportService")
 local VirtualUser     = game:GetService("VirtualUser")
 local CoreGui         = game:GetService("CoreGui")
 
-local LP       = Players.LocalPlayer
+local LP = Players.LocalPlayer
 local Executor = (gethui and gethui()) or CoreGui
 
 local C = {
@@ -26,30 +26,28 @@ local C = {
 
 local Config = {
     Toggles = {},
-    Inputs  = { WebhookURL = "", DataLogURL = "", DiscordID = "" },
+    Inputs = { WebhookURL = "", DataLogURL = "", DiscordID = "" },
     Controls = {
-        FarmDistance = 5000, BringRadius = 400, TweenSpeed = 300,
-        SafeModeHP = 30, ShootAmount = 1, MobHealth = 32,
-        SetAzureEmber = 25, WalkSpeed = 202, JumpPower = 187,
-        DataLogInterval = 6, CraftAmount = 1, FastAttackM1 = 0.05,
+        FarmDistance = 5000, BringRadius = 400, TweenSpeed = 300, SafeModeHP = 30,
+        ShootAmount = 1, MobHealth = 32, SetAzureEmber = 25, WalkSpeed = 202,
+        JumpPower = 187, DataLogInterval = 6, CraftAmount = 1, FastAttackM1 = 0.05,
         StopAmount = 99, AutoRollDelay = 2,
     },
     Dropdowns = {
-        Weapon = "Melee", FarmMethod = "Nearest",
-        DragonstormMode = "Single Damage", SelectSkill = "Blox Fruit, Gun",
-        SelectSkillZ = "Blox Fruit Skills Z", SelectMeleeZ = "Melee Skills Z",
-        SelectSwordZ = "Sword Skills Z", SelectGunZ = "Gun Skills Z, X",
-        SelectChestRange = "All Islands", SelectChestType = "Any",
-        SelectMaterial = "Dragon Scale", SelectMobs = "Baking Staff",
-        SelectIsland = "Cake Land", SelectNpc = "Angler",
-        SelectLegendaryHaki = "Winter Sky", SelectBerry = "Any",
-        SelectBoss = "Soul Reaper", SelectMelee = "Black Leg",
-        Abilities = "Geppo", GunList = "Slingshot",
+        Weapon = "Melee", FarmMethod = "Nearest", DragonstormMode = "Single Damage",
+        SelectSkill = "Blox Fruit, Gun", SelectSkillZ = "Blox Fruit Skills Z",
+        SelectMeleeZ = "Melee Skills Z", SelectSwordZ = "Sword Skills Z",
+        SelectGunZ = "Gun Skills Z, X", SelectChestRange = "All Islands",
+        SelectChestType = "Any", SelectMaterial = "Dragon Scale",
+        SelectMobs = "Baking Staff", SelectIsland = "Cake Land",
+        SelectNpc = "Angler", SelectLegendaryHaki = "Winter Sky",
+        SelectBerry = "Any", SelectBoss = "Soul Reaper",
+        SelectMelee = "Black Leg", Abilities = "Geppo", GunList = "Slingshot",
         Accessories = "Black Cape", SelectFruitBuy = "Buddha-Buddha",
         SelectScroll = "Common Scroll", FishingRod = "Shark Rod",
-        Baits = "Basic Bait", ReelMethod = "Bypass",
-        SelectBoat = "Beast Hunter", SelectZone = "Level 6",
-        SeaEventTargets = "Sea Beast", SelectOwnedBoat = "My Boat",
+        Baits = "Basic Bait", ReelMethod = "Bypass", SelectBoat = "Beast Hunter",
+        SelectZone = "Level 6", SeaEventTargets = "Sea Beast",
+        SelectOwnedBoat = "My Boat",
     },
 }
 
@@ -60,8 +58,7 @@ end
 
 for _, k in ipairs({
     "RemoveFog","RemoveFastAttackAnimation","AutoAttackGun","Attackmobs",
-    "AttackSets","IncludeInventory","PingonMirage","PingonMythicalFruit",
-    "AutoSave",
+    "AttackSets","IncludeInventory","PingonMirage","PingonMythicalFruit","AutoSave",
 }) do Config.Toggles[k] = true end
 
 local Connections, ESPObjects = {}, {}
@@ -70,7 +67,6 @@ local StartTime = tick()
 local ActiveList = {}
 local ScreenGui
 
-local function addConn(c) table.insert(Connections, c) end
 local function cleanupAll()
     for _, c in ipairs(Connections) do
         pcall(function() if typeof(c) == "RBXScriptConnection" then c:Disconnect() end end)
@@ -89,8 +85,8 @@ end
 
 local function commF(...)
     local ok, res = pcall(function()
-        local remotes = RS:FindFirstChild("Remotes")
-        local rem = remotes and remotes:FindFirstChild("CommF_")
+        local r = RS:FindFirstChild("Remotes")
+        local rem = r and r:FindFirstChild("CommF_")
         if rem then return rem:InvokeServer(...) end
     end)
     return ok and res
@@ -99,14 +95,14 @@ end
 local function notify(msg)
     if not ScreenGui then return end
     local n = Instance.new("TextLabel")
-    n.Size = UDim2.new(0,340,0,42)
-    n.Position = UDim2.new(0.5,-170,0.025,0)
+    n.Size = UDim2.new(0, 340, 0, 42)
+    n.Position = UDim2.new(0.5, -170, 0.025, 0)
     n.BackgroundColor3 = C.cardHi
     n.Text = msg; n.TextColor3 = C.text
     n.Font = Enum.Font.GothamMedium; n.TextSize = 14
     n.BorderSizePixel = 0; n.ZIndex = 90; n.Parent = ScreenGui
-    local cr = Instance.new("UICorner", n); cr.CornerRadius = UDim.new(0,10)
-    local st = Instance.new("UIStroke", n); st.Color = C.accent; st.Thickness = 1
+    local cr = Instance.new("UICorner"); cr.CornerRadius = UDim.new(0,10); cr.Parent = n
+    local st = Instance.new("UIStroke"); st.Color = C.accent; st.Thickness = 1; st.Parent = n
     task.delay(2.5, function() if n then n:Destroy() end end)
 end
 
@@ -173,12 +169,9 @@ local function applyXray(enabled)
         for _, d in ipairs(workspace:GetDescendants()) do
             if d:IsA("BasePart") and not (char and d:IsDescendantOf(char)) then
                 if enabled then
-                    if d.Transparency == 0 then
-                        d:SetAttribute("farfar_orig", 0); d.Transparency = 0.72
-                    end
+                    if d.Transparency == 0 then d:SetAttribute("farfar_orig",0); d.Transparency = 0.72 end
                 elseif d:GetAttribute("farfar_orig") ~= nil then
-                    d.Transparency = d:GetAttribute("farfar_orig")
-                    d:SetAttribute("farfar_orig", nil)
+                    d.Transparency = d:GetAttribute("farfar_orig"); d:SetAttribute("farfar_orig", nil)
                 end
             end
         end
@@ -198,13 +191,10 @@ local function applyOverlay(color, enabled)
         local f = ScreenGui:FindFirstChild("farfar_overlay")
         if enabled then
             if not f then
-                f = Instance.new("Frame")
-                f.Name = "farfar_overlay"; f.Size = UDim2.new(1,0,1,0)
-                f.BackgroundColor3 = color; f.BorderSizePixel = 0
-                f.ZIndex = 10; f.Parent = ScreenGui
-            else
-                f.BackgroundColor3 = color; f.Visible = true
-            end
+                f = Instance.new("Frame"); f.Name = "farfar_overlay"
+                f.Size = UDim2.new(1,0,1,0); f.BackgroundColor3 = color
+                f.BorderSizePixel = 0; f.ZIndex = 10; f.Parent = ScreenGui
+            else f.BackgroundColor3 = color; f.Visible = true end
         elseif f then f.Visible = false end
     end)
 end
@@ -223,7 +213,7 @@ local function joinTeam(team) commF("SetTeam", team); notify("Requested team: " 
 
 local function redeemAllCodes()
     for _, code in ipairs({"Sub2UncleKizaru","FREESTATRESET","Refund","TheGreatAce","Axiore","BluxFruits","NEWUPDATE","KITSUNA","DRAGON"}) do
-        commF("Redeem", code); task.wait(0.25)
+        commF("Redeem", code); task.wait(0.2)
     end
     notify("Redeemed code list")
 end
@@ -237,27 +227,6 @@ local function forceFpsBoost()
     notify("FPS boost forced")
 end
 
-local function buyMelee()
-    local map = { ["Black Leg"]="BlackLeg", ["Electro"]="Electro", ["Fishman Karate"]="FishmanKarate", ["Superhuman"]="Superhuman", ["Death Step"]="DeathStep", ["Sharkman Karate"]="SharkmanKarate", ["Electric Claw"]="ElectricClaw", ["Dragon Talon"]="DragonTalon", ["Godhuman"]="Godhuman" }
-    local name = Config.Dropdowns.SelectMelee or "Black Leg"
-    commF("Buy", map[name] or name); notify("Requested melee: " .. name)
-end
-
-local function buyAbility()
-    local name = Config.Dropdowns.Abilities or "Geppo"
-    commF("Buy", name:gsub("%s","")); notify("Requested ability: " .. name)
-end
-
-local function buyGun()
-    local name = Config.Dropdowns.GunList or "Slingshot"
-    commF("Buy", name:gsub("%s","")); notify("Requested gun: " .. name)
-end
-
-local function buyAccessory()
-    local name = Config.Dropdowns.Accessories or "Black Cape"
-    commF("Buy", name:gsub("%s","")); notify("Requested accessory: " .. name)
-end
-
 local function buyFruit()
     local name = Config.Dropdowns.SelectFruitBuy or "Buddha-Buddha"
     commF("BuyFruit", name); notify("Requested fruit: " .. name)
@@ -266,7 +235,7 @@ end
 local function buyScroll()
     local name = Config.Dropdowns.SelectScroll or "Common Scroll"
     local amt = Config.Controls.CraftAmount or 1
-    commF("Blacksmith", "Craft", name, amt); notify("Crafted: " .. name .. " x" .. tostring(amt))
+    commF("Blacksmith","Craft", name, amt); notify("Crafted: " .. name .. " x" .. tostring(amt))
 end
 
 local function travelIsland()
@@ -286,7 +255,8 @@ local MYTHICAL = {"Dragon","Leopard","Kitsune","Dough","Venom","Control","Shadow
 local function getFruitStockList()
     local stock = {}
     pcall(function()
-        local rem = RS:FindFirstChild("Remotes") and RS.Remotes:FindFirstChild("CommF_")
+        local r = RS:FindFirstChild("Remotes")
+        local rem = r and r:FindFirstChild("CommF_")
         if rem then
             local res = rem:InvokeServer("GetFruits")
             if type(res) == "table" then
@@ -303,7 +273,8 @@ end
 local function getRollCooldown()
     local cd = 0
     pcall(function()
-        local rem = RS:FindFirstChild("Remotes") and RS.Remotes:FindFirstChild("CommF_")
+        local r = RS:FindFirstChild("Remotes")
+        local rem = r and r:FindFirstChild("CommF_")
         if rem then
             local res = rem:InvokeServer("getroll")
             if type(res) == "number" then cd = res end
@@ -356,7 +327,10 @@ local function findNearestMob(maxDist, filterName)
         if m:IsA("Humanoid") and m.Parent ~= LP.Character then
             local p = m.Parent
             if p and p:IsA("Model") then
-                local okName = not filterName or filterName == "" or string.find(string.lower(p.Name), string.lower(filterName), 1, true)
+                local okName = true
+                if filterName and filterName ~= "" then
+                    okName = string.find(string.lower(p.Name), string.lower(filterName), 1, true) ~= nil
+                end
                 if okName then
                     local root = p:FindFirstChild("HumanoidRootPart")
                     if root then
@@ -455,11 +429,14 @@ local function seaEventTick()
         local v = findNearestByName(dist, "Volcano")
         if v then hrp.CFrame = v.Position + Vector3.new(0,4,0); attackTick() end
     end
-    for _, pair in ipairs({{"AutoFindKitsuneIsland","Kitsune"},{"AutoCollectShrines","Shrine"},{"AutoFindMirageIsland","Mirage"}}) do
-        if T(pair[1]) then
-            local o = findNearestByName(dist, pair[2])
-            if o then hrp.CFrame = o.Position + Vector3.new(0,4,0) end
-        end
+    if T("AutoFindKitsuneIsland") then
+        local o = findNearestByName(dist, "Kitsune"); if o then hrp.CFrame = o.Position + Vector3.new(0,4,0) end
+    end
+    if T("AutoCollectShrines") then
+        local o = findNearestByName(dist, "Shrine"); if o then hrp.CFrame = o.Position + Vector3.new(0,4,0) end
+    end
+    if T("AutoFindMirageIsland") then
+        local o = findNearestByName(dist, "Mirage"); if o then hrp.CFrame = o.Position + Vector3.new(0,4,0) end
     end
 end
 
@@ -469,8 +446,13 @@ local function newInstance(class, props, parent)
     if parent then inst.Parent = parent end
     return inst
 end
-local function corner(parent, r) return newInstance("UICorner", {CornerRadius = UDim.new(0, r or 8)}, parent) end
-local function stroke(parent, col, th) return newInstance("UIStroke", {Color = col or C.border, Thickness = th or 1, ApplyStrokeMode = Enum.ApplyStrokeMode.Border}, parent) end
+local function corner(parent, r)
+    local c = Instance.new("UICorner"); c.CornerRadius = UDim.new(0, r or 8); c.Parent = parent; return c
+end
+local function stroke(parent, col, th)
+    local s = Instance.new("UIStroke"); s.Color = col or C.border; s.Thickness = th or 1
+    s.ApplyStrokeMode = Enum.ApplyStrokeMode.Border; s.Parent = parent; return s
+end
 
 local function makeColumn(parent, side)
     local sf = newInstance("ScrollingFrame", {
@@ -482,25 +464,49 @@ local function makeColumn(parent, side)
     local col = { sf = sf, y = 4 }
 
     function col.addCard(h)
-        local card = newInstance("Frame", { Size = UDim2.new(1,-8,0,h), Position = UDim2.new(0,4,0,col.y), BackgroundColor3 = C.card, BorderSizePixel = 0, Parent = sf }, sf)
+        local card = newInstance("Frame", {
+            Size = UDim2.new(1,-8,0,h), Position = UDim2.new(0,4,0,col.y),
+            BackgroundColor3 = C.card, BorderSizePixel = 0, Parent = sf,
+        }, sf)
         corner(card, 10); stroke(card, C.border, 1)
         col.y = col.y + h + 6; sf.CanvasSize = UDim2.new(0,0,0,col.y); return card
     end
 
     function col.section(title)
-        local f = newInstance("Frame", { Size = UDim2.new(1,-8,0,30), Position = UDim2.new(0,4,0,col.y), BackgroundTransparency = 1, Parent = sf }, sf)
-        local dot = newInstance("Frame", { Size = UDim2.new(0,8,0,8), Position = UDim2.new(0,6,0.5,-4), BackgroundColor3 = C.accent, BorderSizePixel = 0, Parent = f }, f)
+        local f = newInstance("Frame", {
+            Size = UDim2.new(1,-8,0,30), Position = UDim2.new(0,4,0,col.y),
+            BackgroundTransparency = 1, Parent = sf,
+        }, sf)
+        local dot = newInstance("Frame", {
+            Size = UDim2.new(0,8,0,8), Position = UDim2.new(0,6,0.5,-4),
+            BackgroundColor3 = C.accent, BorderSizePixel = 0, Parent = f,
+        }, f)
         corner(dot, 4)
-        newInstance("TextLabel", { Size = UDim2.new(1,-30,1,0), Position = UDim2.new(0,22,0,0), BackgroundTransparency = 1, Text = title, TextColor3 = C.text, Font = Enum.Font.GothamBold, TextSize = 13, TextXAlignment = Enum.TextXAlignment.Left, Parent = f }, f)
+        newInstance("TextLabel", {
+            Size = UDim2.new(1,-30,1,0), Position = UDim2.new(0,22,0,0),
+            BackgroundTransparency = 1, Text = title, TextColor3 = C.text,
+            Font = Enum.Font.GothamBold, TextSize = 13, TextXAlignment = Enum.TextXAlignment.Left, Parent = f,
+        }, f)
         col.y = col.y + 34; sf.CanvasSize = UDim2.new(0,0,0,col.y)
     end
 
     function col.toggle(label, key, cb)
         local card = col.addCard(46)
-        newInstance("TextLabel", { Size = UDim2.new(1,-60,1,0), Position = UDim2.new(0,12,0,0), BackgroundTransparency = 1, Text = label, TextColor3 = C.text, Font = Enum.Font.Gotham, TextSize = 12, TextXAlignment = Enum.TextXAlignment.Left, TextWrapped = true, Parent = card }, card)
-        local btn = newInstance("TextButton", { Size = UDim2.new(0,42,0,22), Position = UDim2.new(1,-52,0.5,-11), BackgroundColor3 = C.off, BorderSizePixel = 0, Text = "", Parent = card }, card)
+        newInstance("TextLabel", {
+            Size = UDim2.new(1,-60,1,0), Position = UDim2.new(0,12,0,0),
+            BackgroundTransparency = 1, Text = label, TextColor3 = C.text,
+            Font = Enum.Font.Gotham, TextSize = 12, TextXAlignment = Enum.TextXAlignment.Left,
+            TextWrapped = true, Parent = card,
+        }, card)
+        local btn = newInstance("TextButton", {
+            Size = UDim2.new(0,42,0,22), Position = UDim2.new(1,-52,0.5,-11),
+            BackgroundColor3 = C.off, BorderSizePixel = 0, Text = "", Parent = card,
+        }, card)
         corner(btn, 11)
-        local knob = newInstance("Frame", { Size = UDim2.new(0,18,0,18), Position = UDim2.new(0,2,0.5,-9), BackgroundColor3 = C.knob, BorderSizePixel = 0, Parent = btn }, btn)
+        local knob = newInstance("Frame", {
+            Size = UDim2.new(0,18,0,18), Position = UDim2.new(0,2,0.5,-9),
+            BackgroundColor3 = C.knob, BorderSizePixel = 0, Parent = btn,
+        }, btn)
         corner(knob, 9)
         local state = T(key)
         local function render()
@@ -516,19 +522,41 @@ local function makeColumn(parent, side)
 
     function col.button(label, cb)
         local card = col.addCard(46)
-        newInstance("TextLabel", { Size = UDim2.new(1,-40,1,0), Position = UDim2.new(0,12,0,0), BackgroundTransparency = 1, Text = label, TextColor3 = C.text, Font = Enum.Font.Gotham, TextSize = 12, TextXAlignment = Enum.TextXAlignment.Left, Parent = card }, card)
-        newInstance("TextLabel", { Size = UDim2.new(0,24,1,0), Position = UDim2.new(1,-30,0,0), BackgroundTransparency = 1, Text = ">", TextColor3 = C.accent, Font = Enum.Font.GothamBold, TextSize = 15, Parent = card }, card)
+        newInstance("TextLabel", {
+            Size = UDim2.new(1,-40,1,0), Position = UDim2.new(0,12,0,0),
+            BackgroundTransparency = 1, Text = label, TextColor3 = C.text,
+            Font = Enum.Font.Gotham, TextSize = 12, TextXAlignment = Enum.TextXAlignment.Left, Parent = card,
+        }, card)
+        newInstance("TextLabel", {
+            Size = UDim2.new(0,24,1,0), Position = UDim2.new(1,-30,0,0),
+            BackgroundTransparency = 1, Text = ">", TextColor3 = C.accent,
+            Font = Enum.Font.GothamBold, TextSize = 15, Parent = card,
+        }, card)
         local btn = newInstance("TextButton", { Size = UDim2.new(1,0,1,0), BackgroundTransparency = 1, Text = "", Parent = card }, card)
         btn.MouseButton1Click:Connect(function() if cb then pcall(cb) end end)
     end
 
     function col.slider(label, key, min, max, def, cb)
         local card = col.addCard(78)
-        newInstance("TextLabel", { Size = UDim2.new(0.6,-12,0,18), Position = UDim2.new(0,12,0,8), BackgroundTransparency = 1, Text = label, TextColor3 = C.text, Font = Enum.Font.Gotham, TextSize = 12, TextXAlignment = Enum.TextXAlignment.Left, Parent = card }, card)
-        local valBox = newInstance("Frame", { Size = UDim2.new(0,52,0,24), Position = UDim2.new(1,-62,0,6), BackgroundColor3 = C.bar, BorderSizePixel = 0, Parent = card }, card)
+        newInstance("TextLabel", {
+            Size = UDim2.new(0.6,-12,0,18), Position = UDim2.new(0,12,0,8),
+            BackgroundTransparency = 1, Text = label, TextColor3 = C.text,
+            Font = Enum.Font.Gotham, TextSize = 12, TextXAlignment = Enum.TextXAlignment.Left, Parent = card,
+        }, card)
+        local valBox = newInstance("Frame", {
+            Size = UDim2.new(0,52,0,24), Position = UDim2.new(1,-62,0,6),
+            BackgroundColor3 = C.bar, BorderSizePixel = 0, Parent = card,
+        }, card)
         corner(valBox, 6)
-        local valLabel = newInstance("TextLabel", { Size = UDim2.new(1,0,1,0), BackgroundTransparency = 1, Text = tostring(Config.Controls[key] or def), TextColor3 = C.accent, Font = Enum.Font.GothamBold, TextSize = 12, Parent = valBox }, valBox)
-        local bar = newInstance("Frame", { Size = UDim2.new(1,-24,0,8), Position = UDim2.new(0,12,0,54), BackgroundColor3 = C.off, BorderSizePixel = 0, Parent = card }, card)
+        local valLabel = newInstance("TextLabel", {
+            Size = UDim2.new(1,0,1,0), BackgroundTransparency = 1,
+            Text = tostring(Config.Controls[key] or def), TextColor3 = C.accent,
+            Font = Enum.Font.GothamBold, TextSize = 12, Parent = valBox,
+        }, valBox)
+        local bar = newInstance("Frame", {
+            Size = UDim2.new(1,-24,0,8), Position = UDim2.new(0,12,0,54),
+            BackgroundColor3 = C.off, BorderSizePixel = 0, Parent = card,
+        }, card)
         corner(bar, 4)
         local fill = newInstance("Frame", { Size = UDim2.new(0.5,0,1,0), BackgroundColor3 = C.accent, BorderSizePixel = 0, Parent = bar }, bar)
         corner(fill, 4)
@@ -536,7 +564,7 @@ local function makeColumn(parent, side)
         corner(knob, 7)
         local cur = Config.Controls[key] or def or min
         local function render()
-            local t = math.clamp((cur - min) / (max - min), 0, 1)
+            local t = math.clamp((cur - min)/(max - min), 0, 1)
             fill.Size = UDim2.new(t,0,1,0); knob.Position = UDim2.new(t,-7,0.5,-7)
             valLabel.Text = tostring(cur); Config.Controls[key] = cur
         end
@@ -545,8 +573,8 @@ local function makeColumn(parent, side)
             if input.UserInputType ~= Enum.UserInputType.MouseButton1 then return end
             local function update(x)
                 local abs, w = bar.AbsolutePosition.X, bar.AbsoluteSize.X
-                local t = math.clamp((x - abs) / w, 0, 1)
-                cur = math.floor(min + t * (max - min) + 0.5); render(); if cb then pcall(cb, cur) end
+                local t = math.clamp((x - abs)/w, 0, 1)
+                cur = math.floor(min + t*(max - min) + 0.5); render(); if cb then pcall(cb, cur) end
             end
             update(input.Position.X)
             local m, e
@@ -557,12 +585,30 @@ local function makeColumn(parent, side)
 
     function col.input(label, key, placeholder, cb)
         local card = col.addCard(102)
-        newInstance("TextLabel", { Size = UDim2.new(1,-24,0,18), Position = UDim2.new(0,12,0,8), BackgroundTransparency = 1, Text = label, TextColor3 = C.text, Font = Enum.Font.Gotham, TextSize = 12, TextXAlignment = Enum.TextXAlignment.Left, Parent = card }, card)
-        local box = newInstance("TextBox", { Size = UDim2.new(1,-24,0,32), Position = UDim2.new(0,12,0,30), BackgroundColor3 = C.bar, BorderSizePixel = 0, Text = Config.Inputs[key] or "", PlaceholderText = placeholder or label, PlaceholderColor3 = C.sub, TextColor3 = C.text, Font = Enum.Font.Gotham, TextSize = 12, TextXAlignment = Enum.TextXAlignment.Left, ClearTextOnFocus = false, Parent = card }, card)
+        newInstance("TextLabel", {
+            Size = UDim2.new(1,-24,0,18), Position = UDim2.new(0,12,0,8),
+            BackgroundTransparency = 1, Text = label, TextColor3 = C.text,
+            Font = Enum.Font.Gotham, TextSize = 12, TextXAlignment = Enum.TextXAlignment.Left, Parent = card,
+        }, card)
+        local box = newInstance("TextBox", {
+            Size = UDim2.new(1,-24,0,32), Position = UDim2.new(0,12,0,30),
+            BackgroundColor3 = C.bar, BorderSizePixel = 0, Text = Config.Inputs[key] or "",
+            PlaceholderText = placeholder or label, PlaceholderColor3 = C.sub,
+            TextColor3 = C.text, Font = Enum.Font.Gotham, TextSize = 12,
+            TextXAlignment = Enum.TextXAlignment.Left, ClearTextOnFocus = false, Parent = card,
+        }, card)
         corner(box, 8)
-        local clearBtn = newInstance("TextButton", { Size = UDim2.new(0,56,0,26), Position = UDim2.new(1,-126,0,68), BackgroundColor3 = C.bar, BorderSizePixel = 0, Text = "Clear", TextColor3 = C.text, Font = Enum.Font.GothamMedium, TextSize = 12, Parent = card }, card)
+        local clearBtn = newInstance("TextButton", {
+            Size = UDim2.new(0,56,0,26), Position = UDim2.new(1,-126,0,68),
+            BackgroundColor3 = C.bar, BorderSizePixel = 0, Text = "Clear",
+            TextColor3 = C.text, Font = Enum.Font.GothamMedium, TextSize = 12, Parent = card,
+        }, card)
         corner(clearBtn, 8); stroke(clearBtn, C.border, 1)
-        local confirmBtn = newInstance("TextButton", { Size = UDim2.new(0,64,0,26), Position = UDim2.new(1,-66,0,68), BackgroundColor3 = C.accent, BorderSizePixel = 0, Text = "Confirm", TextColor3 = C.darkInk, Font = Enum.Font.GothamBold, TextSize = 12, Parent = card }, card)
+        local confirmBtn = newInstance("TextButton", {
+            Size = UDim2.new(0,64,0,26), Position = UDim2.new(1,-66,0,68),
+            BackgroundColor3 = C.accent, BorderSizePixel = 0, Text = "Confirm",
+            TextColor3 = C.darkInk, Font = Enum.Font.GothamBold, TextSize = 12, Parent = card,
+        }, card)
         corner(confirmBtn, 8)
         clearBtn.MouseButton1Click:Connect(function() box.Text = ""; Config.Inputs[key] = ""; if cb then pcall(cb,"") end end)
         confirmBtn.MouseButton1Click:Connect(function() Config.Inputs[key] = box.Text; if cb then pcall(cb, box.Text) end end)
@@ -570,8 +616,16 @@ local function makeColumn(parent, side)
 
     function col.dropdown(label, key, options)
         local card = col.addCard(46)
-        newInstance("TextLabel", { Size = UDim2.new(0.55,0,1,0), Position = UDim2.new(0,12,0,0), BackgroundTransparency = 1, Text = label, TextColor3 = C.text, Font = Enum.Font.Gotham, TextSize = 12, TextXAlignment = Enum.TextXAlignment.Left, Parent = card }, card)
-        local box = newInstance("TextButton", { Size = UDim2.new(0.4,-12,0,28), Position = UDim2.new(0.6,0,0.5,-14), BackgroundColor3 = C.bar, BorderSizePixel = 0, Text = Config.Dropdowns[key] or options[1] or "", TextColor3 = C.accent, Font = Enum.Font.GothamBold, TextSize = 12, Parent = card }, card)
+        newInstance("TextLabel", {
+            Size = UDim2.new(0.55,0,1,0), Position = UDim2.new(0,12,0,0),
+            BackgroundTransparency = 1, Text = label, TextColor3 = C.text,
+            Font = Enum.Font.Gotham, TextSize = 12, TextXAlignment = Enum.TextXAlignment.Left, Parent = card,
+        }, card)
+        local box = newInstance("TextButton", {
+            Size = UDim2.new(0.4,-12,0,28), Position = UDim2.new(0.6,0,0.5,-14),
+            BackgroundColor3 = C.bar, BorderSizePixel = 0, Text = Config.Dropdowns[key] or options[1] or "",
+            TextColor3 = C.accent, Font = Enum.Font.GothamBold, TextSize = 12, Parent = card,
+        }, card)
         corner(box, 8)
         local idx = 1
         for i, o in ipairs(options) do if o == (Config.Dropdowns[key] or options[1]) then idx = i end end
@@ -659,9 +713,9 @@ local function buildGUI()
         while Running do
             frames = frames + 1; local now = tick()
             if now - lastFpsT >= 1 then
-                local fps = math.floor(frames / (now - lastFpsT)); frames = 0; lastFpsT = now
+                local fps = math.floor(frames/(now - lastFpsT)); frames = 0; lastFpsT = now
                 if fpsLbl then fpsLbl.Text = "FPS\n" .. tostring(fps) end
-                local ok, ping = pcall(function() return math.floor(LP:GetNetworkPing() * 1000) end)
+                local ok, ping = pcall(function() return math.floor(LP:GetNetworkPing()*1000) end)
                 if pingLbl then pingLbl.Text = "PING\n" .. tostring(ok and ping or 0) .. " ms" end
                 local elapsed = math.floor(tick() - StartTime)
                 if playLbl then playLbl.Text = "Playtime: " .. elapsed .. "s" end
@@ -691,14 +745,14 @@ local function buildGUI()
     fl.dropdown("Select Material", "SelectMaterial", {"Dragon Scale","Leather","Magma Ore","Fish Tail","Angel Wings","Ectoplasm"})
     fl.slider("Stop Amount", "StopAmount", 0, 500, 99)
     fl.section("Extra Farm")
-    for _, pair in ipairs({
+    for _, p in ipairs({
         {"Auto Dough King","AutoDoughKing"},{"Auto Krampus","AutoKrampus"},{"Auto Collect Presents","AutoCollectPresents"},
         {"Auto Store Presents","AutoStorePresents"},{"Auto Open Presents","AutoOpenPresents"},{"Auto Farm Gift Boxes","AutoFarmGiftBoxes"},
         {"Auto Farm Tree Elf","AutoFarmTreeElf"},{"Auto Summon Krampus","AutoSummonKrampus"},{"Auto Deliver Gifts","AutoDeliverGifts"},
         {"Auto Pray","AutoPray"},{"Auto Try Luck","AutoTryLuck"},{"Auto Katakuri","AutoKatakuri"},
         {"Ignore Katakuri attack players","IgnoreKatakuriAttack"},{"Auto Activate Observation Haki","AutoActivateObservation"},
         {"Auto Set Spawn Point","AutoSetSpawnPoint"},{"Walk in Water","WalkInWater"},
-    }) do fl.toggle(pair[1], pair[2]) end
+    }) do fl.toggle(p[1], p[2]) end
     fl.slider("Bring Radius", "BringRadius", 50, 1000, 400); fl.toggle("Start Bring", "StartBring")
     fl.toggle("Safe Mode", "SafeMode"); fl.slider("Safe Mode HP (%)", "SafeModeHP", 5, 100, 30); fl.slider("Tweening Speed", "TweenSpeed", 50, 1000, 300)
     fr.section("Quantum Attack")
@@ -721,48 +775,48 @@ local function buildGUI()
     local sub = tabFrame("Sub Farm")
     local sl = makeColumn(sub, "left"); local sr = makeColumn(sub, "right")
     sl.section("Chalice & Gear Farm")
-    for _, pair in ipairs({
+    for _, p in ipairs({
         {"Auto Get Tushita (Fully)","AutoGetTushitaFully"},{"Auto Get Tushita","AutoGetTushita"},{"Ignore Get Chalice's Choice","IgnoreGetChalice"},
         {"Auto Get CDK (Fully)","AutoGetCDK"},{"Auto Get TTK (Fully)","AutoGetTTK"},{"Auto Shark Anchor (Fully)","AutoSharkAnchor"},
         {"Auto Get SoulGuitar (Dragonfight)","AutoGetSoulGuitar"},{"Auto Open Chest Plate","AutoOpenChestPlate"},
         {"Auto Tyrant Farm Rip India","AutoTyrantFarmRipIndia"},{"Auto Kill Dough King","AutoKillDoughKing"},
         {"Auto Kill Rip Indra","AutoKillRipIndra"},{"Auto Pirate Raid","AutoPirateRaid"},
-    }) do sl.toggle(pair[1], pair[2]) end
+    }) do sl.toggle(p[1], p[2]) end
     sr.section("Other Farm")
-    for _, pair in ipairs({
+    for _, p in ipairs({
         {"Start Farm Observation","StartFarmObservation"},{"Auto Get Observation V2","AutoGetObservationV2"},
         {"Farm Observation Hopping","FarmObservationHopping"},{"Auto Dummy Training","AutoDummyTraining"},
-    }) do sr.toggle(pair[1], pair[2]) end
+    }) do sr.toggle(p[1], p[2]) end
 
     -- SEA EVENTS
     local sea = tabFrame("Sea Events")
     local seL = makeColumn(sea, "left"); local seR = makeColumn(sea, "right")
     seL.section("Sea Events")
-    for _, pair in ipairs({
+    for _, p in ipairs({
         {"Auto Kill Sea Beasts","AutoKillSeaBeast"},{"Auto Kill Leviathan","AutoKillLeviathan"},
         {"Auto Find Kitsune Island","AutoFindKitsuneIsland"},{"Auto Collect Shrines","AutoCollectShrines"},
         {"Auto Kill Lava Golem (Prehistoric)","AutoKillLavaGolem"},{"Auto Patch Volcano with Soul Guitar","AutoPatchVolcano"},
-    }) do seL.toggle(pair[1], pair[2]) end
+    }) do seL.toggle(p[1], p[2]) end
     seL.section("Kitsune & Mirage")
-    for _, pair in ipairs({
+    for _, p in ipairs({
         {"Auto Find Mirage Island","AutoFindMirageIsland"},{"Teleport to Mirage","TeleportToMirage"},
         {"Teleport to Shrine","TeleportToShrine"},{"Auto Collect Azure Embers","AutoCollectAzureEmbers"},
         {"Auto Kitsune Farm","AutoKitsuneFarm"},
-    }) do seL.toggle(pair[1], pair[2]) end
+    }) do seL.toggle(p[1], p[2]) end
     seL.slider("Set Azure Ember", "SetAzureEmber", 1, 100, 25); seL.toggle("Auto Trade Azure Ember", "AutoTradeAzureEmber")
     seR.section("Sea Farm Boat")
     seR.dropdown("Select Boat", "SelectBoat", {"Beast Hunter","Pirate Sloop","Flying Dutchman"})
     seR.dropdown("Select Zone", "SelectZone", {"Level 6","Level 4","Level 1"})
     seR.dropdown("Sea Event Targets", "SeaEventTargets", {"Sea Beast","Terror Shark","All"})
     seR.dropdown("Select Owned Boat", "SelectOwnedBoat", {"My Boat","Spawn New"})
-    for _, pair in ipairs({
+    for _, p in ipairs({
         {"Auto Farm Sea Events","AutoFarmSeaEvents"},{"Auto Buy New Boat When dies","AutoBuyNewBoatWhenDies"},
         {"Auto Repair Boat","AutoRepairBoat"},{"Auto Reset Character if boat destroyed","AutoResetCharacterIfBoatDestroyed"},
         {"Auto Dodge Terror Shark","AutoDodgeTerrorShark"},{"Auto Dodge Seabeast","AutoDodgeSeabeast"},
         {"Use M1 Fruit for Seabeasts","UseM1FruitForSeabeasts"},{"Remove Fast Attack Animation","RemoveFastAttackAnimation"},
         {"Attack Sets","AttackSets"},{"Auto Drive","AutoDrive"},{"Show Sail Route","ShowSailRoute"},
         {"Return Boat After 15K","ReturnBoatAfter15K"},
-    }) do seR.toggle(pair[1], pair[2]) end
+    }) do seR.toggle(p[1], p[2]) end
     seR.button("Buy New Boat", function() notify("Boat purchase requested") end)
     seR.section("Leviathan & Fishing")
     seR.button("Bribe", function() notify("Leviathan bribe sent") end)
@@ -784,10 +838,10 @@ local function buildGUI()
     local rollLbl = newInstance("TextLabel", { Size = UDim2.new(1,-24,0,20), Position = UDim2.new(0,12,0,60), BackgroundTransparency = 1, Text = "Fruit Roll: checking...", TextColor3 = C.sub, Font = Enum.Font.Gotham, TextSize = 12, TextXAlignment = Enum.TextXAlignment.Left, Parent = statusCard }, statusCard)
     local stockLbl = newInstance("TextLabel", { Size = UDim2.new(1,-24,0,34), Position = UDim2.new(0,12,0,86), BackgroundTransparency = 1, Text = "Live Fruit Stock: --", TextColor3 = C.sub, Font = Enum.Font.Gotham, TextSize = 11, TextWrapped = true, TextXAlignment = Enum.TextXAlignment.Left, TextYAlignment = Enum.TextYAlignment.Top, Parent = statusCard }, statusCard)
     pl.section("Player Utilities")
-    for _, pair in ipairs({
+    for _, p in ipairs({
         {"Auto Hop when 30mins","AutoHop30Min"},{"Auto Hop When Admin Joined","AutoHopWhenAdminJoined"},
         {"Auto Rejoin When Kicked","AutoRejoinWhenKicked"},{"Anti Afk","AntiAfk"},{"Safe Mode","SafeMode"},{"Walk in Water","WalkInWater"},
-    }) do pl.toggle(pair[1], pair[2]) end
+    }) do pl.toggle(p[1], p[2]) end
     pr.section("Player Clients")
     pr.toggle("Remove Observation Effect", "RemoveObservationEffect", function(v) if v then removeObservation() end end)
     pr.slider("Walk Speed", "WalkSpeed", 16, 500, 202, function(v) setWalkSpeed(v) end)
@@ -840,14 +894,13 @@ local function buildGUI()
     trL.dropdown("Select Npc", "SelectNpc", {"Angler","Santa","Blacksmith","Ability Expert","Boat Dealer","Fruit Dealer","Usopp"})
     trL.toggle("Start Traveling", "StartTravelingNpc", function(v) if v then travelNpc() end end)
     trR.section("Server Travel")
-    local joins = {
+    for _, j in ipairs({
         {"Join Mirage Server","mirage"},{"Join Near Full Moon Server","full moon"},{"Join Full Moon Server","moon"},
         {"Join Soul Reaper Boss Server","soul reaper"},{"Join Near Factory Server","factory"},{"Join Mythical Fruit Server","mythical"},
         {"Join Kitsune Island Server","kitsune"},{"Join Prehistoric Island Server","prehistoric"},{"Join Elite Hunter Server","elite"},
         {"Join 4 Hours Server","4"},{"Join Castle Raid Server","castle"},{"Join Legendary Haki Server","haki"},
         {"Join Berry Server","berry"},{"Join Fruit Server","fruit"},{"Join Raid Boss Server","boss"},{"Join Random Server",nil},
-    }
-    for _, j in ipairs(joins) do trR.button(j[1], function() hopServer(j[2]) end) end
+    }) do trR.button(j[1], function() hopServer(j[2]) end) end
     trR.section("Travel Settings")
     trR.dropdown("Select Legendary Haki", "SelectLegendaryHaki", {"Winter Sky","Pure Red","Pure Blue","Pure Green","Pure Yellow","Pure Purple"})
     trR.dropdown("Select Berry", "SelectBerry", {"Any","Blue Berry","Red Berry","Purple Berry"})
@@ -883,11 +936,11 @@ local function buildGUI()
         else sendWebhook(Config.Inputs.WebhookURL, { content = "farfar hub test webhook" }); notify("Test webhook sent") end
     end)
     wl.section("World & Fruit Events")
-    for _, pair in ipairs({
+    for _, p in ipairs({
         {"Send Webhook Prehistoric","SendWebhookPrehistoric"},{"Send Webhook Kitsune","SendWebhookKitsune"},
         {"Send Webhook Mirage","SendWebhookMirage"},{"Send Webhook Rolled Fruit","SendWebhookRolledFruit"},
         {"Send Webhook Store Fruit","SendWebhookStoreFruit"},
-    }) do wl.toggle(pair[1], pair[2]) end
+    }) do wl.toggle(p[1], p[2]) end
     wr.section("Data Log & Farm Tracker")
     wr.toggle("Enable Data Log Webhook", "EnableDataLogWebhook")
     wr.input("DataLog Webhook URL (Optional)", "DataLogURL", "DataLog Webhook URL (Optional)")
@@ -909,13 +962,13 @@ local function buildGUI()
     local tl = makeColumn(shop, "left"); local tr = makeColumn(shop, "right")
     tl.section("Selection Shop")
     tl.dropdown("Select Melee", "SelectMelee", {"Black Leg","Electro","Fishman Karate","Superhuman","Death Step","Sharkman Karate","Electric Claw","Dragon Talon","Godhuman"})
-    tl.toggle("Auto Buy Melee", "AutoBuyMelee", function(v) if v then buyMelee() end end)
+    tl.toggle("Auto Buy Melee", "AutoBuyMelee", function(v) if v then commF("Buy", Config.Dropdowns.SelectMelee); notify("Requested melee") end end)
     tl.dropdown("Abilities", "Abilities", {"Geppo","Flash Step","Skyjump","Water Walk","Instinct"})
-    tl.button("Buy Ability", function() buyAbility() end)
+    tl.button("Buy Ability", function() commF("Buy", Config.Dropdowns.Abilities); notify("Requested ability") end)
     tl.dropdown("Gun list", "GunList", {"Slingshot","Flintlock","Cannon","Musket","Crowbar","Soul Guitar","Skull Guitar","Bizarre Rifle","Kabucha"})
-    tl.button("Buy Gun", function() buyGun() end)
+    tl.button("Buy Gun", function() commF("Buy", Config.Dropdowns.GunList); notify("Requested gun") end)
     tl.dropdown("Accessories", "Accessories", {"Black Cape","White Cape","Ghoul","Cyborg","Hunter Cape"})
-    tl.button("Buy Accessory", function() buyAccessory() end)
+    tl.button("Buy Accessory", function() commF("Buy", Config.Dropdowns.Accessories); notify("Requested accessory") end)
     tl.section("Item Shop")
     tl.toggle("Buy Haki Color", "BuyHakiColor", function(v) if v then commF("HakiColor","Buy"); notify("Requested Haki color") end end)
     tl.toggle("Buy Legendary Sword", "BuyLegendarySword", function(v) if v then commF("LegendarySword","Buy"); notify("Requested Legendary Sword") end end)
@@ -971,7 +1024,7 @@ task.spawn(function() while Running do pcall(seaEventTick); task.wait(0.3) end e
 task.spawn(function()
     while Running do
         if T("AutoRollFruit") then
-            local cd = getRollCooldown(); if cd <= 0 then commF("Cousin", "Buy") end
+            local cd = getRollCooldown(); if cd <= 0 then commF("Cousin","Buy") end
         end
         if T("AutoTpSpawnedFruit") then local f = findSpawnedFruit(); if f then tpTo(f) end end
         task.wait(Config.Controls.AutoRollDelay or 2)
@@ -1013,7 +1066,6 @@ task.spawn(function()
         end
     end
 end)
-
 Players.PlayerRemoving:Connect(function(plr)
     if plr == LP and T("AutoRejoinWhenKicked") then task.wait(2); pcall(function() TeleportService:Teleport(game.PlaceId, LP) end) end
 end)
@@ -1027,4 +1079,4 @@ if getgenv then
     end
 end
 
-notify("farfar hub loaded — v6.1")
+notify("farfar hub loaded — v6.3")
