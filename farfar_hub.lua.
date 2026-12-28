@@ -1,5 +1,5 @@
 --============================================================
--- farfar hub v6.3 | Blox Fruits | Complete Build
+--  farfar hub v8.0  |  Blox Fruits  |  Quantum Onyx JSON Synced
 --============================================================
 
 local Players         = game:GetService("Players")
@@ -12,59 +12,87 @@ local TeleportService = game:GetService("TeleportService")
 local VirtualUser     = game:GetService("VirtualUser")
 local CoreGui         = game:GetService("CoreGui")
 
-local LP = Players.LocalPlayer
+local LP       = Players.LocalPlayer
 local Executor = (gethui and gethui()) or CoreGui
 
 local C = {
-    bg = Color3.fromRGB(10,24,18), bar = Color3.fromRGB(14,34,26),
-    card = Color3.fromRGB(18,42,32), cardHi = Color3.fromRGB(24,54,40),
-    border = Color3.fromRGB(32,76,58), accent = Color3.fromRGB(36,214,140),
-    text = Color3.fromRGB(235,246,240), sub = Color3.fromRGB(150,190,170),
-    off = Color3.fromRGB(52,76,66), knob = Color3.fromRGB(246,252,249),
-    darkInk = Color3.fromRGB(6,22,15), yellow = Color3.fromRGB(245,200,80),
+    bg      = Color3.fromRGB(10,24,18),   bar     = Color3.fromRGB(14,34,26),
+    card    = Color3.fromRGB(18,42,32),   cardHi  = Color3.fromRGB(24,54,40),
+    border  = Color3.fromRGB(32,76,58),   accent  = Color3.fromRGB(36,214,140),
+    text    = Color3.fromRGB(235,246,240),sub     = Color3.fromRGB(150,190,170),
+    off     = Color3.fromRGB(52,76,66),   knob    = Color3.fromRGB(246,252,249),
+    darkInk = Color3.fromRGB(6,22,15),    yellow  = Color3.fromRGB(245,200,80),
 }
 
+--============================================================
+-- CONFIG (all defaults preloaded from your JSON)
+--============================================================
 local Config = {
     Toggles = {},
-    Inputs = { WebhookURL = "", DataLogURL = "", DiscordID = "" },
+    Inputs  = { WebhookURL = "", DataLogURL = "", DiscordID = "" },
     Controls = {
-        FarmDistance = 5000, BringRadius = 400, TweenSpeed = 300, SafeModeHP = 30,
-        ShootAmount = 1, MobHealth = 32, SetAzureEmber = 25, WalkSpeed = 202,
-        JumpPower = 187, DataLogInterval = 6, CraftAmount = 1, FastAttackM1 = 0.05,
-        StopAmount = 99, AutoRollDelay = 2,
+        FarmDistance = 1500, BringRadius = 350, BringMonsterRadius = 350,
+        TweenSpeed = 200, SafeModeHP = 25, HealthMob = 25, ShootAmount = 1,
+        SetAzureEmber = 1, WalkSpeed = 50, JumpPower = 50, DataLogInterval = 5,
+        ScrollCraftAmount = 1, CraftAmount = 1, FastAttackDelay = 0, FastAttackM1 = 0.05,
+        PointsSlider = 10, FragsCap = 1000, PosY = 18, BoatPosY = 108,
+        ManualBoatSpeed = 220, SpeedBoat = 275, UIScale = 0.7,
+        UITransparency = 0.05, BgImageTransparency = 0.88,
+        SwordDelay = 0, MeleeDelay = 0, BloxFruitDelay = 0, GunDelay = 0,
+        HoldTime_C = 0, HoldTime_F = 0, HoldTime_V = 0, HoldTime_X = 0, HoldTime_Z = 0,
+        ChestHopCount = 10, AutoRollDelay = 2,
     },
     Dropdowns = {
-        Weapon = "Melee", FarmMethod = "Nearest", DragonstormMode = "Single Damage",
-        SelectSkill = "Blox Fruit, Gun", SelectSkillZ = "Blox Fruit Skills Z",
-        SelectMeleeZ = "Melee Skills Z", SelectSwordZ = "Sword Skills Z",
-        SelectGunZ = "Gun Skills Z, X", SelectChestRange = "All Islands",
-        SelectChestType = "Any", SelectMaterial = "Dragon Scale",
-        SelectMobs = "Baking Staff", SelectIsland = "Cake Land",
-        SelectNpc = "Angler", SelectLegendaryHaki = "Winter Sky",
-        SelectBerry = "Any", SelectBoss = "Soul Reaper",
-        SelectMelee = "Black Leg", Abilities = "Geppo", GunList = "Slingshot",
-        Accessories = "Black Cape", SelectFruitBuy = "Buddha-Buddha",
-        SelectScroll = "Common Scroll", FishingRod = "Shark Rod",
-        Baits = "Basic Bait", ReelMethod = "Bypass", SelectBoat = "Beast Hunter",
-        SelectZone = "Level 6", SeaEventTargets = "Sea Beast",
-        SelectOwnedBoat = "My Boat",
+        Weapon = "Melee", SelectWeapon = "Melee", FarmMode = "Quest", FarmMethod = "Quest",
+        DragonstormMode = "Spread Damage", SelectSkills = "Blox Fruit",
+        SelectSkillZ = "Blox Fruit Skills Z", SelectMeleeZ = "Melee Skills Z",
+        SelectSwordZ = "Sword Skills Z", SelectGunZ = "Gun Skills Z, X",
+        ChestFarmRange = "All Islands", ChestRange = "All Islands", ChestType = "Any",
+        SelectMaterial = "Leather + Scrap Metal", SelectMaterials = "Leather + Scrap Metal",
+        SelectMobs = "Baking Staff", FarmMobPick = "Baking Staff (Lv.2250)",
+        SelectIsland = "Tiki Outpost", TeleportIslandSelect = "Tiki Outpost",
+        SelectNpc = "Frozen Watcher", NpcTween = "Frozen Watcher",
+        SelectLegendaryHaki = "Winter Sky", SelectLegendarySword = "Shizu",
+        SelectBerry = "Any", SelectBoss = "Stone", SelectBosstoHop = "Greybeard",
+        SelectNormalBossHop = "Cake Queen", SelectSecretBossHop = "Chef",
+        SelectMelee = "Black Leg", BuyAbility = "Geppo", Abilities = "Geppo",
+        GunList = "Slingshot", GunSelect = "Slingshot",
+        Accessories = "Black Cape", BuyAccessories = "Black Cape",
+        SelectFruitBuy = "Buddha-Buddha", SelectFruitDealerFruit = "Buddha-Buddha",
+        SelectScroll = "Common Scroll", SelectScrollType = "Common Scroll",
+        FishingRod = "Fishing Rod", SelectedRod = "Fishing Rod",
+        Baits = "Basic Bait", SelectedBait = "Basic Bait",
+        ReelMethod = "Bypass", SelectBoat = "PirateBrigade", BoatSelected = "PirateBrigade",
+        SailTargetBoat = "My Boat", SelectOwnedBoat = "My Boat",
+        SelectZone = "Level 6", SeaLevelSelected = "Level 6",
+        SeaEventTargets = "Terror Shark", SelectRaid = "Flame",
+        SelectPlayer = "Nearest", FastSettings = "Fast Attack",
+        TrainMethod = "Bones", PosMethod = "Above", TweenMode = "Lerp",
+        FruitDropFilter = "All Dropped Fruits", HopBrowserOrder = "Lowest Players",
+        HopBrowserRegion = "Any", TeamSelectLoad = "Pirates", SelectGunBlaze = "Skull Guitar",
+        CardsSelection = "Hyper", SelectElfShopItem = "Magic Elf: 2x EXP (15 mins.) (50 Candies)",
+        SelectSantaShopItem = "Elf Hat (250 Candies)",
     },
 }
+
+local TRUE_DEFAULTS = {
+    "Water","AutoCleanMemory","AntiAFK","AutoAttackGun","AutoAttack",
+    "SendWebhookFarmsAll","SendWebhookInventory","BringMonster",
+    "RemoveAnimationFast","ShootGunTyrant","ShootGunVolcano",
+    "attackplayers","attackmobs","HopWhenAdmin","ProtectBoat",
+    "DodgeTerror","DodgefSeabeast","StopHopChestIfChalice",
+}
+for _, k in ipairs(TRUE_DEFAULTS) do Config.Toggles[k] = true end
 
 local function T(k)
     if Config.Toggles[k] == nil then Config.Toggles[k] = false end
     return Config.Toggles[k]
 end
 
-for _, k in ipairs({
-    "RemoveFog","RemoveFastAttackAnimation","AutoAttackGun","Attackmobs",
-    "AttackSets","IncludeInventory","PingonMirage","PingonMythicalFruit","AutoSave",
-}) do Config.Toggles[k] = true end
-
 local Connections, ESPObjects = {}, {}
-local Running = true
-local StartTime = tick()
-local ActiveList = {}
+local Running     = true
+local StartTime   = tick()
+local ActiveList  = {}
 local ScreenGui
 
 local function cleanupAll()
@@ -95,8 +123,8 @@ end
 local function notify(msg)
     if not ScreenGui then return end
     local n = Instance.new("TextLabel")
-    n.Size = UDim2.new(0, 340, 0, 42)
-    n.Position = UDim2.new(0.5, -170, 0.025, 0)
+    n.Size = UDim2.new(0,340,0,42)
+    n.Position = UDim2.new(0.5,-170,0.025,0)
     n.BackgroundColor3 = C.cardHi
     n.Text = msg; n.TextColor3 = C.text
     n.Font = Enum.Font.GothamMedium; n.TextSize = 14
@@ -239,14 +267,14 @@ local function buyScroll()
 end
 
 local function travelIsland()
-    local sel = Config.Dropdowns.SelectIsland or "Cake Land"
+    local sel = Config.Dropdowns.SelectIsland or "Tiki Outpost"
     local key = sel:gsub("%s","")
     commF("TravelMain", key); commF("TravelDressrosa", key); commF("TravelZou", key)
     notify("Traveling to " .. sel)
 end
 
 local function travelNpc()
-    local sel = Config.Dropdowns.SelectNpc or "Angler"
+    local sel = Config.Dropdowns.SelectNpc or "Frozen Watcher"
     commF("TravelNpc", sel); notify("Traveling to NPC: " .. sel)
 end
 
@@ -322,7 +350,7 @@ end
 
 local function findNearestMob(maxDist, filterName)
     local hrp = getHRP(); if not hrp then return nil end
-    local best, bestD = nil, maxDist or 5000
+    local best, bestD = nil, maxDist or 1500
     for _, m in ipairs(workspace:GetDescendants()) do
         if m:IsA("Humanoid") and m.Parent ~= LP.Character then
             local p = m.Parent
@@ -346,7 +374,7 @@ end
 
 local function findNearestPlayer(maxDist)
     local hrp = getHRP(); if not hrp then return nil end
-    local best, bestD = nil, maxDist or 5000
+    local best, bestD = nil, maxDist or 1500
     for _, p in ipairs(Players:GetPlayers()) do
         if p ~= LP and p.Character then
             local root = p.Character:FindFirstChild("HumanoidRootPart")
@@ -362,7 +390,7 @@ end
 local function findNearestByName(maxDist, ...)
     local hrp = getHRP(); if not hrp then return nil end
     local names = {...}
-    local best, bestD = nil, maxDist or 5000
+    local best, bestD = nil, maxDist or 1500
     for _, d in ipairs(workspace:GetDescendants()) do
         if d:IsA("BasePart") then
             for _, n in ipairs(names) do
@@ -390,34 +418,37 @@ end
 
 local function autoFarmTick()
     local hrp = getHRP(); if not hrp then return end
-    local dist = Config.Controls.FarmDistance or 5000
+    local dist = Config.Controls.FarmDistance or 1500
     if T("AutoFarm") or T("AutoFarmMobs") or T("AutoKillNPC") then
         local t = findNearestMob(dist); if t then hrp.CFrame = t.Position + Vector3.new(0,4,0) end
     end
-    if T("AutoKillPlayer") then
+    if T("AutoKillPlayer") or T("attackplayers") then
         local t = findNearestPlayer(dist); if t then hrp.CFrame = t.Position + Vector3.new(0,4,0) end
     end
-    if T("AutoFarmChest") or T("StartFarmingChest") or T("AutoOpenChests") then
+    if T("AutoFarmChest") or T("StartFarmingChest") or T("AutoOpenChests") or T("AutoChest") then
         local c = findNearestByName(dist, "Chest", "Treasure"); if c then hrp.CFrame = c.Position + Vector3.new(0,4,0) end
     end
-    if T("AutoFarmMaterial") then
-        local m = findNearestByName(dist, "Dragon Scale", "Material", "Ore"); if m then hrp.CFrame = m.Position + Vector3.new(0,4,0) end
+    if T("AutoFarmMaterial") or T("AutoMaterial") then
+        local m = findNearestByName(dist, "Dragon Scale", "Leather", "Scrap", "Material", "Ore"); if m then hrp.CFrame = m.Position + Vector3.new(0,4,0) end
     end
     if T("AutoFarmGiftBoxes") or T("AutoCollectPresents") then
         local b = findNearestByName(dist, "Gift", "Present"); if b then hrp.CFrame = b.Position + Vector3.new(0,4,0) end
     end
-    if T("AutoAttackGun") or T("Attackmobs") or T("QuantumAttack") or T("AutoUseSkills") then attackTick() end
+    if T("AutoAttackGun") or T("Attackmobs") or T("QuantumAttack") or T("AutoUseSkills") or T("AutoAttack") then
+        attackTick()
+    end
 end
 
 local function seaEventTick()
     local hrp = getHRP(); if not hrp then return end
-    local dist = Config.Controls.FarmDistance or 5000
+    local dist = Config.Controls.FarmDistance or 1500
     local jobs = {
-        { T("AutoKillSeaBeast"), "Sea Beast" },
-        { T("AutoKillLeviathan") or T("AutoFindLeviathan"), "Leviathan" },
-        { T("AutoKillLavaGolem"), "Lava Golem" },
-        { T("AutoKillDoughKing"), "Dough King" },
-        { T("AutoKillRipIndra"), "Rip Indra" },
+        { T("AutoKillSeaBeast") or T("AutoFarmSeaEvents"), "Sea Beast" },
+        { T("AutoKillLeviathan") or T("AutoFindLeviathan") or T("AutoFindLeviatan"), "Leviathan" },
+        { T("AutoKillLavaGolem") or T("InstantKillGolem"), "Lava Golem" },
+        { T("AutoKillDoughKing") or T("AutoDoughKing"), "Dough King" },
+        { T("AutoKillRipIndra") or T("AutoRipIndra"), "Rip Indra" },
+        { T("DodgeTerror"), "Terror Shark" },
     }
     for _, j in ipairs(jobs) do
         if j[1] then
@@ -425,14 +456,14 @@ local function seaEventTick()
             if t then hrp.CFrame = t.Position + Vector3.new(0,4,0); attackTick() end
         end
     end
-    if T("AutoPatchVolcano") then
+    if T("AutoPatchVolcano") or T("ShootGunVolcano") then
         local v = findNearestByName(dist, "Volcano")
         if v then hrp.CFrame = v.Position + Vector3.new(0,4,0); attackTick() end
     end
     if T("AutoFindKitsuneIsland") then
         local o = findNearestByName(dist, "Kitsune"); if o then hrp.CFrame = o.Position + Vector3.new(0,4,0) end
     end
-    if T("AutoCollectShrines") then
+    if T("AutoCollectShrines") or T("AutoCollectAzureEmbers") then
         local o = findNearestByName(dist, "Shrine"); if o then hrp.CFrame = o.Position + Vector3.new(0,4,0) end
     end
     if T("AutoFindMirageIsland") then
@@ -731,18 +762,19 @@ local function buildGUI()
     local fl = makeColumn(farm, "left"); local fr = makeColumn(farm, "right")
     fl.section("Main Farm")
     fl.dropdown("Weapon", "Weapon", {"Melee","Fruit","Gun"})
-    fl.dropdown("Farm Method", "FarmMethod", {"Nearest","Lowest HP","Boss"})
-    fl.slider("Nearest (Distance)", "FarmDistance", 100, 10000, 5000)
+    fl.dropdown("Farm Method", "FarmMode", {"Nearest","Quest","Lowest HP","Boss"})
+    fl.slider("Nearest (Distance)", "FarmDistance", 100, 10000, 1500)
     fl.toggle("Auto Farm", "AutoFarm"); fl.toggle("Auto Kill Player", "AutoKillPlayer"); fl.toggle("Auto Kill NPC", "AutoKillNPC")
     fl.toggle("Auto Quest", "AutoQuest", function(v) if v then commF("StartQuest","BanditQuest1",1); notify("Quest started") end end)
     fl.toggle("Auto Bones", "AutoBones"); fl.toggle("Auto Farm Mobs", "AutoFarmMobs")
     fl.dropdown("Select Mobs", "SelectMobs", {"Baking Staff","Bandit","Raider","Mercenary","Snow Trooper","Jungle Pirate"})
     fl.button("Refresh Mob List", function() notify("Mob list refreshed") end)
     fl.toggle("Accept Mob Quest", "AcceptMobQuest"); fl.toggle("Auto Farm Chest", "AutoFarmChest"); fl.toggle("Auto Open Chests", "AutoOpenChests")
-    fl.dropdown("Farm Range", "SelectChestRange", {"All Islands","Current Island"})
-    fl.dropdown("Chest Type", "SelectChestType", {"Any","Common","Gold"})
+    fl.toggle("Auto Hop Chest", "AutoHopChest")
+    fl.dropdown("Farm Range", "ChestFarmRange", {"All Islands","Current Island"})
+    fl.dropdown("Chest Type", "ChestType", {"Any","Common","Gold","Diamond","Silver"})
     fl.toggle("Start Farming Chest", "StartFarmingChest"); fl.toggle("Auto Farm Material", "AutoFarmMaterial")
-    fl.dropdown("Select Material", "SelectMaterial", {"Dragon Scale","Leather","Magma Ore","Fish Tail","Angel Wings","Ectoplasm"})
+    fl.dropdown("Select Material", "SelectMaterial", {"Leather + Scrap Metal","Dragon Scale","Leather","Magma Ore","Fish Tail","Angel Wings","Ectoplasm"})
     fl.slider("Stop Amount", "StopAmount", 0, 500, 99)
     fl.section("Extra Farm")
     for _, p in ipairs({
@@ -751,19 +783,20 @@ local function buildGUI()
         {"Auto Farm Tree Elf","AutoFarmTreeElf"},{"Auto Summon Krampus","AutoSummonKrampus"},{"Auto Deliver Gifts","AutoDeliverGifts"},
         {"Auto Pray","AutoPray"},{"Auto Try Luck","AutoTryLuck"},{"Auto Katakuri","AutoKatakuri"},
         {"Ignore Katakuri attack players","IgnoreKatakuriAttack"},{"Auto Activate Observation Haki","AutoActivateObservation"},
-        {"Auto Set Spawn Point","AutoSetSpawnPoint"},{"Walk in Water","WalkInWater"},
+        {"Auto Set Spawn Point","AutoSetSpawnPoint"},{"Walk in Water","WalkInWater"},{"Auto Clean Memory","AutoCleanMemory"},
     }) do fl.toggle(p[1], p[2]) end
-    fl.slider("Bring Radius", "BringRadius", 50, 1000, 400); fl.toggle("Start Bring", "StartBring")
-    fl.toggle("Safe Mode", "SafeMode"); fl.slider("Safe Mode HP (%)", "SafeModeHP", 5, 100, 30); fl.slider("Tweening Speed", "TweenSpeed", 50, 1000, 300)
+    fl.slider("Bring Radius", "BringRadius", 50, 1000, 350); fl.toggle("Start Bring", "StartBring")
+    fl.toggle("Safe Mode", "SafeMode"); fl.slider("Safe Mode HP (%)", "SafeModeHP", 5, 100, 25); fl.slider("Tweening Speed", "TweenSpeed", 50, 1000, 200)
     fr.section("Quantum Attack")
     fr.toggle("Quantum Attack", "QuantumAttack", function(v) if v then notify("Quantum Attack enabled") end end)
     fr.toggle("Auto Attack Gun", "AutoAttackGun")
-    fr.dropdown("Dragonstorm Mode", "DragonstormMode", {"Single Damage","Multi Damage"})
+    fr.dropdown("Dragonstorm Mode", "DragonstormMode", {"Spread Damage","Single Damage","Multi Damage"})
     fr.slider("Gun Shoot Amount", "ShootAmount", 1, 10, 1)
-    fr.toggle("Remove Fast Attack Animation", "RemoveFastAttackAnimation"); fr.toggle("Attack mobs", "Attackmobs")
-    fr.slider("Mob Health (%)", "MobHealth", 1, 100, 32); fr.slider("Fast Attack M1", "FastAttackM1", 0.01, 0.5, 0.05)
+    fr.toggle("Remove Fast Attack Animation", "RemoveAnimationFast"); fr.toggle("Attack mobs", "attackmobs")
+    fr.toggle("Attack players", "attackplayers"); fr.toggle("Shoot Gun Tyrant", "ShootGunTyrant"); fr.toggle("Shoot Gun Volcano", "ShootGunVolcano")
+    fr.slider("Mob Health (%)", "HealthMob", 1, 100, 25); fr.slider("Fast Attack M1", "FastAttackM1", 0.01, 0.5, 0.05)
     fr.toggle("Fast Attack", "FastAttack"); fr.toggle("Auto Use Skills", "AutoUseSkills")
-    fr.dropdown("Select Skills", "SelectSkill", {"Blox Fruit, Gun","Melee, Fruit","All"})
+    fr.dropdown("Select Skills", "SelectSkills", {"Blox Fruit","Blox Fruit, Gun","Melee, Fruit","All"})
     fr.dropdown("Blox Fruit Skills Z", "SelectSkillZ", {"Blox Fruit Skills Z","Blox Fruit Skills X","Both"})
     fr.dropdown("Melee Skills Z", "SelectMeleeZ", {"Melee Skills Z","Melee Skills X"})
     fr.dropdown("Sword Skills Z", "SelectSwordZ", {"Sword Skills Z","Sword Skills X"})
@@ -780,7 +813,8 @@ local function buildGUI()
         {"Auto Get CDK (Fully)","AutoGetCDK"},{"Auto Get TTK (Fully)","AutoGetTTK"},{"Auto Shark Anchor (Fully)","AutoSharkAnchor"},
         {"Auto Get SoulGuitar (Dragonfight)","AutoGetSoulGuitar"},{"Auto Open Chest Plate","AutoOpenChestPlate"},
         {"Auto Tyrant Farm Rip India","AutoTyrantFarmRipIndia"},{"Auto Kill Dough King","AutoKillDoughKing"},
-        {"Auto Kill Rip Indra","AutoKillRipIndra"},{"Auto Pirate Raid","AutoPirateRaid"},
+        {"Auto Kill Rip Indra","AutoKillRipIndra"},{"Auto Pirate Raid","AutoPirateRaid"},{"Auto Factory Raid","AutoFactoryRaid"},
+        {"Auto Farm Pirate Raid","AutoFarmPirateRaid"},{"Auto Protect Boat","ProtectBoat"},
     }) do sl.toggle(p[1], p[2]) end
     sr.section("Other Farm")
     for _, p in ipairs({
@@ -796,6 +830,7 @@ local function buildGUI()
         {"Auto Kill Sea Beasts","AutoKillSeaBeast"},{"Auto Kill Leviathan","AutoKillLeviathan"},
         {"Auto Find Kitsune Island","AutoFindKitsuneIsland"},{"Auto Collect Shrines","AutoCollectShrines"},
         {"Auto Kill Lava Golem (Prehistoric)","AutoKillLavaGolem"},{"Auto Patch Volcano with Soul Guitar","AutoPatchVolcano"},
+        {"Auto Dodge Terror Shark","DodgeTerror"},{"Auto Dodge Seabeast","DodgefSeabeast"},
     }) do seL.toggle(p[1], p[2]) end
     seL.section("Kitsune & Mirage")
     for _, p in ipairs({
@@ -803,26 +838,25 @@ local function buildGUI()
         {"Teleport to Shrine","TeleportToShrine"},{"Auto Collect Azure Embers","AutoCollectAzureEmbers"},
         {"Auto Kitsune Farm","AutoKitsuneFarm"},
     }) do seL.toggle(p[1], p[2]) end
-    seL.slider("Set Azure Ember", "SetAzureEmber", 1, 100, 25); seL.toggle("Auto Trade Azure Ember", "AutoTradeAzureEmber")
+    seL.slider("Set Azure Ember", "SetAzureEmber", 1, 100, 1); seL.toggle("Auto Trade Azure Ember", "AutoTradeAzureEmber")
     seR.section("Sea Farm Boat")
-    seR.dropdown("Select Boat", "SelectBoat", {"Beast Hunter","Pirate Sloop","Flying Dutchman"})
+    seR.dropdown("Select Boat", "SelectBoat", {"PirateBrigade","Beast Hunter","Pirate Sloop","Flying Dutchman"})
     seR.dropdown("Select Zone", "SelectZone", {"Level 6","Level 4","Level 1"})
-    seR.dropdown("Sea Event Targets", "SeaEventTargets", {"Sea Beast","Terror Shark","All"})
+    seR.dropdown("Sea Event Targets", "SeaEventTargets", {"Terror Shark","Sea Beast","All"})
     seR.dropdown("Select Owned Boat", "SelectOwnedBoat", {"My Boat","Spawn New"})
     for _, p in ipairs({
         {"Auto Farm Sea Events","AutoFarmSeaEvents"},{"Auto Buy New Boat When dies","AutoBuyNewBoatWhenDies"},
         {"Auto Repair Boat","AutoRepairBoat"},{"Auto Reset Character if boat destroyed","AutoResetCharacterIfBoatDestroyed"},
-        {"Auto Dodge Terror Shark","AutoDodgeTerrorShark"},{"Auto Dodge Seabeast","AutoDodgeSeabeast"},
-        {"Use M1 Fruit for Seabeasts","UseM1FruitForSeabeasts"},{"Remove Fast Attack Animation","RemoveFastAttackAnimation"},
-        {"Attack Sets","AttackSets"},{"Auto Drive","AutoDrive"},{"Show Sail Route","ShowSailRoute"},
-        {"Return Boat After 15K","ReturnBoatAfter15K"},
+        {"Use M1 Fruit for Seabeasts","UseM1FruitForSeabeasts"},{"Attack Sets","AttackSets"},
+        {"Auto Drive","AutoDrive"},{"Show Sail Route","ShowSailRoute"},{"Return Boat After 15K","ReturnBoatAfter15K"},
+        {"Stop Hop Chest If Chalice","StopHopChestIfChalice"},
     }) do seR.toggle(p[1], p[2]) end
     seR.button("Buy New Boat", function() notify("Boat purchase requested") end)
     seR.section("Leviathan & Fishing")
     seR.button("Bribe", function() notify("Leviathan bribe sent") end)
     seR.toggle("Auto Find Leviathan", "AutoFindLeviathan"); seR.toggle("Ignore Sea Events While Finding", "IgnoreSeaEventsWhileFinding")
     seR.toggle("Auto Shoot Heart", "AutoShootHeart"); seR.toggle("Auto Sail back to Isl", "AutoSailBackToIsland")
-    seR.dropdown("Fishing Rods", "FishingRod", {"Shark Rod","Basic Rod","Golden Rod"})
+    seR.dropdown("Fishing Rods", "FishingRod", {"Fishing Rod","Shark Rod","Basic Rod","Golden Rod"})
     seR.dropdown("Baits", "Baits", {"Basic Bait","Golden Bait"})
     seR.button("Open Fish Index", function() notify("Fish index opened") end)
     seR.dropdown("Reel Method", "ReelMethod", {"Bypass","Normal"})
@@ -839,18 +873,18 @@ local function buildGUI()
     local stockLbl = newInstance("TextLabel", { Size = UDim2.new(1,-24,0,34), Position = UDim2.new(0,12,0,86), BackgroundTransparency = 1, Text = "Live Fruit Stock: --", TextColor3 = C.sub, Font = Enum.Font.Gotham, TextSize = 11, TextWrapped = true, TextXAlignment = Enum.TextXAlignment.Left, TextYAlignment = Enum.TextYAlignment.Top, Parent = statusCard }, statusCard)
     pl.section("Player Utilities")
     for _, p in ipairs({
-        {"Auto Hop when 30mins","AutoHop30Min"},{"Auto Hop When Admin Joined","AutoHopWhenAdminJoined"},
-        {"Auto Rejoin When Kicked","AutoRejoinWhenKicked"},{"Anti Afk","AntiAfk"},{"Safe Mode","SafeMode"},{"Walk in Water","WalkInWater"},
+        {"Auto Hop when 30mins","AutoHop30Min"},{"Auto Hop When Admin Joined","HopWhenAdmin"},
+        {"Auto Rejoin When Kicked","AutoRejoinWhenKicked"},{"Anti Afk","AntiAFK"},{"Safe Mode","SafeMode"},{"Walk in Water","Water"},
     }) do pl.toggle(p[1], p[2]) end
     pr.section("Player Clients")
     pr.toggle("Remove Observation Effect", "RemoveObservationEffect", function(v) if v then removeObservation() end end)
-    pr.slider("Walk Speed", "WalkSpeed", 16, 500, 202, function(v) setWalkSpeed(v) end)
-    pr.slider("Jump Power", "JumpPower", 50, 500, 187, function(v) setJumpPower(v) end)
+    pr.slider("Walk Speed", "WalkSpeed", 16, 500, 50, function(v) setWalkSpeed(v) end)
+    pr.slider("Jump Power", "JumpPower", 50, 500, 50, function(v) setJumpPower(v) end)
     pr.toggle("X-ray Vision", "XrayVision", function(v) applyXray(v) end)
     pr.toggle("Infinite Zoom", "InfiniteZoom", function(v) applyZoom(v) end)
-    pr.toggle("White Screen", "WhiteScreen", function(v) applyOverlay(Color3.new(1,1,1), v) end)
+    pr.toggle("White Screen", "White_Screen", function(v) applyOverlay(Color3.new(1,1,1), v) end)
     pr.toggle("Black Screen", "BlackScreen", function(v) applyOverlay(Color3.new(0,0,0), v) end)
-    pr.toggle("Remove Fog", "RemoveFog", function(v) applyFogState(v) end)
+    pr.toggle("Remove Fog", "NoFog", function(v) applyFogState(v) end)
     task.spawn(function()
         while Running do
             if stockLbl then
@@ -888,23 +922,24 @@ local function buildGUI()
     local travel = tabFrame("Travel")
     local trL = makeColumn(travel, "left"); local trR = makeColumn(travel, "right")
     trL.section("Island Travel")
-    trL.dropdown("Select Island", "SelectIsland", {"Cake Land","Green Zone","Kingdom of Rose","Graveyard","Snow Mountain","Marine Fortress","Colosseum","Jungle","Skylands","Prison","Magma Village","Underwater City","Fountain City","Upper Skylands","Haunted Castle","Sea of Treats","Castle on the Sea","Hydra Island","Great Tree","Floating Turtle"})
+    trL.dropdown("Select Island", "SelectIsland", {"Tiki Outpost","Cake Land","Green Zone","Kingdom of Rose","Graveyard","Snow Mountain","Marine Fortress","Colosseum","Jungle","Skylands","Prison","Magma Village","Underwater City","Fountain City","Upper Skylands","Haunted Castle","Sea of Treats","Castle on the Sea","Hydra Island","Great Tree","Floating Turtle"})
     trL.toggle("Start Traveling", "StartTravelingIsland", function(v) if v then travelIsland() end end)
     trL.section("NPC Travel")
-    trL.dropdown("Select Npc", "SelectNpc", {"Angler","Santa","Blacksmith","Ability Expert","Boat Dealer","Fruit Dealer","Usopp"})
+    trL.dropdown("Select Npc", "SelectNpc", {"Frozen Watcher","Angler","Santa","Blacksmith","Ability Expert","Boat Dealer","Fruit Dealer","Usopp"})
     trL.toggle("Start Traveling", "StartTravelingNpc", function(v) if v then travelNpc() end end)
     trR.section("Server Travel")
     for _, j in ipairs({
         {"Join Mirage Server","mirage"},{"Join Near Full Moon Server","full moon"},{"Join Full Moon Server","moon"},
-        {"Join Soul Reaper Boss Server","soul reaper"},{"Join Near Factory Server","factory"},{"Join Mythical Fruit Server","mythical"},
+        {"Join Greybeard Boss Server","greybeard"},{"Join Near Factory Server","factory"},{"Join Mythical Fruit Server","mythical"},
         {"Join Kitsune Island Server","kitsune"},{"Join Prehistoric Island Server","prehistoric"},{"Join Elite Hunter Server","elite"},
         {"Join 4 Hours Server","4"},{"Join Castle Raid Server","castle"},{"Join Legendary Haki Server","haki"},
         {"Join Berry Server","berry"},{"Join Fruit Server","fruit"},{"Join Raid Boss Server","boss"},{"Join Random Server",nil},
     }) do trR.button(j[1], function() hopServer(j[2]) end) end
     trR.section("Travel Settings")
     trR.dropdown("Select Legendary Haki", "SelectLegendaryHaki", {"Winter Sky","Pure Red","Pure Blue","Pure Green","Pure Yellow","Pure Purple"})
+    trR.dropdown("Select Legendary Sword", "SelectLegendarySword", {"Shizu","Dark Blade","Dragon Trident"})
     trR.dropdown("Select Berry", "SelectBerry", {"Any","Blue Berry","Red Berry","Purple Berry"})
-    trR.dropdown("Select Boss", "SelectBoss", {"Soul Reaper","Dough King","Krampus","Leviathan","Katakuri"})
+    trR.dropdown("Select Boss", "SelectBoss", {"Stone","Soul Reaper","Dough King","Krampus","Leviathan","Katakuri"})
 
     -- MISC
     local misc = tabFrame("Misc")
@@ -919,7 +954,7 @@ local function buildGUI()
     mr.section("Players Clients")
     mr.toggle("Black Screen", "BlackScreen", function(v) applyOverlay(Color3.new(0,0,0), v) end)
     mr.button("Redeem all Codes", function() redeemAllCodes() end)
-    mr.toggle("Remove Fog", "RemoveFog", function(v) applyFogState(v) end)
+    mr.toggle("Remove Fog", "NoFog", function(v) applyFogState(v) end)
     mr.button("Force FPS BOOST", function() forceFpsBoost() end)
     mr.button("Apply Fast Flags", function() forceFpsBoost() end)
     mr.button("Developer Console", function() notify("Developer Console toggled") end)
@@ -944,9 +979,9 @@ local function buildGUI()
     wr.section("Data Log & Farm Tracker")
     wr.toggle("Enable Data Log Webhook", "EnableDataLogWebhook")
     wr.input("DataLog Webhook URL (Optional)", "DataLogURL", "DataLog Webhook URL (Optional)")
-    wr.slider("Data Log Interval (Minutes)", "DataLogInterval", 1, 60, 6)
-    wr.toggle("Send on Level Up", "SendOnLevelUp"); wr.toggle("Include Inventory in Data Log", "IncludeInventory")
-    wr.toggle("Include Farms All Summary", "IncludeFarmsAllSummary")
+    wr.slider("Data Log Interval (Minutes)", "DataLogInterval", 1, 60, 5)
+    wr.toggle("Send on Level Up", "SendOnLevelUp"); wr.toggle("Include Inventory in Data Log", "SendWebhookInventory")
+    wr.toggle("Include Farms All Summary", "SendWebhookFarmsAll")
     wr.button("Send Data Log Now", function()
         local url = Config.Inputs.DataLogURL ~= "" and Config.Inputs.DataLogURL or Config.Inputs.WebhookURL
         if url == "" then notify("Set a webhook URL first") return end
@@ -955,7 +990,7 @@ local function buildGUI()
     end)
     wr.section("Webhook Ping & Settings")
     wr.input("Discord User ID (For Ping)", "DiscordID", "Discord User ID (For Ping)")
-    wr.toggle("Ping on Mirage / Kitsune", "PingonMirage"); wr.toggle("Ping on Mythical Fruit", "PingonMythicalFruit")
+    wr.toggle("Ping on Mirage / Kitsune", "WebhookPingOnEvents"); wr.toggle("Ping on Mythical Fruit", "WebhookPingOnMythical")
 
     -- TIKTOK SHOP
     local shop = tabFrame("Tiktok Shop")
@@ -985,7 +1020,7 @@ local function buildGUI()
     tr.button("Reset Player Stats", function() commF("ResetStats"); notify("Requested stat reset") end)
     tr.section("Scroll Crafting & Trade")
     tr.dropdown("Select Scroll", "SelectScroll", {"Common Scroll","Uncommon Scroll","Rare Scroll","Legendary Scroll","Mythical Scroll"})
-    tr.slider("Craft Amount", "CraftAmount", 1, 10, 1)
+    tr.slider("Craft Amount", "ScrollCraftAmount", 1, 10, 1)
     tr.button("Craft Selected Scroll", function() buyScroll() end)
 
     -- SERVER
@@ -996,7 +1031,7 @@ local function buildGUI()
         vl.button(j[1], function() hopServer(j[2]) end)
     end
     vr.section("More Servers")
-    for _, j in ipairs({{"Join Near Full Moon Server","full moon"},{"Join Full Moon Server","moon"},{"Join Soul Reaper Boss Server","soul reaper"},{"Join Mythical Fruit Server","mythical"},{"Join Legendary Haki Server","haki"},{"Join Berry Server","berry"},{"Join Fruit Server","fruit"},{"Join Raid Boss Server","boss"}}) do
+    for _, j in ipairs({{"Join Near Full Moon Server","full moon"},{"Join Full Moon Server","moon"},{"Join Greybeard Boss Server","greybeard"},{"Join Mythical Fruit Server","mythical"},{"Join Legendary Haki Server","haki"},{"Join Berry Server","berry"},{"Join Fruit Server","fruit"},{"Join Raid Boss Server","boss"}}) do
         vr.button(j[1], function() hopServer(j[2]) end)
     end
 
@@ -1033,13 +1068,13 @@ end)
 task.spawn(function()
     while Running do
         local hum = getHum()
-        if hum then hum.WalkSpeed = Config.Controls.WalkSpeed or 202; hum.JumpPower = Config.Controls.JumpPower or 187; hum.UseJumpPower = true end
+        if hum then hum.WalkSpeed = Config.Controls.WalkSpeed or 50; hum.JumpPower = Config.Controls.JumpPower or 50; hum.UseJumpPower = true end
         task.wait(0.5)
     end
 end)
 task.spawn(function()
     while Running do
-        if T("AntiAfk") then
+        if T("AntiAFK") then
             pcall(function()
                 VirtualUser:Button2Down(Vector2.new(0,0), workspace.CurrentCamera.CFrame)
                 task.wait(1)
@@ -1058,7 +1093,7 @@ end)
 task.spawn(function()
     while Running do
         task.wait(5)
-        if T("AutoHopWhenAdminJoined") then
+        if T("HopWhenAdmin") then
             for _, plr in ipairs(Players:GetPlayers()) do
                 local dn = string.lower(plr.DisplayName)
                 if dn:find("admin") or dn:find("moderator") or dn:find("owner") then hopServer(nil); break end
@@ -1070,7 +1105,7 @@ Players.PlayerRemoving:Connect(function(plr)
     if plr == LP and T("AutoRejoinWhenKicked") then task.wait(2); pcall(function() TeleportService:Teleport(game.PlaceId, LP) end) end
 end)
 LP.CharacterAdded:Connect(function()
-    task.wait(1); setWalkSpeed(Config.Controls.WalkSpeed or 202); setJumpPower(Config.Controls.JumpPower or 187)
+    task.wait(1); setWalkSpeed(Config.Controls.WalkSpeed or 50); setJumpPower(Config.Controls.JumpPower or 50)
 end)
 
 if getgenv then
@@ -1079,4 +1114,4 @@ if getgenv then
     end
 end
 
-notify("farfar hub loaded — v6.3")
+notify("farfar hub loaded — v8.0")
