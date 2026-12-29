@@ -20,8 +20,7 @@ if not RunService then
 	local v = fn(game:GetService("Players"))
 
 	if v.LocalPlayer.PlayerGui:FindFirstChild("Main (minimal)") then
-		if not getgenv().Team or 
-getgenv().Team == "" then
+		if not getgenv().Team or getgenv().Team == "" then
 			getgenv().Team = "Pirates"
 		end
 
@@ -31,8 +30,7 @@ getgenv().Team == "" then
 		if getgenv().Team == "Pirates" then
 			textButton = container:WaitForChild("Pirates"):WaitForChild("Frame"):WaitForChild("TextButton")
 		elseif getgenv().Team == "Marines" then
-			textButton = container:WaitForChild("Marines"):WaitForChild("Frame"):WaitForChild("Tex
-tButton")
+			textButton = container:WaitForChild("Marines"):WaitForChild("Frame"):WaitForChild("TextButton")
 		end
 
 		if textButton then
@@ -48,8 +46,7 @@ tButton")
 
 	repeat
 		task.wait()
-	until v.LocalPlayer.PlayerGui:FindFirstChild
-("Main")
+	until v.LocalPlayer.PlayerGui:FindFirstChild("Main")
 
 	if getgenv().QuantumOnyxActive then
 		return print("already running")
@@ -155,8 +152,7 @@ tButton")
 	local character = localPlayer.Character or localPlayer.CharacterAdded:Wait()
 	local humanoid = character:WaitForChild("Humanoid", 10)
 	local humanoidRootPart = character:WaitForChild("HumanoidRootPart", 10)
-	local data = 
-localPlayer:WaitForChild("Data")
+	local data = localPlayer:WaitForChild("Data")
 	local level = data:WaitForChild("Level")
 	local fragments = data:WaitForChild("Fragments")
 	local beli = data:WaitForChild("Beli")
@@ -185,8 +181,7 @@ localPlayer:WaitForChild("Data")
 		tbl2.Player.HumanoidRootPart = humanoidRootPart
 	end)
 
-	local enemies = 
-v2:WaitForChild("Enemies")
+	local enemies = v2:WaitForChild("Enemies")
 	local seaBeasts = v2:WaitForChild("SeaBeasts")
 	local boats = v2:WaitForChild("Boats")
 	local map = v2:WaitForChild("Map")
@@ -215,8 +210,7 @@ v2:WaitForChild("Enemies")
 	local modules = v4:WaitForChild("Modules")
 	local net = modules:WaitForChild("Net")
 	tbl2.Remotes = { Remotes = remotes, CommF_ = commF, CommE = commE, Modules = modules, Net = net }
-	local GuideModule = require(v4:WaitForChild("GuideModul
-e"))
+	local GuideModule = require(v4:WaitForChild("GuideModule"))
 	local GetWaterHeightAtLocation = require(v4.Util.GetWaterHeightAtLocation)
 	local DangerDistance = require(v4.DangerDistance)
 	local Net = require(game.ReplicatedStorage.Modules.Net)
@@ -225,8 +219,7 @@ e"))
 	pcall(function()
 		local CombatUtil = require(v4:WaitForChild("Modules"):WaitForChild("CombatUtil"))
 
-		if CombatUtil and CombatUtil.CanAttack and 
-hookfunction then
+		if CombatUtil and CombatUtil.CanAttack and hookfunction then
 			hookfunction(CombatUtil.CanAttack, function()
 				return true
 			end)
@@ -238,8 +231,7 @@ hookfunction then
 	local str2 = "QnTmOnyX"
 
 	local function fn3(arg, arg2)
-		return (arg - 
-("QnTmOnyX"):byte((arg2 - 1) % #str2 + 1) - arg2) % 32
+		return (arg - ("QnTmOnyX"):byte((arg2 - 1) % #str2 + 1) - arg2) % 32
 	end
 
 	local function fn4(arg)
@@ -395,8 +387,7 @@ hookfunction then
 			if arg2:GetAttribute("Dead") == true or arg2:GetAttribute("Sunk") == true then
 				return false
 			end
-			local engine = arg2:FindFirstChild("Engine") or arg2.PrimaryPart or arg2:FindFirstChildWhichIsA("BasePar
-t")
+			local engine = arg2:FindFirstChild("Engine") or arg2.PrimaryPart or arg2:FindFirstChildWhichIsA("BasePart")
 			if not engine or engine.Position.Y < -15 then
 				return false
 			end
@@ -409,8 +400,7 @@ t")
 		end
 		local humanoid2 = arg2:FindFirstChildOfClass("Humanoid")
 		local humanoidRootPart2 = arg2:FindFirstChild("HumanoidRootPart") or arg2.PrimaryPart
-		if humanoid2 and humanoid2.Health 
-> 0 and humanoidRootPart2 then
+		if humanoid2 and humanoid2.Health > 0 and humanoidRootPart2 then
 			return true
 		end
 		return false
@@ -474,8 +464,7 @@ t")
 					end
 				end
 
-				if v2:FindFirstChild("Characters") 
-then
+				if v2:FindFirstChild("Characters") then
 					local v21 = next
 					local children2, v22 = v2.Characters:GetChildren()
 
@@ -505,8 +494,7 @@ then
 				settings().Rendering.QualityLevel = 1
 
 				for _, descendant in ipairs(v7:GetDescendants()) do
-					if descendant:IsA("BlurEffect") or descendant:IsA("SunRaysEffect") or 
-descendant:IsA("ColorCorrectionEffect") or descendant:IsA("BloomEffect") or descendant:IsA("DepthOfFieldEffect") then
+					if descendant:IsA("BlurEffect") or descendant:IsA("SunRaysEffect") or descendant:IsA("ColorCorrectionEffect") or descendant:IsA("BloomEffect") or descendant:IsA("DepthOfFieldEffect") then
 						descendant.Enabled = false
 					end
 				end
@@ -556,8 +544,7 @@ descendant:IsA("ColorCorrectionEffect") or descendant:IsA("BloomEffect") or desc
 			task.spawn(function()
 				pcall(function()
 					local playerGui = v18 and v18:FindFirstChild("PlayerGui")
-					local fastMode2 = playerGui and playerGui:FindFirstChild("Main") and playerGui.Main:FindFirstChild("Setting
-sMenu") and playerGui.Main.SettingsMenu:FindFirstChild("Content") and playerGui.Main.SettingsMenu.Content:FindFirstChild("ScrollingFrame") and playerGui.Main.SettingsMenu.Content.ScrollingFrame:FindFirstChild("FastMode")
+					local fastMode2 = playerGui and playerGui:FindFirstChild("Main") and playerGui.Main:FindFirstChild("SettingsMenu") and playerGui.Main.SettingsMenu:FindFirstChild("Content") and playerGui.Main.SettingsMenu.Content:FindFirstChild("ScrollingFrame") and playerGui.Main.SettingsMenu.Content.ScrollingFrame:FindFirstChild("FastMode")
 
 					if fastMode2 and firesignal then
 						local firstButton = fastMode and fastMode2:FindFirstChild("FirstButton") or fastMode2:FindFirstChild("SecondButton")
@@ -620,8 +607,7 @@ sMenu") and playerGui.Main.SettingsMenu:FindFirstChild("Content") and playerGui.
 
 			task.spawn(function()
 				tbl2.Scheduler._IsHopping = true
-				local n = arg or tbl and 
-tonumber(tbl.HopDelay) or 0
+				local n = arg or tbl and tonumber(tbl.HopDelay) or 0
 
 				local tbl8 = {
 					{
@@ -783,8 +769,7 @@ tonumber(tbl.HopDelay) or 0
 
 			if not ok or not result or result.StatusCode ~= 200 then
 				tbl4[arg] = false
-				tbl2.Scheduler._IsJoiningActive = 
-false
+				tbl2.Scheduler._IsJoiningActive = false
 
 				if tbl6 and tbl6.SendNotify then
 					tbl6:SendNotify("Error", "Failed to fetch " .. arg .. " data", 3)
@@ -880,8 +865,7 @@ false
 
 					task.spawn(function()
 						pcall(function()
-							if not 
-tbl2.Scheduler._CancelHop then
+							if not tbl2.Scheduler._CancelHop then
 								v4.__ServerBrowser:InvokeServer("teleport", v20)
 							end
 						end)
@@ -1074,8 +1058,7 @@ tbl2.Scheduler._CancelHop then
 		local function fn15(arg)
 			local position = arg.Position
 			local v19 = next
-			local children, v20 = 
-tbl8.PlayerSpawns:GetChildren()
+			local children, v20 = tbl8.PlayerSpawns:GetChildren()
 
 			for _, v21 in v19, children, v20 do
 				if (v21.Part.Position - position).Magnitude <= 2500 then
@@ -1090,8 +1073,7 @@ tbl8.PlayerSpawns:GetChildren()
 				return false
 			end
 
-			if name:find("Dimension") or name:find("Cursed") or name:find("Submerged") or name == "Sealed Cavern" or 
-name:lower():find("under") or data.LastSpawnPoint.Value == "SubmergedIsland" then
+			if name:find("Dimension") or name:find("Cursed") or name:find("Submerged") or name == "Sealed Cavern" or name:lower():find("under") or data.LastSpawnPoint.Value == "SubmergedIsland" then
 				return false
 			end
 			return (arg.Position - humanoidRootPart.Position).Magnitude > 3500
@@ -1103,8 +1085,7 @@ name:lower():find("under") or data.LastSpawnPoint.Value == "SubmergedIsland" the
 			local position = humanoidRootPart.Position
 			local position2 = arg.Position
 			local v20 = next
-			local children, v21 = 
-tbl8.PlayerSpawns:GetChildren()
+			local children, v21 = tbl8.PlayerSpawns:GetChildren()
 			local huge = math.huge
 			local v22 = nil
 
@@ -1162,8 +1143,7 @@ tbl8.PlayerSpawns:GetChildren()
 
 					while true do
 						task.wait(0.1)
-						if not (v18.Character and v18.Character:FindFirstChild("HumanoidRootPart") and 
-v18.Character:FindFirstChild("Humanoid") and v18.Character:FindFirstChild("Humanoid").Health > 0) then
+						if not (v18.Character and v18.Character:FindFirstChild("HumanoidRootPart") and v18.Character:FindFirstChild("Humanoid") and v18.Character:FindFirstChild("Humanoid").Health > 0) then
 							continue
 						end
 						break
@@ -1265,8 +1245,7 @@ v18.Character:FindFirstChild("Humanoid") and v18.Character:FindFirstChild("Human
 			end
 
 			if humanoidRootPart then
-				local partVelocuty = 
-humanoidRootPart:FindFirstChild("PartVelocuty")
+				local partVelocuty = humanoidRootPart:FindFirstChild("PartVelocuty")
 
 				if partVelocuty then
 					partVelocuty:Destroy()
@@ -1389,8 +1368,7 @@ humanoidRootPart:FindFirstChild("PartVelocuty")
 			local n4 = tonumber(tbl.BoatPosY) or 31
 			local cframe2 = CFrame.new(cframe.X, n4, cframe.Z)
 			local cframe3 = CFrame.new(vehicleSeat.CFrame.X, n4, vehicleSeat.CFrame.Z)
-			local magnitude = (cframe2.Position 
-- cframe3.Position).Magnitude
+			local magnitude = (cframe2.Position - cframe3.Position).Magnitude
 			if magnitude <= 25 then
 				return
 			end
@@ -1406,8 +1384,7 @@ humanoidRootPart:FindFirstChild("PartVelocuty")
 				local now = tick()
 				local n5 = 0
 
-				while not tbl8.StopBoatFlag and 
-humanoid.Health > 0 and humanoid.Sit do
+				while not tbl8.StopBoatFlag and humanoid.Health > 0 and humanoid.Sit do
 					local now2 = tick()
 					local n6 = now2 - now
 					local n7 = math.max(tonumber(tbl.SpeedBoat) or 250, 0.1)
@@ -1416,8 +1393,7 @@ humanoid.Health > 0 and humanoid.Sit do
 					local v20 = cframe3:Lerp(cframe2, n8)
 					bodyVelocity2.Velocity = (v20.Position - vehicleSeat.CFrame.Position).Magnitude > 0.1 and (v20.Position - vehicleSeat.CFrame.Position).Unit * n7
 					vehicleSeat.CFrame = v20
-					if n8 >= 1 or (cframe2.Position - vehicleSeat.CFrame.Position).Magnitud
-e <= 25 then
+					if n8 >= 1 or (cframe2.Position - vehicleSeat.CFrame.Position).Magnitude <= 25 then
 						vehicleSeat.CFrame = cframe2
 						break
 					end
@@ -1483,8 +1459,7 @@ e <= 25 then
 		})
 
 		local CombatUtil = require(v4.Modules.CombatUtil)
-		local CombatController = require(v4.Controllers.CombatControll
-er)
+		local CombatController = require(v4.Controllers.CombatController)
 		local validator2 = remotes:WaitForChild("Validator2")
 		local reRegisterAttack = net:WaitForChild("RE/RegisterAttack")
 		local reShootGunEvent = net:FindFirstChild("RE/ShootGunEvent")
@@ -1578,8 +1553,7 @@ er)
 							local magnitude = (humanoidRootPart3.Position - humanoidRootPart2.Position).Magnitude
 
 							if magnitude <= arg2 then
-								local masteryFarm = not arg 
-and tbl.MasteryFarm
+								local masteryFarm = not arg and tbl.MasteryFarm
 								local flag4 = false
 
 								if masteryFarm then
@@ -1610,8 +1584,7 @@ and tbl.MasteryFarm
 			end
 
 			if tbl.attackplayers and not v18:GetAttribute("PvpDisabled") then
-				local children = 
-v2.Characters:GetChildren()
+				local children = v2.Characters:GetChildren()
 				local character2 = v18 and v18.Character
 
 				for _, child in pairs(children) do
@@ -1673,8 +1646,7 @@ v2.Characters:GetChildren()
 					local flag4 = not child:GetAttribute("IsBoat")
 					local v19 = tbl6:IsReady(child)
 
-					if flag4 and v19 and child ~= 
-character2 then
+					if flag4 and v19 and child ~= character2 then
 						local primaryPart = child.PrimaryPart or child:FindFirstChild("HumanoidRootPart")
 						local playerFromCharacter = v3:GetPlayerFromCharacter(child)
 
@@ -1698,8 +1670,7 @@ character2 then
 						if playerFromCharacter then
 							autoKillPlayerinTrial = tbl.AutoKillPlayerinTrial or fn8(playerFromCharacter)
 						else
-							autoKillPlayerinTrial = 
-playerFromCharacter
+							autoKillPlayerinTrial = playerFromCharacter
 						end
 
 						if autoKillPlayerinTrial then
@@ -1735,8 +1706,7 @@ playerFromCharacter
 						local meshPart = child:FindFirstChildOfClass("MeshPart") or child.PrimaryPart or child:FindFirstChildWhichIsA("BasePart")
 
 						if tbl6:IsReady(child) and meshPart then
-							local magnitude = (humanoidRootPart2.Position - 
-meshPart.Position).Magnitude
+							local magnitude = (humanoidRootPart2.Position - meshPart.Position).Magnitude
 
 							if magnitude < arg then
 								table.insert(tbl9, { child, meshPart, magnitude })
@@ -1802,8 +1772,7 @@ meshPart.Position).Magnitude
 				return
 			end
 			tool.Enabled = true
-			
-tool:SetAttribute("IsReloading_Client", false)
+			tool:SetAttribute("IsReloading_Client", false)
 			tool:SetAttribute("LocalShotsLeft", 100)
 			tool:SetAttribute("LocalTotalShots", (tool:GetAttribute("LocalTotalShots") or 0) + 1)
 			local distance = obj4.OverheatData[tool.Name] and obj4.OverheatData[tool.Name].Distance
@@ -1847,8 +1816,7 @@ tool:SetAttribute("IsReloading_Client", false)
 				local v21, v22 = fn10()
 				validator2:FireServer(v21, v22)
 
-				if tool:FindFirstChild("RemoteEvent") 
-and (str4 == "TAP" or tool.Name == "Skull Guitar") then
+				if tool:FindFirstChild("RemoteEvent") and (str4 == "TAP" or tool.Name == "Skull Guitar") then
 					tool.RemoteEvent:FireServer("TAP", v19)
 				elseif reShootGunEvent then
 					for i = 1, n2 do
@@ -1924,8 +1892,7 @@ and (str4 == "TAP" or tool.Name == "Skull Guitar") then
 				local v19, v20 = fn10()
 				validator2:FireServer(v19, v20)
 
-				if obj4.ShootStyles[tool.Name] == "TAP" and 
-tool:FindFirstChild("RemoteEvent") then
+				if obj4.ShootStyles[tool.Name] == "TAP" and tool:FindFirstChild("RemoteEvent") then
 					tool.RemoteEvent:FireServer("TAP", arg)
 				elseif reShootGunEvent then
 					reShootGunEvent:FireServer(arg, { character2 and (character2:FindFirstChild("HumanoidRootPart") or character2.PrimaryPart) })
@@ -1935,8 +1902,7 @@ tool:FindFirstChild("RemoteEvent") then
 
 		local function fn20()
 			for _, child in ipairs(v18.Backpack:GetChildren()) do
-				if child:IsA("Tool") and child.ToolTip == "Blox Fruit" and 
-child:FindFirstChild("LeftClickRemote") then
+				if child:IsA("Tool") and child.ToolTip == "Blox Fruit" and child:FindFirstChild("LeftClickRemote") then
 					return child
 				end
 			end
@@ -1951,8 +1917,7 @@ child:FindFirstChild("LeftClickRemote") then
 			if tbl.DoubleAttack then
 				local v19 = fn20()
 
-				if v19 and 
-v19:FindFirstChild("LeftClickRemote") then
+				if v19 and v19:FindFirstChild("LeftClickRemote") then
 					pcall(function()
 						v19.LeftClickRemote:FireServer(Vector3.new(0.01, -500, 0.01), 1, true)
 					end)
@@ -1983,8 +1948,7 @@ v19:FindFirstChild("LeftClickRemote") then
 				local leftClickRemote = tool:FindFirstChild("LeftClickRemote")
 				local v19 = fn13(toolTip == "Blox Fruit" and leftClickRemote ~= nil)
 
-				if toolTip == "Blox Fruit" and not obj4.NormalFruits[tool.Name] and not 
-obj4.RemoteFruits[tool.Name] then
+				if toolTip == "Blox Fruit" and not obj4.NormalFruits[tool.Name] and not obj4.RemoteFruits[tool.Name] then
 					if tool:FindFirstChild("LeftClickRemote") and (tbl.DoubleAttack or character:FindFirstChildOfClass("Tool") == tool) then
 						pcall(function()
 							tool.LeftClickRemote:FireServer(Vector3.new(0.01, -500, 0.01), 1, true)
@@ -2013,8 +1977,7 @@ obj4.RemoteFruits[tool.Name] then
 						fn18(lastCombo2, tool)
 					end
 				else
-					
-reRegisterAttack:FireServer(tbl.FastAttackDelay or 0.3)
+					reRegisterAttack:FireServer(tbl.FastAttackDelay or 0.3)
 					fn11()
 					local tbl9 = {}
 					local v20 = nil
@@ -2070,8 +2033,7 @@ reRegisterAttack:FireServer(tbl.FastAttackDelay or 0.3)
 							local playerFromCharacter = v3:GetPlayerFromCharacter(child)
 
 							if playerFromCharacter then
-								playerFromCharacter = 
-tbl.AutoKillPlayerinTrial or fn8(playerFromCharacter)
+								playerFromCharacter = tbl.AutoKillPlayerinTrial or fn8(playerFromCharacter)
 							end
 
 							if playerFromCharacter then
@@ -2116,8 +2078,7 @@ tbl.AutoKillPlayerinTrial or fn8(playerFromCharacter)
 
 			if ok2 and typeof(result2) == "table" then
 				for _, v19 in next, result2, nil do
-					if type(v19) == "table" and 
-(v19.OnSale == true or v19.InStock == true) then
+					if type(v19) == "table" and (v19.OnSale == true or v19.InStock == true) then
 						tbl9[#tbl9 + 1] = "<font color=\"#FFD700\">[  ]</font> " .. tostring(v19.Name or "Unknown"):gsub("%-.*", "") .. " — $" .. math.floor(tonumber(v19.Price) or 0)
 					end
 				end
@@ -2228,8 +2189,7 @@ Restock: %s
 			end,
 			AutoHaki = function()
 				if not v18.Character:HasTag("Buso") and beli.Value >= 25000 then
-					tbl6:FireInvoke("BuyHaki", 
-"Buso")
+					tbl6:FireInvoke("BuyHaki", "Buso")
 				elseif v18.Character:HasTag("Buso") and not v18.Character:FindFirstChild("HasBuso") then
 					tbl6:FireInvoke("Buso")
 				end
@@ -2241,8 +2201,7 @@ Restock: %s
 				end
 			end,
 			Checkfruit = function()
-				local backpack = v18 and 
-v18.Backpack
+				local backpack = v18 and v18.Backpack
 				local character2 = v18 and v18.Character
 				local tbl8 = {}
 
@@ -2257,8 +2216,7 @@ v18.Backpack
 				for _, v19 in ipairs(tbl8) do
 					for _, v20 in pairs(v19) do
 						if v20:IsA("Tool") then
-							if v20:FindFirstChild("EatRemote") or 
-v20:FindFirstChild("DropRemote") or v20:GetAttribute("IsPhysical") or v20:GetAttribute("Fruit") or v20.ToolTip ~= "Blox Fruit" and string.find(v20.Name, "Fruit") then
+							if v20:FindFirstChild("EatRemote") or v20:FindFirstChild("DropRemote") or v20:GetAttribute("IsPhysical") or v20:GetAttribute("Fruit") or v20.ToolTip ~= "Blox Fruit" and string.find(v20.Name, "Fruit") then
 								return v20.Name
 							end
 						end
@@ -2271,8 +2229,7 @@ v20:FindFirstChild("DropRemote") or v20:GetAttribute("IsPhysical") or v20:GetAtt
 				local backpack = v18 and v18.Backpack
 
 				if backpack and humanoid and backpack:FindFirstChild(arg2) then
-					
-humanoid:EquipTool(backpack[arg2])
+					humanoid:EquipTool(backpack[arg2])
 				end
 			end,
 			EquipWeapon = function(arg, arg2)
@@ -2551,8 +2508,7 @@ humanoid:EquipTool(backpack[arg2])
 								if not arg3 then
 									return v23
 								end
-								local humanoidRootPart3 = v23:FindFirstChild("HumanoidRootPar
-t") or v23.PrimaryPart
+								local humanoidRootPart3 = v23:FindFirstChild("HumanoidRootPart") or v23.PrimaryPart
 
 								if humanoidRootPart3 then
 									local magnitude = (humanoidRootPart2.Position - humanoidRootPart3.Position).Magnitude
@@ -2658,16 +2614,14 @@ t") or v23.PrimaryPart
 			local n5 = 0
 
 			for _, v21 in v19, children, v20 do
-				if v21 ~= arg2 and v21.Name == 
-arg2.Name and tbl6:IsReady(v21) and not v21:HasTag("QuantumBringTag") and not v3:GetPlayerFromCharacter(v21) then
+				if v21 ~= arg2 and v21.Name == arg2.Name and tbl6:IsReady(v21) and not v21:HasTag("QuantumBringTag") and not v3:GetPlayerFromCharacter(v21) then
 					local humanoidRootPart4 = v21:FindFirstChild("HumanoidRootPart") or v21.PrimaryPart
 					local humanoid2 = v21:FindFirstChildOfClass("Humanoid")
 
 					if humanoidRootPart4 and humanoid2 and humanoid2.Health > 0 then
 						local position = humanoidRootPart4.Position
 
-						if (position - humanoidRootPart3.Position).Magnitude <= n3 and (position - 
-humanoidRootPart2.Position).Magnitude <= n3 then
+						if (position - humanoidRootPart3.Position).Magnitude <= n3 and (position - humanoidRootPart2.Position).Magnitude <= n3 then
 							local flag4 = false
 
 							for _, v22 in next, tbl9, nil do
@@ -2723,8 +2677,7 @@ humanoidRootPart2.Position).Magnitude <= n3 then
 				local n4 = 0
 
 				while true do
-					if tbl.BringMonster and arg.Parent and humanoidRootPart2.Parent and humanoid2.Health > 0 and arg:HasTag("QuantumBringTag") and 
-tick() < n3 then
+					if tbl.BringMonster and arg.Parent and humanoidRootPart2.Parent and humanoid2.Health > 0 and arg:HasTag("QuantumBringTag") and tick() < n3 then
 						local character2 = v18.Character
 						character2 = character2 and character2:FindFirstChild("HumanoidRootPart")
 						local bringCache = tbl8.BringCache and tbl8.BringCache[name]
@@ -2766,8 +2719,7 @@ tick() < n3 then
 						bringBodyPos:Destroy()
 					end
 
-					if 
-arg:HasTag("QuantumBringTag") then
+					if arg:HasTag("QuantumBringTag") then
 						arg:RemoveTag("QuantumBringTag")
 					end
 
@@ -2809,8 +2761,7 @@ arg:HasTag("QuantumBringTag") then
 				return
 			end
 			tbl8.MobCycle[arg2] = (tbl8.MobCycle[arg2] or 0) % #v19 + 1
-			tweenManager:topos(CFrame.new(v19[tbl8.MobCycle[arg2]].Position + 
-Vector3.new(0, math.max(tonumber(tbl.PosY) or 15, 1), 0)))
+			tweenManager:topos(CFrame.new(v19[tbl8.MobCycle[arg2]].Position + Vector3.new(0, math.max(tonumber(tbl.PosY) or 15, 1), 0)))
 
 			task.delay(1, function()
 				tbl8.NextSpawnCooldown[arg2] = nil
@@ -2964,8 +2915,7 @@ Vector3.new(0, math.max(tonumber(tbl.PosY) or 15, 1), 0)))
 
 		tbl8.AttackMob = function(arg)
 			arg:AutoHaki()
-			
-arg:EquipWeapon(tbl.AutoFarmWeapon)
+			arg:EquipWeapon(tbl.AutoFarmWeapon)
 		end
 
 		tbl8.SafeTween = function(arg, arg2, arg3)
@@ -3022,8 +2972,7 @@ arg:EquipWeapon(tbl.AutoFarmWeapon)
 		local quest = v18 and v18:FindFirstChild("PlayerGui") and v18.PlayerGui:FindFirstChild("Main") and v18.PlayerGui.Main:FindFirstChild("Quest")
 
 		if quest and quest.Visible then
-			local container = 
-quest:FindFirstChild("Container")
+			local container = quest:FindFirstChild("Container")
 			local questTitle = container and container:FindFirstChild("QuestTitle")
 			questTitle = questTitle and questTitle:FindFirstChild("Title")
 
@@ -3054,8 +3003,7 @@ quest:FindFirstChild("Container")
 					local flag4 = type(v20) == "string"
 
 					if flag4 then
-						flag4 = v20:lower() == v19:lower() or v19:lower():find(v20:lower(), 1, true) 
-or v20:lower():find(v19:lower(), 1, true)
+						flag4 = v20:lower() == v19:lower() or v19:lower():find(v20:lower(), 1, true) or v20:lower():find(v19:lower(), 1, true)
 					end
 
 					if flag4 then
@@ -3071,8 +3019,7 @@ or v20:lower():find(v19:lower(), 1, true)
 			end
 		end
 
-		local quest = v18 and v18:FindFirstChild("PlayerGui") and v18.PlayerGui:FindFirstChild("Main") 
-and v18.PlayerGui.Main:FindFirstChild("Quest")
+		local quest = v18 and v18:FindFirstChild("PlayerGui") and v18.PlayerGui:FindFirstChild("Main") and v18.PlayerGui.Main:FindFirstChild("Quest")
 		if not quest or not quest.Visible then
 			return false
 		end
@@ -3182,8 +3129,7 @@ and v18.PlayerGui.Main:FindFirstChild("Quest")
 					for i = #v19, 6, -1 do
 						local v20 = v19[i]
 
-						if type(v20) == "table" and v20[1] 
-and v20[2] and v20[3] and v20[4] then
+						if type(v20) == "table" and v20[1] and v20[2] and v20[3] and v20[4] then
 							if n >= v20[2] and utilities:CheckMon(v20[1]) then
 								tbl8 = { v20[1], v20[3], v20[4], n }
 								break
@@ -3227,8 +3173,7 @@ and v20[2] and v20[3] and v20[4] then
 							local humanoidRootPart2 = v18.Character and v18.Character:FindFirstChild("HumanoidRootPart")
 							local enemies2 = utilities:GetEnemies(v20[3])
 							local humanoidRootPart3 = enemies2 and (enemies2:FindFirstChild("HumanoidRootPart") or enemies2.PrimaryPart)
-							local magnitude = 
-humanoidRootPart2 and humanoidRootPart3 and (humanoidRootPart2.Position - humanoidRootPart3.Position).Magnitude or 0
+							local magnitude = humanoidRootPart2 and humanoidRootPart3 and (humanoidRootPart2.Position - humanoidRootPart3.Position).Magnitude or 0
 							if magnitude <= 3000 or magnitude == 0 then
 								return { v20[3], v20[4], v20[5], n }
 							end
@@ -3291,8 +3236,7 @@ humanoidRootPart2 and humanoidRootPart3 and (humanoidRootPart2.Position - humano
 		return nil
 	end
 
-	local lua4 = lua3 or fn5("dev/
-testers.lua")
+	local lua4 = lua3 or fn5("dev/testers.lua")
 
 	tbl6.SendNotify = function(arg, arg2, arg3, arg4, arg5, arg6)
 		pcall(function()
@@ -3341,8 +3285,7 @@ testers.lua")
 			if typeof(position) == "Instance" then
 				if position.Parent and position:IsDescendantOf(workspace) then
 					local isModel = position:IsA("Model") and position or position.Parent
-					isModel = isModel and isModel:FindFirstChildOfClass("Human
-oid")
+					isModel = isModel and isModel:FindFirstChildOfClass("Humanoid")
 
 					if not isModel or isModel.Health > 0 then
 						if position:IsA("BasePart") then
@@ -3386,8 +3329,7 @@ oid")
 				local humanoid2 = character2:FindFirstChildOfClass("Humanoid")
 
 				if not humanoid2 or humanoid2.Health > 0 then
-					local humanoidRootPart3 = character2:FindFirstChild("Humanoid
-RootPart") or character2:FindFirstChild("Head") or character2.PrimaryPart
+					local humanoidRootPart3 = character2:FindFirstChild("HumanoidRootPart") or character2:FindFirstChild("Head") or character2.PrimaryPart
 					if humanoidRootPart3 then
 						return humanoidRootPart3.Position
 					end
@@ -3518,8 +3460,7 @@ RootPart") or character2:FindFirstChild("Head") or character2.PrimaryPart
 			for k, v21 in next, GuideModule.Data.NPCList, nil do
 				if v21 and type(v21) == "table" then
 					local str6 = tostring(v21.NPCName or ""):lower()
-					local str7 = 
-tostring(v21.InternalQuestName or ""):lower()
+					local str7 = tostring(v21.InternalQuestName or ""):lower()
 
 					if str4 ~= "" and (str6:find(str4, 1, true) or str7:find(str4, 1, true)) or str5 ~= "" and #str5 >= 4 and str6:find(str5, 1, true) then
 						local v22 = fn14(k, v21)
@@ -3533,8 +3474,7 @@ tostring(v21.InternalQuestName or ""):lower()
 			local lastClosestNPC = GuideModule.Data.LastClosestNPC
 
 			if lastClosestNPC then
-				for k, v21 in next, 
-GuideModule.Data.NPCList, nil do
+				for k, v21 in next, GuideModule.Data.NPCList, nil do
 					if v21 and v21.NPCName == lastClosestNPC then
 						local v22 = fn14(k, v21)
 						if v22 then
@@ -3552,8 +3492,7 @@ GuideModule.Data.NPCList, nil do
 			local str4 = arg2
 
 			if arg2 then
-				str4 = arg2:gsub("Quest.*", 
-""):gsub("%d+", ""):lower()
+				str4 = arg2:gsub("Quest.*", ""):gsub("%d+", ""):lower()
 			end
 
 			str4 = str4 or ""
@@ -3611,8 +3550,7 @@ GuideModule.Data.NPCList, nil do
 
 					for _, v24 in v22, children, v23 do
 						if v24:IsA("BasePart") then
-							utilities.SpawnCache = 
-utilities.SpawnCache or {}
+							utilities.SpawnCache = utilities.SpawnCache or {}
 							utilities.SpawnCache[v24.Name] = utilities.SpawnCache[v24.Name] or {}
 							table.insert(utilities.SpawnCache[v24.Name], v24.CFrame)
 						end
@@ -3660,8 +3598,7 @@ utilities.SpawnCache or {}
 		end
 
 		if tbl.BypassGetQuest then
-			tbl6:FireInvoke("StartQuest", v24, 
-v25)
+			tbl6:FireInvoke("StartQuest", v24, v25)
 
 			if tbl.QuestDebounce then
 				n = tick()
@@ -3693,8 +3630,7 @@ v25)
 			task.wait(0.3)
 		elseif v18.Character and v18.Character:FindFirstChild("HumanoidRootPart") then
 			local position2 = v18.Character.HumanoidRootPart.Position
-			local position3 = typeof(v26) == "CFrame" and v26.Position or 
-typeof(v26) == "Vector3" and v26 or v26.Position
+			local position3 = typeof(v26) == "CFrame" and v26.Position or typeof(v26) == "Vector3" and v26 or v26.Position
 			tweenManager:topos(CFrame.new(position3 - ((position3 - position2).Magnitude > 5 and (position3 - position2).Unit * 5 or Vector3.zero)))
 		else
 			tweenManager:topos(v26)
@@ -3706,8 +3642,7 @@ typeof(v26) == "Vector3" and v26 or v26.Position
 	end
 
 	local tbl8 = {
-		["Blox Fruit"] = { tooltip = "Blox Fruit", keys = "BloxFruitKeys", delay = 
-"BloxFruitDelay" },
+		["Blox Fruit"] = { tooltip = "Blox Fruit", keys = "BloxFruitKeys", delay = "BloxFruitDelay" },
 		Melee = { tooltip = "Melee", keys = "MeleeKeys", delay = "MeleeDelay" },
 		Sword = { tooltip = "Sword", keys = "SwordKeys", delay = "SwordDelay" },
 		Gun = { tooltip = "Gun", keys = "GunKeys", delay = "GunDelay" },
@@ -3722,8 +3657,7 @@ typeof(v26) == "Vector3" and v26 or v26.Position
 			return
 		end
 		local selectSkills = tbl.SelectSkills
-		local tbl9 = type(selectSkills) == "table" and selectSkills or 
-{ selectSkills }
+		local tbl9 = type(selectSkills) == "table" and selectSkills or { selectSkills }
 
 		for _, v22 in next, tbl9, nil do
 			local v23 = tbl8[v22]
@@ -3753,8 +3687,7 @@ typeof(v26) == "Vector3" and v26 or v26.Position
 					local flag4 = typeof(v25) == "EnumItem" and v25 or Enum.KeyCode[v25]
 
 					if flag4 then
-						local n3 = (tbl["HoldTime_" .. 
-(typeof(v25) == "EnumItem" and v25.Name or tostring(v25))] or 0) / 1000
+						local n3 = (tbl["HoldTime_" .. (typeof(v25) == "EnumItem" and v25.Name or tostring(v25))] or 0) / 1000
 						v8:SendKeyEvent(true, flag4, false, game)
 
 						if n3 > 0 then
@@ -3830,8 +3763,7 @@ typeof(v26) == "Vector3" and v26 or v26.Position
 				local webhookPingOnMythical = tbl.WebhookPingOnMythical
 
 				if webhookPingOnMythical then
-					webhookPingOnMythical = tostring(tbl9.Extra):find("Dragon") or 
-tostring(tbl9.Extra):find("Kitsune") or tostring(tbl9.Extra):find("Leopard") or tostring(tbl9.Extra):find("T-Rex") or tostring(tbl9.Extra):find("Mammoth") or tostring(tbl9.Extra):find("Dough")
+					webhookPingOnMythical = tostring(tbl9.Extra):find("Dragon") or tostring(tbl9.Extra):find("Kitsune") or tostring(tbl9.Extra):find("Leopard") or tostring(tbl9.Extra):find("T-Rex") or tostring(tbl9.Extra):find("Mammoth") or tostring(tbl9.Extra):find("Dough")
 				end
 
 				str5 = nil
@@ -3918,8 +3850,7 @@ tostring(tbl9.Extra):find("Kitsune") or tostring(tbl9.Extra):find("Leopard") or 
 
 	tbl2.Webhook.SendDataLog = function(arg, arg2, arg3)
 		local dataLogWebhookUrl = tbl.DataLogWebhookUrl and tbl.DataLogWebhookUrl ~= "" and tbl.DataLogWebhookUrl or tbl.Webhook
-		if not dataLogWebhookUrl or 
-dataLogWebhookUrl == "" or typeof(dataLogWebhookUrl) ~= "string" or not dataLogWebhookUrl:find("http") then
+		if not dataLogWebhookUrl or dataLogWebhookUrl == "" or typeof(dataLogWebhookUrl) ~= "string" or not dataLogWebhookUrl:find("http") then
 			return
 		end
 		local n2 = level and level.Value or 0
@@ -3945,8 +3876,7 @@ dataLogWebhookUrl == "" or typeof(dataLogWebhookUrl) ~= "string" or not dataLogW
 
 		str5 = str5 or "Unknown Sea"
 		local str6 = v18:FindFirstChild("leaderstats") and v18.leaderstats:FindFirstChild("Bounty/Honor") and v18.leaderstats["Bounty/Honor"].Value or "N/A"
-		local activeFunction = 
-tbl6.ActiveFunction or "Idle"
+		local activeFunction = tbl6.ActiveFunction or "Idle"
 		local startTime = tbl2.Runtime.StartTime
 		local v22 = fn16(tick() - startTime)
 		local n8 = math.floor(v2:GetRealPhysicsFPS())
@@ -3972,8 +3902,7 @@ tbl6.ActiveFunction or "Idle"
 
 		local tbl12 = {
 			name = "Equipment & Status",
-			value = "**Active Farm:** `" .. 
-activeFunction .. "`\n**Equipped:** " .. fn17() .. "\n**Elapsed Time:** " .. v22 .. "\n**Performance:** " .. n8 .. " FPS | " .. n9 .. " ms",
+			value = "**Active Farm:** `" .. activeFunction .. "`\n**Equipped:** " .. fn17() .. "\n**Elapsed Time:** " .. v22 .. "\n**Performance:** " .. n8 .. " FPS | " .. n9 .. " ms",
 			inline = false,
 		}
 
@@ -4017,8 +3946,7 @@ activeFunction .. "`\n**Equipped:** " .. fn17() .. "\n**Elapsed Time:** " .. v22
 							if isOk then
 								local v24 = result:unwrap()
 
-								if v24 and v24.Index and 
-v24.Index.DebugLabel then
+								if v24 and v24.Index and v24.Index.DebugLabel then
 									str7 = tostring(v24.Index.DebugLabel)
 								end
 							end
@@ -4092,8 +4020,7 @@ v24.Index.DebugLabel then
 		end
 
 		if arg3 then
-			table.insert(tbl9, { name = "Log 
-Details", value = arg3, inline = false })
+			table.insert(tbl9, { name = "Log Details", value = arg3, inline = false })
 		end
 
 		PostWebhook(dataLogWebhookUrl, {
@@ -4106,8 +4033,7 @@ Details", value = arg3, inline = false })
 					thumbnail = {
 						url = "https://www.roblox.com/headshot-thumbnail/image?userId=" .. v18.UserId .. "&width=420&height=420&format=png",
 					},
-					footer = { text = "Quantum Onyx | 
-" .. os.date("%X") },
+					footer = { text = "Quantum Onyx | " .. os.date("%X") },
 					timestamp = DateTime.now():ToIsoDate(),
 				},
 			},
@@ -4122,8 +4048,7 @@ Details", value = arg3, inline = false })
 	local tbl9 = {}
 
 	tbl6.GetPedestal = function()
-		if not map:FindFirstChild("Turtle") or not map.Turtle:FindFirstChild("Cursed") 
-then
+		if not map:FindFirstChild("Turtle") or not map.Turtle:FindFirstChild("Cursed") then
 			return nil
 		end
 		local cursed = map.Turtle.Cursed
@@ -4259,8 +4184,7 @@ then
 	end
 
 	GetHeadshotImage = function(arg)
-		return 
-string.format("https://www.roblox.com/headshot-thumbnail/image?userId=%d&width=420&height=420&format=png", arg)
+		return string.format("https://www.roblox.com/headshot-thumbnail/image?userId=%d&width=420&height=420&format=png", arg)
 	end
 
 	tbl6._ActiveESPs = tbl6._ActiveESPs or {}
@@ -4286,8 +4210,7 @@ string.format("https://www.roblox.com/headshot-thumbnail/image?userId=%d&width=4
 		local folder = Instance.new("Folder", adornee)
 		folder.Name = "ESPquantumONYX"
 		tbl6._ActiveESPs[adornee] = { Folder = folder, Category = arg4 or "General" }
-		local n2 = math.clamp(adornee.Size.Y / 2 + 2.2, 
-2.6, 40)
+		local n2 = math.clamp(adornee.Size.Y / 2 + 2.2, 2.6, 40)
 
 		if arg4 == "Player" then
 			n2 = 2.4
@@ -4302,8 +4225,7 @@ string.format("https://www.roblox.com/headshot-thumbnail/image?userId=%d&width=4
 		billboardGui.LightInfluence = 0
 		billboardGui.MaxDistance = 100000
 		billboardGui.ClipsDescendants = false
-		local frame = Instance.new("Frame", 
-billboardGui)
+		local frame = Instance.new("Frame", billboardGui)
 		frame.Name = "IconContainer"
 		frame.Size = UDim2.new(0, 28, 0, 28)
 		frame.Position = UDim2.new(0, 0, 0.5, -14)
@@ -4314,8 +4236,7 @@ billboardGui)
 		uiStroke.Color = color or Color3.fromRGB(255, 255, 255)
 		uiStroke.Thickness = 1.2
 		local imageLabel = Instance.new("ImageLabel", frame)
-		imageLabel.BackgroundTransparency 
-= 1
+		imageLabel.BackgroundTransparency = 1
 		imageLabel.Size = UDim2.new(1, 0, 1, 0)
 		imageLabel.Image = "rbxassetid://0"
 		Instance.new("UICorner", imageLabel).CornerRadius = UDim.new(1, 0)
@@ -4378,8 +4299,7 @@ billboardGui)
 			textLabel2.BackgroundTransparency = 1
 			textLabel2.Size = UDim2.new(1, 0, 1, 0)
 			textLabel2.TextSize = 9
-			textLabel2.Font = 
-Enum.Font.GothamBold
+			textLabel2.Font = Enum.Font.GothamBold
 			textLabel2.TextStrokeTransparency = 0.15
 			textLabel2.TextColor3 = Color3.fromRGB(255, 255, 255)
 			textLabel2.RichText = true
@@ -4391,8 +4311,7 @@ Enum.Font.GothamBold
 			frame5.BackgroundTransparency = 0.3
 			frame5.BorderSizePixel = 0
 			frame5.ClipsDescendants = true
-			Instance.new("UICorner", 
-frame5).CornerRadius = UDim.new(0, 3)
+			Instance.new("UICorner", frame5).CornerRadius = UDim.new(0, 3)
 			uiStroke3 = Instance.new("UIStroke", frame5)
 			uiStroke3.Color = Color3.fromRGB(70, 180, 255)
 			uiStroke3.Thickness = 0.8
@@ -4415,8 +4334,7 @@ frame5).CornerRadius = UDim.new(0, 3)
 			textLabel3.RichText = true
 		else
 			textLabel.Size = UDim2.new(1, 0, 1, 0)
-			textLabel.Position = UDim2.new(0, 0, 
-0, 0)
+			textLabel.Position = UDim2.new(0, 0, 0, 0)
 			textLabel.TextYAlignment = Enum.TextYAlignment.Center
 			textLabel.TextXAlignment = Enum.TextXAlignment.Center
 		end
@@ -4463,8 +4381,7 @@ frame5).CornerRadius = UDim.new(0, 3)
 						elseif frame.Visible then
 							frame.Visible = false
 							frame2.Position = UDim2.new(0, 0, 0, 0)
-							frame2.Size = UDim2.new(1, 0, 
-1, 0)
+							frame2.Size = UDim2.new(1, 0, 1, 0)
 
 							if not arg3 then
 								textLabel.TextXAlignment = Enum.TextXAlignment.Center
@@ -4479,8 +4396,7 @@ frame5).CornerRadius = UDim.new(0, 3)
 								frame4.Size = UDim2.new(math.clamp(v22, 0, 1), 0, 1, 0)
 
 								if v23 then
-									frame4.BackgroundColor3 = 
-v23
+									frame4.BackgroundColor3 = v23
 									uiStroke2.Color = v23
 								end
 
@@ -4516,8 +4432,7 @@ v23
 		local character2 = v18.Character
 
 		if character2 then
-			if not 
-character2:FindFirstChild("Head") then
+			if not character2:FindFirstChild("Head") then
 				character2:FindFirstChild("HumanoidRootPart")
 			end
 		end
@@ -4528,8 +4443,7 @@ character2:FindFirstChild("Head") then
 		for _, v24 in v22, players, v23 do
 			if v24 ~= v18 and v24.Character then
 				local head = v24.Character:FindFirstChild("Head") or v24.Character:FindFirstChild("HumanoidRootPart")
-				local humanoid2 = v24.Character:FindFirstChildOfClass("Humanoid") or 
-v24.Character:FindFirstChild("Humanoid")
+				local humanoid2 = v24.Character:FindFirstChildOfClass("Humanoid") or v24.Character:FindFirstChild("Humanoid")
 
 				if head and humanoid2 and humanoid2.Health > 0 and not head:FindFirstChild("ESPquantumONYX") then
 					local flag4 = v18.Team ~= nil and v24.Team ~= nil and v24.Team == v18.Team
@@ -4538,8 +4452,7 @@ v24.Character:FindFirstChild("Humanoid")
 						local character3 = v18.Character
 
 						if character3 then
-							character3 = character3:FindFirstChild("Head") or character3:FindFirstChild("Humanoid
-RootPart")
+							character3 = character3:FindFirstChild("Head") or character3:FindFirstChild("HumanoidRootPart")
 						end
 
 						local n2 = character3 and head and head.Parent and math.floor((character3.Position - head.Position).Magnitude) or 0
@@ -4566,8 +4479,7 @@ RootPart")
 							n6 = math.max(tonumber(energy.MaxValue) or 100, 1)
 						else
 							local data2 = v24:FindFirstChild("Data")
-							local level2 = data2 and data2:FindFirstChild("Stats") and data2.Stats:FindFirstChild("Melee") and 
-data2.Stats.Melee:FindFirstChild("Level")
+							local level2 = data2 and data2:FindFirstChild("Stats") and data2.Stats:FindFirstChild("Melee") and data2.Stats.Melee:FindFirstChild("Level")
 							n6 = 100
 							n5 = 100
 
@@ -4598,8 +4510,7 @@ data2.Stats.Melee:FindFirstChild("Level")
 		end)
 	end
 
-	for _, player in ipairs(v3:GetPlayers()) 
-do
+	for _, player in ipairs(v3:GetPlayers()) do
 		fn20(player)
 	end
 
@@ -4614,8 +4525,7 @@ do
 		local children, v23 = worldOrigin.Locations:GetChildren()
 
 		for _, v24 in v22, children, v23 do
-			if v24:IsA("BasePart") and v24.Name ~= "Sea" and not v24:FindFirstChild("ESPquantumONYX
-") then
+			if v24:IsA("BasePart") and v24.Name ~= "Sea" and not v24:FindFirstChild("ESPquantumONYX") then
 				AddESP(v24, Color3.fromRGB(100, 200, 255), function()
 					return string.format("<b><font color='rgb(100,200,255)'>%s</font></b>\n<font color='rgb(200,200,200)'>%d studs</font>", v24.Name, head and math.floor((head.Position - v24.Position).Magnitude) or 0)
 				end, nil, nil, "Island")
@@ -4641,8 +4551,7 @@ do
 						local character2 = v18.Character
 
 						if character2 then
-							character2 = 
-character2:FindFirstChild("Head") or character2:FindFirstChild("HumanoidRootPart")
+							character2 = character2:FindFirstChild("Head") or character2:FindFirstChild("HumanoidRootPart")
 						end
 
 						return string.format("Fruit: <b><font color='rgb(255,170,0)'>%s</font></b>\n<font color='rgb(220,220,220)'>%d studs away</font>", name2, character2 and math.floor((character2.Position - handle.Position).Magnitude) or 0)
@@ -4668,8 +4577,7 @@ character2:FindFirstChild("Head") or character2:FindFirstChild("HumanoidRootPart
 
 			if rootPart and not rootPart:FindFirstChild("ESPquantumONYX") then
 				local str4 = v24.Name:lower()
-				local color = Color3.fromRGB(255, 
-255, 255)
+				local color = Color3.fromRGB(255, 255, 255)
 				local str5 = "rbxassetid://0"
 				local str6 = "Chest"
 
@@ -4683,8 +4591,7 @@ character2:FindFirstChild("Head") or character2:FindFirstChild("HumanoidRootPart
 					str6 = "Gold Chest"
 				elseif str4:find("diamond") then
 					color = Color3.fromRGB(0, 230, 255)
-					str5 = 
-"rbxassetid://103232045481498"
+					str5 = "rbxassetid://103232045481498"
 					str6 = "Diamond Chest"
 				end
 
@@ -4695,8 +4602,7 @@ character2:FindFirstChild("Head") or character2:FindFirstChild("HumanoidRootPart
 						character2 = character2:FindFirstChild("Head") or character2:FindFirstChild("HumanoidRootPart")
 					end
 
-					return string.format("<b><font color='rgb(%d,%d,%d)'>%s</font></b>\n<font color='rgb(200,200,200)'>%d studs</font>", color.R * 255, color.G * 255, color.B * 255, str6, character2 and math.floor((character2.Position - 
-rootPart.Position).Magnitude) or 0)
+					return string.format("<b><font color='rgb(%d,%d,%d)'>%s</font></b>\n<font color='rgb(200,200,200)'>%d studs</font>", color.R * 255, color.G * 255, color.B * 255, str6, character2 and math.floor((character2.Position - rootPart.Position).Magnitude) or 0)
 				end, function()
 					return str5
 				end, nil, "Chest")
@@ -4710,8 +4616,7 @@ rootPart.Position).Magnitude) or 0)
 		["Purple Jelly Berry"] = Color3.fromRGB(190, 80, 255),
 		["Pink Pig Berry"] = Color3.fromRGB(255, 130, 180),
 		["Blue Icicle Berry"] = Color3.fromRGB(80, 210, 255),
-		["Green Toad Berry"] = 
-Color3.fromRGB(65, 235, 95),
+		["Green Toad Berry"] = Color3.fromRGB(65, 235, 95),
 		["Orange Berry"] = Color3.fromRGB(255, 145, 35),
 		["White Cloud Berry"] = Color3.fromRGB(240, 240, 255),
 	}
@@ -4766,8 +4671,7 @@ Color3.fromRGB(65, 235, 95),
 						if isBasePart then
 							meshPart = isBasePart
 						else
-							meshPart = 
-child:FindFirstChildOfClass("MeshPart") or child:FindFirstChildWhichIsA("BasePart") or child.PrimaryPart
+							meshPart = child:FindFirstChildOfClass("MeshPart") or child:FindFirstChildWhichIsA("BasePart") or child.PrimaryPart
 						end
 
 						if meshPart and not meshPart:FindFirstChild("ESPquantumONYX") then
@@ -4819,8 +4723,7 @@ child:FindFirstChildOfClass("MeshPart") or child:FindFirstChildWhichIsA("BasePar
 							if v25 then
 								local part = tbl11[str4]
 
-								if not part or not part.Parent 
-then
+								if not part or not part.Parent then
 									part = Instance.new("Part")
 									part.Name = "BerryAnchor_" .. v24
 									part.Size = Vector3.new(1.2, 1.2, 1.2)
@@ -4844,8 +4747,7 @@ then
 											character2 = character2:FindFirstChild("Head") or character2:FindFirstChild("HumanoidRootPart")
 										end
 
-										return string.format("Berry: <b><font color='rgb(%d,%d,%d)'>%s</font></b>\n<font color='rgb(220,220,220)'>%d studs</font>", v26.R * 255, v26.G * 255, v26.B * 255, v24, character2 and math.floor((character2.Position - 
-part.Position).Magnitude) or 0)
+										return string.format("Berry: <b><font color='rgb(%d,%d,%d)'>%s</font></b>\n<font color='rgb(220,220,220)'>%d studs</font>", v26.R * 255, v26.G * 255, v26.B * 255, v24, character2 and math.floor((character2.Position - part.Position).Magnitude) or 0)
 									end, nil, nil, "Berry")
 								end
 							end
@@ -4991,8 +4893,7 @@ part.Position).Magnitude) or 0)
 			end)
 		end
 
-		local vehicleSeat = 
-arg:FindFirstChildWhichIsA("VehicleSeat", true) or arg:FindFirstChild("VehicleSeat", true) or arg:FindFirstChildWhichIsA("Seat", true) or arg.PrimaryPart
+		local vehicleSeat = arg:FindFirstChildWhichIsA("VehicleSeat", true) or arg:FindFirstChild("VehicleSeat", true) or arg:FindFirstChildWhichIsA("Seat", true) or arg.PrimaryPart
 
 		if vehicleSeat and vehicleSeat:IsA("BasePart") then
 			local boatProtectBP = vehicleSeat:FindFirstChild("BoatProtectBP")
@@ -5013,8 +4914,7 @@ arg:FindFirstChildWhichIsA("VehicleSeat", true) or arg:FindFirstChild("VehicleSe
 
 			if not boatProtectBV then
 				local bodyVelocity = Instance.new("BodyVelocity")
-				bodyVelocity.Name = 
-"BoatProtectBV"
+				bodyVelocity.Name = "BoatProtectBV"
 				bodyVelocity.MaxForce = Vector3.new(math.huge, math.huge, math.huge)
 				bodyVelocity.Velocity = Vector3.zero
 				bodyVelocity.P = 100000
@@ -5069,8 +4969,7 @@ arg:FindFirstChildWhichIsA("VehicleSeat", true) or arg:FindFirstChild("VehicleSe
 		if v19 then
 			local character2 = v19.Character
 			local humanoid2 = character2 and character2:FindFirstChildOfClass("Humanoid")
-			local humanoidRootPart3 = character2 and (character2:FindFirstChild("Humanoid
-RootPart") or character2.PrimaryPart)
+			local humanoidRootPart3 = character2 and (character2:FindFirstChild("HumanoidRootPart") or character2.PrimaryPart)
 			if character2 and character2.Parent and humanoid2 and humanoid2.Health > 0 and humanoidRootPart3 and not fn23(v19) then
 				return v19
 			end
@@ -5095,8 +4994,7 @@ RootPart") or character2.PrimaryPart)
 				local humanoid2 = player.Character:FindFirstChildOfClass("Humanoid")
 				local humanoidRootPart3 = player.Character:FindFirstChild("HumanoidRootPart") or player.Character.PrimaryPart
 
-				if humanoid2 and 
-humanoid2.Health > 0 and humanoidRootPart3 and not fn23(player) then
+				if humanoid2 and humanoid2.Health > 0 and humanoidRootPart3 and not fn23(player) then
 					local magnitude = (humanoidRootPart3.Position - character2.Position).Magnitude
 
 					if magnitude < huge then
@@ -5125,8 +5023,7 @@ humanoid2.Health > 0 and humanoidRootPart3 and not fn23(player) then
 			return false
 		end
 
-		if arg.Team and v18.Team and 
-arg.Team == v18.Team then
+		if arg.Team and v18.Team and arg.Team == v18.Team then
 			return false
 		end
 		return true
@@ -5221,8 +5118,7 @@ arg.Team == v18.Team then
 				local v22 = nil
 
 				for _, v23 in ipairs(v5:GetTagged("_ChestTagged")) do
-					if v23:IsA("BasePart") and 
-v23.Parent and v23:GetAttribute("IsDisabled") ~= true then
+					if v23:IsA("BasePart") and v23.Parent and v23:GetAttribute("IsDisabled") ~= true then
 						local v24 = v18:DistanceFromCharacter(v23.Position)
 
 						if v24 < huge then
@@ -5249,8 +5145,7 @@ v23.Parent and v23:GetAttribute("IsDisabled") ~= true then
 			end,
 			GetCurrentRaidIslandIndex = function(arg)
 				local raidIslands = arg:GetRaidIslands()
-				if raidIslands and raidIslands.Name:match("Island 
-(%d+)") then
+				if raidIslands and raidIslands.Name:match("Island (%d+)") then
 					return tonumber(raidIslands.Name:match("Island (%d+)"))
 				end
 				return nil
@@ -5293,8 +5188,7 @@ v23.Parent and v23:GetAttribute("IsDisabled") ~= true then
 				for _, child in ipairs(v2.Enemies:GetChildren()) do
 					local humanoidRootPart3 = child:FindFirstChild("HumanoidRootPart") or child.PrimaryPart
 					local humanoid2 = child:FindFirstChildOfClass("Humanoid")
-					if humanoidRootPart3 and humanoid2 and humanoid2.Health > 0 
-and (humanoidRootPart3.Position - Vector3.new(-5542, 314, -2971)).Magnitude <= 1200 and not string.find(child.Name:lower(), "indra") and not string.find(child.Name, "Boss") and child.Name ~= "Blank Buddy" then
+					if humanoidRootPart3 and humanoid2 and humanoid2.Health > 0 and (humanoidRootPart3.Position - Vector3.new(-5542, 314, -2971)).Magnitude <= 1200 and not string.find(child.Name:lower(), "indra") and not string.find(child.Name, "Boss") and child.Name ~= "Blank Buddy" then
 						return child
 					end
 				end
@@ -5302,8 +5196,7 @@ and (humanoidRootPart3.Position - Vector3.new(-5542, 314, -2971)).Magnitude <= 1
 				return nil
 			end,
 			PreventHappen = function()
-				if utilities:Checkfruit() or utilities:CheckToolName("Microchip") or utilities:CheckToolName("Special Microchip") or utilities:CheckToolName("Fist of Darkness") or utilities:CheckToolName("God's 
-Chalice") or v18.PlayerGui.Main.TopHUDList.RaidTimer.Visible or v18:GetAttribute("IslandRaiding") then
+				if utilities:Checkfruit() or utilities:CheckToolName("Microchip") or utilities:CheckToolName("Special Microchip") or utilities:CheckToolName("Fist of Darkness") or utilities:CheckToolName("God's Chalice") or v18.PlayerGui.Main.TopHUDList.RaidTimer.Visible or v18:GetAttribute("IslandRaiding") then
 					return true
 				end
 				return false
@@ -5318,8 +5211,7 @@ Chalice") or v18.PlayerGui.Main.TopHUDList.RaidTimer.Visible or v18:GetAttribute
 				local n2 = 0
 
 				for i = 1, 100 do
-					local v23 = 
-dungeon:FindFirstChild(tostring(i))
+					local v23 = dungeon:FindFirstChild(tostring(i))
 
 					if v23 then
 						local magnitude = (humanoidRootPart.Position - v23:GetPivot().Position).Magnitude
@@ -5358,8 +5250,7 @@ dungeon:FindFirstChild(tostring(i))
 					if child.Value > 0 then
 						for _, child2 in pairs(enemies:GetChildren()) do
 							if child2:IsA("Model") and string.find(child2.Name, child.Name) and child2:FindFirstChild("HumanoidRootPart") and child2:FindFirstChild("HazeESP") then
-								local v22 = 
-v18:DistanceFromCharacter(child2.HumanoidRootPart.Position)
+								local v22 = v18:DistanceFromCharacter(child2.HumanoidRootPart.Position)
 
 								if v22 < huge then
 									position2 = child2.HumanoidRootPart.Position
@@ -5415,8 +5306,7 @@ v18:DistanceFromCharacter(child2.HumanoidRootPart.Position)
 				local children, v23 = map["Boat Castle"].Summoner:FindFirstChild("Circle"):GetChildren()
 
 				for _, v24 in v22, children, v23 do
-					if v24 and v24.Name == "Part" and v24:FindFirstChild("Part") and 
-v24.Part.BrickColor ~= BrickColor.new("Lime green") then
+					if v24 and v24.Name == "Part" and v24:FindFirstChild("Part") and v24.Part.BrickColor ~= BrickColor.new("Lime green") then
 						return v24.Part
 					end
 				end
@@ -5497,8 +5387,7 @@ v24.Part.BrickColor ~= BrickColor.new("Lime green") then
 				return flag4, str4, n2, n3
 			end,
 			TaskDone = function()
-				local notifications = 
-v18.PlayerGui:FindFirstChild("Notifications")
+				local notifications = v18.PlayerGui:FindFirstChild("Notifications")
 
 				if notifications then
 					local v22 = next
@@ -5537,8 +5426,7 @@ v18.PlayerGui:FindFirstChild("Notifications")
 					end
 
 					if isPlaying then
-						local str4 = 
-playingAnimationTrack.Name:lower()
+						local str4 = playingAnimationTrack.Name:lower()
 						local animation = playingAnimationTrack.Animation
 						animation = animation and animation.Name:lower() or ""
 
@@ -5629,8 +5517,7 @@ playingAnimationTrack.Name:lower()
 					end
 				end
 			elseif type(seaEventTargets) == "string" then
-				table.insert(v22, tbl15[seaEventTargets] or 
-seaEventTargets)
+				table.insert(v22, tbl15[seaEventTargets] or seaEventTargets)
 			end
 
 			return v22
@@ -5673,8 +5560,7 @@ seaEventTargets)
 			local tbl17 = { "Level 1", "Level 2", "Level 3", "Level 4", "Level 5", "Level 6", "Infinite" }
 
 			local tbl18 = {
-				["Level 1"] = CFrame.new(-21998.375, 30.0006, 
--682.309),
+				["Level 1"] = CFrame.new(-21998.375, 30.0006, -682.309),
 				["Level 2"] = CFrame.new(-26779.5215, 30.0005, -822.858),
 				["Level 3"] = CFrame.new(-31171.957, 30.0001, -2256.9377),
 				["Level 4"] = CFrame.new(-34054.6875, 30.2187, -2560.1201),
@@ -5697,8 +5583,7 @@ seaEventTargets)
 			local tagged, v23 = v5:GetTagged("BerryBush")
 
 			for _, v24 in v22, tagged, v23 do
-				for k, v25 in 
-pairs(v24:GetAttributes()) do
+				for k, v25 in pairs(v24:GetAttributes()) do
 					if k:sub(1, 12) == "_BerryCFrame" and type(v25) == "string" and #v25 > 0 then
 						return true
 					end
@@ -5730,8 +5615,7 @@ pairs(v24:GetAttributes()) do
 				return
 			end
 			local humanoid2 = arg2:FindFirstChildOfClass("Humanoid")
-			local humanoidRootPart3 = 
-arg2:FindFirstChild("HumanoidRootPart") or arg2.PrimaryPart
+			local humanoidRootPart3 = arg2:FindFirstChild("HumanoidRootPart") or arg2.PrimaryPart
 			if not humanoidRootPart3 then
 				return
 			end
@@ -5743,8 +5627,7 @@ arg2:FindFirstChild("HumanoidRootPart") or arg2.PrimaryPart
 
 			if arg2:IsDescendantOf(v2) then
 				if tbl.MasteryFarm then
-					if humanoid2 and humanoid2.Health / humanoid2.MaxHealth > 
-tbl.HealthMob / 100 then
+					if humanoid2 and humanoid2.Health / humanoid2.MaxHealth > tbl.HealthMob / 100 then
 						humanoidRootPart2 = nil
 						utilities:EquipWeapon()
 					else
@@ -5780,8 +5663,7 @@ tbl.HealthMob / 100 then
 			local boats2 = v2:FindFirstChild("Boats")
 
 			if flag4 and boats2 then
-				for _, child in 
-ipairs(boats2:GetChildren()) do
+				for _, child in ipairs(boats2:GetChildren()) do
 					local owner = child:FindFirstChild("Owner")
 
 					if owner then
@@ -5896,8 +5778,7 @@ ipairs(boats2:GetChildren()) do
 		end
 
 		tbl13.AttackTree = function()
-			local eagleBossArena = map:FindFirstChild("TikiOutpost") and map.TikiOutpost:FindFirstChild("IslandModel") and map.TikiOutpost.IslandModel:FindFirstChild("IslandChunks") and map.TikiOutpost.IslandModel.IslandChunks:FindFirstChild("D") and map.TikiOutpost.IslandModel.IslandCh
-unks.D:FindFirstChild("EagleBossArena")
+			local eagleBossArena = map:FindFirstChild("TikiOutpost") and map.TikiOutpost:FindFirstChild("IslandModel") and map.TikiOutpost.IslandModel:FindFirstChild("IslandChunks") and map.TikiOutpost.IslandModel.IslandChunks:FindFirstChild("D") and map.TikiOutpost.IslandModel.IslandChunks.D:FindFirstChild("EagleBossArena")
 			if not eagleBossArena then
 				return
 			end
@@ -5908,8 +5789,7 @@ unks.D:FindFirstChild("EagleBossArena")
 
 					if v22 then
 						local position2 = v22.CFrame.Position
-						tweenManager:topos(v22.CFrame * 
-CFrame.new(0, 15, 0))
+						tweenManager:topos(v22.CFrame * CFrame.new(0, 15, 0))
 
 						if v18:DistanceFromCharacter(position2) <= 75 then
 							if tbl.ShootGunTyrant then
@@ -5918,8 +5798,7 @@ CFrame.new(0, 15, 0))
 								if not v18.Character:FindFirstChild(selectGunTyrant) then
 									local skullGuitar = v18.Backpack:FindFirstChild(selectGunTyrant) or v18.Backpack:FindFirstChild("Skull Guitar")
 
-									if skullGuitar and v18.Character:FindFirstChild("Humano
-id") then
+									if skullGuitar and v18.Character:FindFirstChild("Humanoid") then
 										v18.Character.Humanoid:EquipTool(skullGuitar)
 									else
 										tbl6:FireInvoke("LoadItem", selectGunTyrant)
@@ -5933,8 +5812,7 @@ id") then
 								customShoot(position2)
 								local tool = v18.Character:FindFirstChildOfClass("Tool")
 
-								if tool and 
-tool:FindFirstChild("RemoteEvent") then
+								if tool and tool:FindFirstChild("RemoteEvent") then
 									pcall(function()
 										tool.RemoteEvent:FireServer("TAP", position2)
 									end)
@@ -5986,8 +5864,7 @@ tool:FindFirstChild("RemoteEvent") then
 		local tbl14 = {}
 
 		if tbl6.FunctionList then
-			for _, v22 in ipairs(tbl6.FunctionList) 
-do
+			for _, v22 in ipairs(tbl6.FunctionList) do
 				if tbl and tbl[v22.Name] then
 					table.insert(tbl14, v22.Name)
 				end
@@ -6024,8 +5901,7 @@ do
 			lua4 = fn5("dev/testers.lua")
 		end
 
-		if not lua4 or not lua4.CreateWindow 
-then
+		if not lua4 or not lua4.CreateWindow then
 			warn("[Quantum ERROR] Critical: UI Library failed to load!")
 			return
 		end
@@ -6040,8 +5916,7 @@ then
 				{ Name = "Vin ", Role = "ServerOwner" },
 				{ Name = "Flazhy ", Role = "MainDeveloper" },
 				{ Name = "Kiel ", Role = "WebDesigner" },
-				{ Name = "CudalPH ", Role = 
-"Tester" },
+				{ Name = "CudalPH ", Role = "Tester" },
 				{ Name = "Pierce ", Role = "Support" },
 			},
 			SaveFile = "BloxFruits",
@@ -6082,8 +5957,7 @@ then
 					tbl[arg4] = arg7
 
 					if arg7 then
-						if tbl6.Functions and tbl6.Functions[arg4] and 
-tbl6.Functions[arg4].Start then
+						if tbl6.Functions and tbl6.Functions[arg4] and tbl6.Functions[arg4].Start then
 							tbl6.Functions[arg4].Start()
 						end
 
@@ -6159,8 +6033,7 @@ tbl6.Functions[arg4].Start then
 					tbl[arg4] = arg7
 				end
 
-				local flag4 = tbl16.save ~= false and 
-arg4 or nil
+				local flag4 = tbl16.save ~= false and arg4 or nil
 
 				return arg2:addSlider(arg3, arg5, arg6, arg7, function(arg9)
 					if tbl16.global then
@@ -6522,8 +6395,7 @@ arg4 or nil
 			{
 				Label = "Give Celestial Art",
 				Callback = function()
-					if lua2 and lua2.GiveCelestialArt 
-then
+					if lua2 and lua2.GiveCelestialArt then
 						lua2:GiveCelestialArt()
 					end
 				end,
@@ -6591,8 +6463,7 @@ then
 		local tbl19 = {
 			OnAutoLoadScript = function()
 				if tbl.AutoLoadScriptonLoad then
-					local str5 = string.format(" task.wait(1) getgenv().Team = \"%s\" loadstring(game:HttpGet(\"https://raw.githubusercontent.com/AteneaNyx/DevAuroraCode/refs/heads/main/DevAuroraQuantumOnyx.lua\"))() ", 
-tbl.TeamSelectLoad or "Pirates")
+					local str5 = string.format(" task.wait(1) getgenv().Team = \"%s\" loadstring(game:HttpGet(\"https://raw.githubusercontent.com/AteneaNyx/DevAuroraCode/refs/heads/main/DevAuroraQuantumOnyx.lua\"))() ", tbl.TeamSelectLoad or "Pirates")
 
 					if not pcall(function()
 						syn.queue_on_teleport(str5)
@@ -6638,8 +6509,7 @@ tbl.TeamSelectLoad or "Pirates")
 						end
 
 						if map2 then
-							map2.Size = Vector3.new(1000, 
-80, 1000)
+							map2.Size = Vector3.new(1000, 80, 1000)
 						end
 					end)
 				end
@@ -6772,8 +6642,7 @@ tbl.TeamSelectLoad or "Pirates")
 			local cframe = GetNearestBoatDealerCF and GetNearestBoatDealerCF()
 
 			if not cframe then
-				cframe = flag3 and CFrame.new(-16927.451, 9.086, 433.864) or flag2 and CFrame.new(-5330, 5, -714) 
-or CFrame.new(94, 5, 1374)
+				cframe = flag3 and CFrame.new(-16927.451, 9.086, 433.864) or flag2 and CFrame.new(-5330, 5, -714) or CFrame.new(94, 5, 1374)
 			end
 
 			if v18.Character and v18.Character:FindFirstChild("HumanoidRootPart") and (v18.Character.HumanoidRootPart.Position - cframe.Position).Magnitude > 35 then
@@ -6901,8 +6770,7 @@ or CFrame.new(94, 5, 1374)
 						local humanoid2 = nearestPlayer and nearestPlayer:FindFirstChildOfClass("Humanoid")
 
 						if nearestPlayer then
-							nearestPlayer = nearestPlayer:FindFirstChild("Head") 
-or nearestPlayer:FindFirstChild("HumanoidRootPart") or nearestPlayer.PrimaryPart
+							nearestPlayer = nearestPlayer:FindFirstChild("Head") or nearestPlayer:FindFirstChild("HumanoidRootPart") or nearestPlayer.PrimaryPart
 						end
 
 						if nearestPlayer and humanoid2 and humanoid2.Health > 0 then
@@ -6940,8 +6808,7 @@ or nearestPlayer:FindFirstChild("HumanoidRootPart") or nearestPlayer.PrimaryPart
 				local currentCamera = v2.CurrentCamera or v2.Camera
 
 				if currentCamera then
-					if humanoid2 and 
-humanoid2.Health > 0 then
+					if humanoid2 and humanoid2.Health > 0 then
 						currentCamera.CameraSubject = humanoid2
 					else
 						local humanoid3 = v18.Character and v18.Character:FindFirstChildOfClass("Humanoid")
@@ -6972,8 +6839,7 @@ humanoid2.Health > 0 then
 			end
 		end
 
-		tbl19.GetPlayerHunterQuest = 
-function()
+		tbl19.GetPlayerHunterQuest = function()
 			if flag3 then
 				pcall(function()
 					tbl6:FireInvoke("PlayerHunter")
@@ -7017,8 +6883,7 @@ function()
 			end
 
 			if flag4 then
-				local n2 = math.max(0, 
-math.floor((arg2 <= 5.5 and 5.5 - arg2 or 24 - arg2 + 5.5) * 60))
+				local n2 = math.max(0, math.floor((arg2 <= 5.5 and 5.5 - arg2 or 24 - arg2 + 5.5) * 60))
 				return string.format("Night Ends in %dm %02ds", math.floor(n2 / 60), n2 % 60)
 			end
 			local n2 = math.max(0, math.floor((18 - arg2) * 60))
@@ -7029,8 +6894,7 @@ math.floor((arg2 <= 5.5 and 5.5 - arg2 or 24 - arg2 + 5.5) * 60))
 		end
 
 		local function fn33()
-			if not 
-v18.Character:FindFirstChild("RaceTransformed") then
+			if not v18.Character:FindFirstChild("RaceTransformed") then
 				return "Not Ready"
 			end
 			local UpgradeRace, v25, v26 = tbl6:FireInvoke("UpgradeRace", "Check")
@@ -7041,8 +6905,7 @@ v18.Character:FindFirstChild("RaceTransformed") then
 			tbl21[5] = "Race Complete"
 			tbl21[6] = (v25 or 2) - 2 .. "/3 Upgrades Done"
 			tbl21[7] = "Can Buy Gear With " .. (v26 or "?") .. " Fragments"
-			tbl21[8] = 10 - (v25 or 10) .. " 
-Training Sessions Left"
+			tbl21[8] = 10 - (v25 or 10) .. " Training Sessions Left"
 			return tbl21[UpgradeRace] or "Unknown"
 		end
 
@@ -7124,8 +6987,7 @@ Training Sessions Left"
 			if v25 then
 				local n2 = os.time() - v25
 				local n3 = math.floor(n2 / 3600)
-				local n4 = math.floor(n2 % 3600 / 
-60)
+				local n4 = math.floor(n2 % 3600 / 60)
 				local n5 = math.floor(n2 % 60)
 				return string.format("%dh %dm %ds", n3, n4, n5)
 			end
@@ -7167,8 +7029,7 @@ Training Sessions Left"
 					return "[Spawned - Held by " .. (v27.DisplayName or v27.Name) .. "]"
 				end
 
-				if character2 and character2:FindFirstChild("Sweet 
-Chalice") or backpack and backpack:FindFirstChild("Sweet Chalice") then
+				if character2 and character2:FindFirstChild("Sweet Chalice") or backpack and backpack:FindFirstChild("Sweet Chalice") then
 					return "[Sweet Chalice - Held by " .. (v27.DisplayName or v27.Name) .. "]"
 				end
 
@@ -7225,8 +7086,7 @@ Chalice") or backpack and backpack:FindFirstChild("Sweet Chalice") then
 				n2 = tonumber(result)
 			end
 
-			local checkelites = 
-gameData.Checkelites and gameData:Checkelites()
+			local checkelites = gameData.Checkelites and gameData:Checkelites()
 			return string.format("%s | %s", checkelites and tostring(checkelites) or "None", tostring(n2))
 		end
 
@@ -7380,8 +7240,7 @@ gameData.Checkelites and gameData:Checkelites()
 			end
 
 			str8 = str8 or "1"
-			attribute2 = attribute2 > 0 and 
-attribute2
+			attribute2 = attribute2 > 0 and attribute2
 
 			if not attribute2 then
 				local n2 = num >= 4500 and 8
@@ -7412,8 +7271,7 @@ attribute2
 			local str5 = "Next Roll: " .. fn45() .. "\n"
 			local str6 = "Bone Roll: " .. fn46() .. "\n"
 			local str7 = "Observation: " .. fn47() .. "\n"
-			local str8 = "Simulation Data: " .. tostring(v18:GetAttribute("SimulationD
-ata") or "N/A")
+			local str8 = "Simulation Data: " .. tostring(v18:GetAttribute("SimulationData") or "N/A")
 			tbl21[1] = str5
 			tbl21[2] = str6
 			tbl21[3] = str7
@@ -7449,8 +7307,7 @@ ata") or "N/A")
 					tweenManager:topos(cframe)
 
 					if v18.Character and v18.Character:FindFirstChild("HumanoidRootPart") and (cframe.Position - v18.Character.HumanoidRootPart.Position).Magnitude <= 5 then
-						v4.Modules.Net["RF/
-InteractDragonQuest"]:InvokeServer({ NPC = "Uzoth", Command = "Upgrade" })
+						v4.Modules.Net["RF/InteractDragonQuest"]:InvokeServer({ NPC = "Uzoth", Command = "Upgrade" })
 					end
 				end
 			end)
@@ -7462,8 +7319,7 @@ InteractDragonQuest"]:InvokeServer({ NPC = "Uzoth", Command = "Upgrade" })
 
 		tbl19.ChangeDracoRace = function()
 			if v18:DistanceFromCharacter(Vector3.new(5773, 1210, 807)) <= 5 then
-				net("RF/InteractDragonQuest"):InvokeServer({ 
-NPC = "Dragon Wizard", Command = "DragonRace" })
+				net("RF/InteractDragonQuest"):InvokeServer({ NPC = "Dragon Wizard", Command = "DragonRace" })
 			else
 				tweenManager:topos(CFrame.new(5773, 1210, 807))
 			end
@@ -7475,8 +7331,7 @@ NPC = "Dragon Wizard", Command = "DragonRace" })
 			end)
 
 			pcall(function()
-				
-v4.DungeonShared.DataRemote:InvokeServer("TryUnlockDifficulty", "Simulation", "Challenge")
+				v4.DungeonShared.DataRemote:InvokeServer("TryUnlockDifficulty", "Simulation", "Challenge")
 			end)
 
 			pcall(function()
@@ -7573,8 +7428,7 @@ v4.DungeonShared.DataRemote:InvokeServer("TryUnlockDifficulty", "Simulation", "C
 		end
 
 		tbl19.BuyTrinket = function()
-			tbl6:SendNotify("Trinkets", 
-pcall(function()
+			tbl6:SendNotify("Trinkets", pcall(function()
 				return v4.Remotes.AccessoryInteract:InvokeServer("d")
 			end) and "Purchased Trinket!" or "Failed to purchase trinket.", 4)
 		end
@@ -7599,8 +7453,7 @@ pcall(function()
 					return v4.Remotes.AccessoryInteract:InvokeServer("c", v25[1])
 				end) and "Refined trinket!" or "Failed to refine trinket.", 4)
 			else
-				tbl6:SendNotify("Trinket Refiner", 
-"No trinket available to refine.", 4)
+				tbl6:SendNotify("Trinket Refiner", "No trinket available to refine.", 4)
 			end
 		end
 
@@ -7612,8 +7465,7 @@ pcall(function()
 
 		tbl19.OpenTrinketRefineGUI = function()
 			pcall(function()
-				v18:WaitForChild("PlayerGui"):WaitForChild("AccessoryMerge").Open:Fire(tru
-e)
+				v18:WaitForChild("PlayerGui"):WaitForChild("AccessoryMerge").Open:Fire(true)
 			end)
 		end
 
@@ -7792,8 +7644,7 @@ e)
 
 		tbl19.OpenAwakenings = function()
 			pcall(function()
-				v18.PlayerGui.Main.AwakeningToggler.
-Visible = true
+				v18.PlayerGui.Main.AwakeningToggler.Visible = true
 			end)
 		end
 
@@ -7807,8 +7658,7 @@ Visible = true
 			tbl.WalkSpeed = walkSpeed
 
 			if tbl.WalkSpeed and v18.Character and v18.Character:FindFirstChild("Humanoid") then
-				
-v18.Character.Humanoid:GetPropertyChangedSignal("WalkSpeed"):Connect(function()
+				v18.Character.Humanoid:GetPropertyChangedSignal("WalkSpeed"):Connect(function()
 					v18.Character.Humanoid.WalkSpeed = tbl.WalkSpeed
 				end)
 
@@ -7819,8 +7669,7 @@ v18.Character.Humanoid:GetPropertyChangedSignal("WalkSpeed"):Connect(function()
 		tbl19.SetJumpPower = function(jumpPower)
 			tbl.JumpPower = jumpPower
 
-			if tbl.JumpPower and v18.Character and 
-v18.Character:FindFirstChild("Humanoid") then
+			if tbl.JumpPower and v18.Character and v18.Character:FindFirstChild("Humanoid") then
 				v18.Character.Humanoid.JumpPower = tbl.JumpPower
 			end
 		end
@@ -7885,8 +7734,7 @@ v18.Character:FindFirstChild("Humanoid") then
 						if v25 and v25.StatusCode == 200 and v25.Body then
 							local body = v25.Body
 							local pos = body:find("id=\"Working_Codes\"") or body:find("Working_Codes")
-							local pos2 = body:find("id=\"Expired_Codes\"") or 
-body:find("Expired_Codes")
+							local pos2 = body:find("id=\"Expired_Codes\"") or body:find("Expired_Codes")
 
 							if pos then
 								local str5 = pos2 and body:sub(pos, pos2) or body:sub(pos, pos + 35000)
@@ -7956,8 +7804,7 @@ body:find("Expired_Codes")
 			end
 
 			for _, descendant in pairs(v7:GetDescendants()) do
-				if descendant:IsA("BlurEffect") or descendant:IsA("SunRaysEffect") or descendant:IsA("ColorCorrectionEffect") or descendant:IsA("BloomEffect") or 
-descendant:IsA("DepthOfFieldEffect") then
+				if descendant:IsA("BlurEffect") or descendant:IsA("SunRaysEffect") or descendant:IsA("ColorCorrectionEffect") or descendant:IsA("BloomEffect") or descendant:IsA("DepthOfFieldEffect") then
 					descendant.Enabled = false
 				end
 			end
@@ -8000,8 +7847,7 @@ descendant:IsA("DepthOfFieldEffect") then
 			if tbl.Webhook and tbl.Webhook ~= "" then
 				if PostWebhook and WeeboLogs then
 					PostWebhook(tbl.Webhook, WeeboLogs("Test Notification", {
-						Extra = "**Status:** Webhook 
-connection is active & working properly!",
+						Extra = "**Status:** Webhook connection is active & working properly!",
 						Field2 = { name = "User", value = v18.Name },
 					}))
 				end
@@ -8014,8 +7860,7 @@ connection is active & working properly!",
 
 		tbl19.SendDataLogNow = function()
 			if tbl2 and tbl2.Webhook and tbl2.Webhook.SendDataLog then
-				
-tbl2.Webhook:SendDataLog("Quantum Onyx - Manual Data Log Request", "Triggered manually via UI button.")
+				tbl2.Webhook:SendDataLog("Quantum Onyx - Manual Data Log Request", "Triggered manually via UI button.")
 			end
 
 			tbl6:SendNotify("Data Log", "Data Log webhook sent successfully!", 5)
@@ -8061,8 +7906,7 @@ tbl2.Webhook:SendDataLog("Quantum Onyx - Manual Data Log Request", "Triggered ma
 						end
 					end
 
-					if flag5 and not flag4 and 
-tbl6.ActiveFunction == nil then
+					if flag5 and not flag4 and tbl6.ActiveFunction == nil then
 						v27:RefreshDesc("<font color=\"#FFAA00\"><b>Initializing Multifunctions, wait...</b></font>")
 						continue
 					end
@@ -8092,8 +7936,7 @@ tbl6.ActiveFunction == nil then
 						end
 					end
 
-					v27:RefreshDesc(#tbl23 > 0 and 
-table.concat(tbl23, "\n") or "None")
+					v27:RefreshDesc(#tbl23 > 0 and table.concat(tbl23, "\n") or "None")
 				end
 			end)
 
@@ -8106,8 +7949,7 @@ table.concat(tbl23, "\n") or "None")
 			tbl16:CreateToggle(v26, "Auto Bones", "AutoFarmBones", false, { global = true, save = true, stop = true })
 			tbl16:CreateToggle(v26, "Enable Mastery", "MasteryFarm", false, { global = true, save = true })
 			tbl16:CreateSlider(v26, "Health Mob%", "HealthMob", 15, 100, 25, { global = true })
-			tbl16:CreateToggle(v26, "Auto Random Surprise", "Auto_Random_Surprise", false, 
-{ global = true, save = true })
+			tbl16:CreateToggle(v26, "Auto Random Surprise", "Auto_Random_Surprise", false, { global = true, save = true })
 			tbl16:CreateToggle(v26, "Auto Pray", "AutoPray", false, { global = true })
 			tbl16:CreateToggle(v26, "Auto Try Luck", "AutoTryLuck", false, { global = true })
 			tbl16:CreateToggle(v26, "Auto Katakuri", "AutoFarmPrince", false, { global = true, save = true, stop = true })
@@ -8151,15 +7993,13 @@ table.concat(tbl23, "\n") or "None")
 			local v31 = tbl15.Home:addSection()
 			local v32 = v31:addMenu("Farm Settings")
 			tbl16:CreateSlider(v32, "Tweening Speed", "TweenSpeed", 10, 250, 250, { global = true })
-			tbl16:CreateToggle(v32, "Bypass TP 
-", "BypassTP", false, { locked = false, save = true, global = true })
+			tbl16:CreateToggle(v32, "Bypass TP ", "BypassTP", false, { locked = false, save = true, global = true })
 			tbl16:CreateSlider(v32, "Farm Distance", "PosY", 0, 30, 18, { global = true })
 			tbl16:CreateSlider(v32, "Bring Radius", "BringMonsterRadius", 150, 400, 350, { global = true })
 			tbl16:CreateDropdown(v32, "Pos Method", "PosMethod", "Above", { "Above", "Orbit" }, { global = true })
 			tbl16:CreateToggle(v32, "Start Bring", "BringMonster", true, { global = true, save = true })
 			tbl16:CreateDropdown(v32, "Attack Method", "FastSettings", "Fast Attack", { "Fast Attack", "Legit Attack" }, { global = true })
-			tbl16:CreateSlider(v32, "Fast Attack Delay", "FastAttackDelay", 0, 1, 0, 
-{ global = true, step = 0.01 })
+			tbl16:CreateSlider(v32, "Fast Attack Delay", "FastAttackDelay", 0, 1, 0, { global = true, step = 0.01 })
 			tbl16:CreateToggle(v32, "Fast Attack", "AutoAttack", true, { global = true, save = true })
 			tbl16:CreateToggle(v32, "Quantum Attack", "QuantumAttack", false, { global = true })
 			tbl16:CreateToggle(v32, "Auto Attack Gun", "AutoAttackGun", true, { global = true, save = true })
@@ -8167,16 +8007,14 @@ table.concat(tbl23, "\n") or "None")
 			tbl16:CreateDropdown(v32, "Dragonstorm Mode", "DragonstormMode", "Spread Damage", { "Spread Damage", "Single Damage" }, {
 				global = true,
 				save = true,
-				description = "Choose between Spread Damage or Single Damage for 
-Dragonstorm gun",
+				description = "Choose between Spread Damage or Single Damage for Dragonstorm gun",
 			})
 
 			tbl16:CreateSlider(v32, "Gun Shoot Amount", "ShootAmount", 1, 10, 1, { global = true, save = true, description = "Number of shots to fire per attack cycle" })
 			tbl16:CreateToggle(v32, "Remove Fast Attack Animation", "RemoveAnimationFast", true, { global = true, save = true })
 			tbl16:CreateToggle(v32, "attack mobs", "attackmobs", true, { global = true, save = true })
 			tbl16:CreateToggle(v32, "attack players", "attackplayers", true, { global = true, save = true })
-			tbl16:CreateToggle(v32, "Auto Activate Observation Haki", 
-"AutoActivateObservationHaki", false, { global = true, save = true })
+			tbl16:CreateToggle(v32, "Auto Activate Observation Haki", "AutoActivateObservationHaki", false, { global = true, save = true })
 			tbl16:CreateToggle(v32, "Auto Set Spawn Point", "AutoSetSpawnPoint", false, { global = true, save = true })
 			tbl16:CreateToggle(v32, "Debounce Quests", "QuestDebounce", false, { global = true })
 			tbl16:CreateToggle(v32, "Bypass Get Quest", "BypassGetQuest", false, { global = true, save = true, description = "Gets the quest without teleporting to the quest NPC" })
@@ -8192,8 +8030,7 @@ Dragonstorm gun",
 			tbl16:CreateToggle(v32, "Disable Damage Counter", "DisableDamageCounter", false, { callback = tbl19.ToggleDamageCounter })
 			tbl16:CreateToggle(v32, "Disable Notifications", "DisableNotifications", false, { callback = tbl19.ToggleNotifications })
 			tbl16:CreateToggle(v32, "Walk in Water", "Water", true, { callback = tbl19.ToggleWalkInWater })
-			tbl16:CreateToggle(v32, "Auto Hop 
-when 30mins", "AutoHopwhen30mins", false, { locked = false, global = true, save = true, callback = tbl19.OnAutoHop30Mins })
+			tbl16:CreateToggle(v32, "Auto Hop when 30mins", "AutoHopwhen30mins", false, { locked = false, global = true, save = true, callback = tbl19.OnAutoHop30Mins })
 			tbl16:CreateToggle(v32, "Auto Hop When Admin Joined", "HopWhenAdmin", true, { callback = tbl19.ToggleHopAdmin })
 			tbl16:CreateToggle(v32, "Anti Afk", "AntiAFK", true, { callback = tbl19.ToggleAntiAFK })
 
@@ -8202,15 +8039,13 @@ when 30mins", "AutoHopwhen30mins", false, { locked = false, global = true, save 
 			end
 
 			local v33 = v31:addMenu("Farm Settings")
-			tbl16:CreateDropdown(v33, "Select 
-Skills", "SelectSkills", "Blox Fruit", { "Blox Fruit", "Melee", "Sword", "Gun" }, { global = true }, true)
+			tbl16:CreateDropdown(v33, "Select Skills", "SelectSkills", "Blox Fruit", { "Blox Fruit", "Melee", "Sword", "Gun" }, { global = true }, true)
 			tbl16:CreateDropdown(v33, "Blox Fruit Skills", "BloxFruitKeys", "Z", { "Z", "X", "C", "V", "F" }, { global = true }, true)
 			tbl16:CreateDropdown(v33, "Melee Skills", "MeleeKeys", "Z", { "Z", "X", "C" }, { global = true }, true)
 			tbl16:CreateDropdown(v33, "Sword Skills", "SwordKeys", "Z", { "Z", "X" }, { global = true }, true)
 			tbl16:CreateDropdown(v33, "Gun Skills", "GunKeys", "Z", { "Z", "X" }, { global = true }, true)
 			tbl16:CreateToggle(v33, "Auto Use Skills", "AutoSkills", false, { global = true, save = true })
-			local v34 = v31:addMenu("Skills 
-Settings")
+			local v34 = v31:addMenu("Skills Settings")
 			tbl16:CreateSlider(v34, "Z Hold Time (ms)", "HoldTime_Z", 0, 5, 0, { global = true, save = true, step = 0.1 })
 			tbl16:CreateSlider(v34, "X Hold Time (ms)", "HoldTime_X", 0, 5, 0, { global = true, save = true, step = 0.1 })
 			tbl16:CreateSlider(v34, "C Hold Time (ms)", "HoldTime_C", 0, 5, 0, { global = true, save = true, step = 0.1 })
@@ -8227,16 +8062,14 @@ Settings")
 			local v25 = tbl15.Sub:addSection()
 			local v26 = v25:addMenu("World Farm")
 			tbl16:CreateToggle(v26, "Auto Second Sea Quest", "AutoSecondSea", false, { global = true, stop = true })
-			tbl16:CreateToggle(v26, "Auto Third 
-Sea Quest", "AutoThirdSea", false, { global = true, stop = true })
+			tbl16:CreateToggle(v26, "Auto Third Sea Quest", "AutoThirdSea", false, { global = true, stop = true })
 			local v27 = v25:addMenu("Quest Farm")
 			tbl16:CreateToggle(v27, "Complete Saber Quest", "AutoUnlockSaber", false, { global = true, stop = true })
 			tbl16:CreateToggle(v27, "Complete Bartilo Quest", "AutoBartiloQuest", false, { global = true, stop = true })
 			tbl16:CreateToggle(v27, "Complete Citizen Quest", "CompleteCitizenQuest", false, { global = true, stop = true })
 			tbl16:CreateToggle(v27, "Complete Rainbow Haki Quest", "GetRainbowHaki", false, { global = true, stop = true })
 			local v28 = v25:addMenu("Items Farm")
-			tbl16:CreateToggle(v28, "Auto Get 
-Yama (Fully)", "AutoYama", false, { global = true, save = true, stop = true })
+			tbl16:CreateToggle(v28, "Auto Get Yama (Fully)", "AutoYama", false, { global = true, save = true, stop = true })
 			tbl16:CreateToggle(v28, "Auto Get Tushita (Fully)", "AutoTushita", false, { global = true, save = true, stop = true })
 
 			tbl16:CreateToggle(v28, "Auto Get CDK (Fully)", "AutoCDKQuest", false, {
@@ -8247,42 +8080,36 @@ Yama (Fully)", "AutoYama", false, { global = true, save = true, stop = true })
 				description = "don't turn on remove fog while using this function",
 			})
 
-			tbl16:CreateToggle(v28, "Auto Get Rengoku (Fully)", "AutoRengoku", false, 
-{ global = true, stop = true })
+			tbl16:CreateToggle(v28, "Auto Get Rengoku (Fully)", "AutoRengoku", false, { global = true, stop = true })
 			tbl16:CreateToggle(v28, "Auto Get TTK (Fully)", "AutoTTK", false, { global = true, save = true, stop = true })
 			tbl16:CreateToggle(v28, "Auto Evolve DarkBlade (V2)", "AutoGetDBV2", false, { locked = false, global = true, stop = true })
 			tbl16:CreateToggle(v28, "Auto Shark Anchor (Fully)", "AutoSharkAnchor", false, { locked = false, global = true, stop = true })
 			tbl16:CreateToggle(v28, "Auto Get Skull Guitar (Fully)", "AutoGetSkullGuitar", false, { global = true, locked = false, save = true, stop = true })
-			tbl16:CreateToggle(v28, "Ignore Material Farm for Skull Guitar", "IgnoreMaterialFarmGuitar", false, 
-{ global = true, locked = false, stop = true })
+			tbl16:CreateToggle(v28, "Ignore Material Farm for Skull Guitar", "IgnoreMaterialFarmGuitar", false, { global = true, locked = false, stop = true })
 			local v29 = v25:addMenu("Sword Mastery")
 			tbl16:CreateSlider(v29, "Select Sword Mastery", "SelectSwordMastery", 100, 600, 600, { locked = false, global = true })
 			tbl16:CreateToggle(v29, "Auto Mastery Swords (Fully)", "AutoMasterySwords", false, { global = true, save = true })
 			local v30 = v25:addMenu("Fight Style Obtainment")
 			tbl16:CreateToggle(v30, "Auto Death Step", "AutoDeathStep", false, { global = true, stop = true })
-			tbl16:CreateToggle(v30, "Auto Sharkman Karate", "AutoSharkmanKarate", false, { global 
-= true, stop = true })
+			tbl16:CreateToggle(v30, "Auto Sharkman Karate", "AutoSharkmanKarate", false, { global = true, stop = true })
 			tbl16:CreateToggle(v30, "Auto Electric Claw", "AutoElectricClaw", false, { global = true, stop = true })
 			tbl16:CreateToggle(v30, "Auto Dragon Talon", "AutoDragonTalon", false, { global = true, stop = true })
 			local v31 = tbl15.Sub:addSection()
 			local v32 = v31:addMenu("Timely Farm")
 			tbl16:CreateToggle(v32, "Auto Elite Hunter", "AutoTaskEliteHunter", false, { global = true, save = true, stop = true })
 			tbl16:CreateToggle(v32, "Auto Factory Raid", "AutoFactoryRaid", false, { global = true, save = true, stop = true })
-			tbl16:CreateToggle(v32, "Auto Pirate Raid", "AutoFarmPirateRaid", false, 
-{ global = true, save = true, stop = true })
+			tbl16:CreateToggle(v32, "Auto Pirate Raid", "AutoFarmPirateRaid", false, { global = true, save = true, stop = true })
 			tbl16:CreateToggle(v32, "Auto Soul Reaper", "AutoSoulReaper", false, { global = true, save = true, stop = true })
 			tbl16:CreateToggle(v32, "Auto Darkbeard", "AutoDarkbeard", false, { global = true, save = true, stop = true })
 			tbl16:CreateToggle(v32, "Auto Greybeard", "AutoGreybeard", false, { global = true, save = true, stop = true })
 			tbl16:CreateToggle(v32, "Auto Cursed Captain", "AutoCursedCaptain", false, { global = true, save = true, stop = true })
-			tbl16:CreateToggle(v32, "Auto Open Colors Plate", "AutoOpenColorsTask", 
-false, { global = true, save = false, stop = true })
+			tbl16:CreateToggle(v32, "Auto Open Colors Plate", "AutoOpenColorsTask", false, { global = true, save = false, stop = true })
 			tbl16:CreateToggle(v32, "Auto True Form Rip Indra", "AutoRipIndra", false, { global = true, save = true, stop = true })
 			local v33 = v31:addMenu("Other Farm")
 			tbl16:CreateToggle(v33, "Start Farm Observation", "AutoFarmObservation", false, { global = true, save = true, stop = true })
 			tbl16:CreateToggle(v33, "Auto Get Observation V2", "AutoKenV2", false, { global = true, save = true, stop = true })
 			tbl16:CreateToggle(v33, "Farm Observation Hopping", "StartObsHop", false, { global = true, save = true })
-			tbl16:CreateToggle(v33, "Auto 
-Dummy Training", "DummyTraining", false, { global = true, save = true, stop = true })
+			tbl16:CreateToggle(v33, "Auto Dummy Training", "DummyTraining", false, { global = true, save = true, stop = true })
 		end)
 
 		fn50("Sea Event", function()
@@ -8297,8 +8124,7 @@ Dummy Training", "DummyTraining", false, { global = true, save = true, stop = tr
 			tbl16:CreateToggle(v27, "Auto Collect Azure Embers", "CollectAzure", false, { global = true, save = true, stop = true })
 			tbl6._BlueMoonState = "FIND_ISLAND"
 			tbl16:CreateToggle(v27, "Auto Kitsune Farm", "AutoBlueMoonFarm", false, { global = true, lock = true, save = true, stop = true })
-			tbl16:CreateSlider(v27, "Set Azure Ember", "SetAzureEmber", 1, 25, 1, 
-{ global = true })
+			tbl16:CreateSlider(v27, "Set Azure Ember", "SetAzureEmber", 1, 25, 1, { global = true })
 			tbl16:CreateToggle(v27, "Auto Trade Azure Ember", "TradeAzureEmber", false, { global = true, save = true })
 			local v28 = v25:addMenu("Leviathan Hunt")
 
@@ -8307,8 +8133,7 @@ Dummy Training", "DummyTraining", false, { global = true, save = true, stop = tr
 
 			tbl6._FindLeviathan = tbl16:CreateToggle(v28, "Auto Find Leviathan", "AutoFindLeviatan", false, { locked = false, global = true, stop = true })
 
-			tbl16:CreateToggle(v28, "Ignore Sea Events While Finding", "AutoIgnoreSeaEventsLeviathan", false, 
-{
+			tbl16:CreateToggle(v28, "Ignore Sea Events While Finding", "AutoIgnoreSeaEventsLeviathan", false, {
 				global = true,
 				save = true,
 				description = "Ignores sea beasts, sharks, and ships so boat sails uninterrupted to Leviathan",
@@ -8318,15 +8143,13 @@ Dummy Training", "DummyTraining", false, { global = true, save = true, stop = tr
 			tbl16:CreateToggle(v28, "Auto Sail back to Tiki", "AutoSailbacktoTiki", false, { locked = false, global = true, stop = true })
 			local v29 = tbl15.Sevent:addSection()
 			local v30 = v29:addMenu("Sea Farm")
-			tbl16:CreateDropdown(v30, "Select 
-Boat", "BoatSelected", "PirateBrigade", tbl17.BoatsList or {}, { global = true, save = true })
+			tbl16:CreateDropdown(v30, "Select Boat", "BoatSelected", "PirateBrigade", tbl17.BoatsList or {}, { global = true, save = true })
 			tbl16:CreateDropdown(v30, "Select Zone", "SeaLevelSelected", 6, tbl17.ZoneList or {}, { global = true })
 			tbl16:CreateSlider(v30, "Boat Height", "BoatPosY", 0, 150, 31, { locked = false, global = true })
 			tbl16:CreateSlider(v30, "Boat Speed", "SpeedBoat", 10, 250, 230, { global = true })
 			tbl16:CreateDropdown(v30, "Sea Event Targets", "SeaEventTargets", 1, tbl17.SeaEventTargets or {}, { global = true }, true)
 			local getAllBoats = tbl19.GetAllBoats and tbl19.GetAllBoats() or { "My Boat" }
-			local v31 = tbl16:CreateDropdown(v30, "Select 
-Owned Boat", "SailTargetBoat", "My Boat", getAllBoats, { global = true })
+			local v31 = tbl16:CreateDropdown(v30, "Select Owned Boat", "SailTargetBoat", "My Boat", getAllBoats, { global = true })
 
 			v30:addButton("Refresh Boats", function()
 				if tbl19.GetAllBoats then
@@ -8365,15 +8188,13 @@ Owned Boat", "SailTargetBoat", "My Boat", getAllBoats, { global = true })
 
 			tbl16:CreateToggle(v30, "Auto Buy New Boat When dies", "AutoBuyNewBoatWhendies", false, { global = true })
 			tbl16:CreateToggle(v30, "Auto Reset Charater if boat destroyed", "ResetPlayerdestroyboat", false, { global = true })
-			tbl16:CreateToggle(v30, "Auto Dodge 
-Terror Shark", "DodgeTerror", true, { global = true, save = true })
+			tbl16:CreateToggle(v30, "Auto Dodge Terror Shark", "DodgeTerror", true, { global = true, save = true })
 			tbl16:CreateToggle(v30, "Auto Dodge Seabeast", "DodgefSeabeast", true, { global = true, save = true })
 			tbl16:CreateToggle(v30, "Use M1 DragonStorm for Seabeast/ships", "UseDragonSforSeabeasts", false, { global = true })
 			tbl16:CreateSlider(v30, "Manual Speed", "ManualBoatSpeed", 20, 250, 150, { global = true, save = true })
 			tbl16:CreateToggle(v30, "Manual Increase Boat Speed", "ManualIncreaseBoatSpeed", false, { global = true, save = true })
 			local Fishing = v29:addMenu("Fishing")
-			tbl16:CreateDropdown(Fishing, "Fishing Rods", "SelectedRod", 1, 
-tbl17.RodsList or {}, { global = true })
+			tbl16:CreateDropdown(Fishing, "Fishing Rods", "SelectedRod", 1, tbl17.RodsList or {}, { global = true })
 			tbl16:CreateDropdown(Fishing, "Baits", "SelectedBait", 1, tbl17.BaitsList or {}, { global = true })
 
 			Fishing:addButton("Open Fish Index", tbl19.OpenFishIndex or function()
@@ -8382,8 +8203,7 @@ tbl17.RodsList or {}, { global = true })
 			tbl16:CreateToggle(Fishing, "Auto Fishing", "Auto_Fishing", false, { global = true })
 			tbl16:CreateToggle(Fishing, "Auto Catch Chest", "AutoGetChest", false, { global = true })
 			tbl16:CreateToggle(Fishing, "Auto Craft Bait", "AutoCraftBait", false, { global = true })
-			tbl16:CreateToggle(Fishing, "Auto 
-Get / Complete Angler Quest", "AutoGetAnglerQuest", false, { global = true, save = true })
+			tbl16:CreateToggle(Fishing, "Auto Get / Complete Angler Quest", "AutoGetAnglerQuest", false, { global = true, save = true })
 			tbl16:CreateToggle(Fishing, "Auto Sell Fish", "AutoSellFish", false, { global = true })
 			tbl16:CreateToggle(Fishing, "Auto Use Rod Skill", "AutoUseRodSkill", false, { global = true })
 			tbl16:CreateToggle(v29:addMenu("FishSlap Minigame"), "Auto Fish Slap", "AutoSlap", false, { global = true })
@@ -8405,8 +8225,7 @@ Get / Complete Angler Quest", "AutoGetAnglerQuest", false, { global = true, save
 			tbl16:CreateSlider(v25, "Select Points", "PointsSlider", 0, 1000, 10, { global = true })
 			tbl16:CreateToggle(v25, "Melee", "Melee", false, { global = true })
 			tbl16:CreateToggle(v25, "Defense", "Defense", false, { global = true })
-			tbl16:CreateToggle(v25, "Sword", 
-"Sword", false, { global = true })
+			tbl16:CreateToggle(v25, "Sword", "Sword", false, { global = true })
 			tbl16:CreateToggle(v25, "Gun", "Gun", false, { global = true })
 			tbl16:CreateToggle(v25, "Devil Fruit", "DemonFruit", false, { global = true })
 
@@ -8449,8 +8268,7 @@ Get / Complete Angler Quest", "AutoGetAnglerQuest", false, { global = true, save
 				return tbl19.GetPlayerList and tbl19.GetPlayerList() or { "Nearest" }
 			end
 
-			local v30 = tbl16:CreateDropdown(v29, "Select 
-Player", "SelectPlayer", 1, fn51(), { global = true })
+			local v30 = tbl16:CreateDropdown(v29, "Select Player", "SelectPlayer", 1, fn51(), { global = true })
 
 			v29:addButton("Refresh Player List", function()
 				if v30 and v30.Refresh then
@@ -8460,8 +8278,7 @@ Player", "SelectPlayer", 1, fn51(), { global = true })
 
 			tbl16:CreateToggle(v29, "Cam Lock", "CamLock", false, { global = true, callback = tbl19.OnCamLockToggle })
 			tbl16:CreateToggle(v29, "Spectate Player", "SpectatePlayer", false, { global = true, callback = tbl19.OnSpectateToggle })
-			tbl16:CreateToggle(v29, "Teleport to Player", "TeleporttoPlayer", false, { global = true, stop = true, callback = 
-tbl19.OnTPPlayerToggle })
+			tbl16:CreateToggle(v29, "Teleport to Player", "TeleporttoPlayer", false, { global = true, stop = true, callback = tbl19.OnTPPlayerToggle })
 			tbl16:CreateToggle(v29, "Enable Aimbot ", "EnableAimbot", false, { global = true })
 
 			v29:addButton("Get Player Quest", tbl19.GetPlayerHunterQuest or function()
@@ -8522,14 +8339,12 @@ tbl19.OnTPPlayerToggle })
 			local v28 = tbl15.Dragon:addSection()
 			local v29 = v28:addMenu("Prehistoric Event")
 			tbl6._FindPrehistoricIsland = tbl16:CreateToggle(v29, "Auto Find Prehistoric Island", "AutoFindPrehistoricIsland", false, { global = true, save = true, stop = true })
-			tbl16:CreateToggle(v29, "Teleport to Prehistoric Island", "AutoTeleportPrehistoric", false, { global = true, save = true, stop = 
-true })
+			tbl16:CreateToggle(v29, "Teleport to Prehistoric Island", "AutoTeleportPrehistoric", false, { global = true, save = true, stop = true })
 			tbl16:CreateToggle(v29, "Auto Complete Volcanic Event", "AutoVolcanicEvent", false, { global = true, stop = true })
 			tbl16:CreateToggle(v29, "Use Skull Guitar for Volcano", "ShootGunVolcano", true, { global = true, save = true, description = "Uses Skull Guitar custom shoot to patch the volcano" })
 			tbl16:CreateToggle(v29, "Auto Collect Bones", "AutoCollectBones", false, { global = true, save = true, stop = true })
 			tbl16:CreateToggle(v29, "Auto Collect Dragon Eggs", "AutoCollectEgg", false, { global = true, save = true, stop = true })
-			tbl16:CreateToggle(v29, "Auto Farm 
-Blaze Ember", "AutoQuestBlaze", false, { global = true, save = true, stop = true })
+			tbl16:CreateToggle(v29, "Auto Farm Blaze Ember", "AutoQuestBlaze", false, { global = true, save = true, stop = true })
 			tbl16:CreateDropdown(v29, "Select Gun", "SelectGunBlaze", 1, { "Skull Guitar", "Bazooka" }, { global = true })
 			tbl16:CreateToggle(v29, "Use Shoot Gun for tree quest", "ShootGunBlaze", false, { global = true, save = true })
 
@@ -8561,8 +8376,7 @@ Blaze Ember", "AutoQuestBlaze", false, { global = true, save = true, stop = true
 				tbl19.CraftPrehistoricItem("TRexSkull")
 			end)
 
-			local v30 = v28:addMenu("Draco 
-Race")
+			local v30 = v28:addMenu("Draco Race")
 			tbl6._AutoTrialDracoToggle = tbl16:CreateToggle(v30, "Teleport to Draco Trial", "AutoTrialDracoTP", false, { global = true, stop = true })
 
 			v30:addButton("Change to Draco Race", tbl19.ChangeDracoRace or function()
@@ -8580,8 +8394,7 @@ Race")
 			tbl16:CreateToggle(v26, "Auto Buy Chip", "AutoBuyChip", false, { global = true, save = true })
 			tbl6._AutoRaidToggle = tbl16:CreateToggle(v26, "Auto Complete Raid", "AutoRaidFull", false, { global = true, stop = true })
 			tbl16:CreateToggle(v26, "Instant Kill Islands 4-5 ", "InstantKillLateIslands", false, { locked = false, global = true })
-			tbl16:CreateToggle(v26, "Auto 
-Unstore Below 1m Fruit", "AutoUnstoreBelowFruit", false, { global = true, save = true, description = "this will ignore fruit skins" })
+			tbl16:CreateToggle(v26, "Auto Unstore Below 1m Fruit", "AutoUnstoreBelowFruit", false, { global = true, save = true, description = "this will ignore fruit skins" })
 			tbl16:CreateToggle(v26, "Auto Awaken", "AutoAwaken", false, { global = true, save = true })
 			tbl16:CreateSlider(v26, "Frags Cap", "FragsCap", 1000, 1000000, 1000, { global = true })
 			tbl16:CreateToggle(v26, "Auto stop raid when fragments reach cap", "Autostopraid", false, { global = true, save = true })
@@ -8596,8 +8409,7 @@ Unstore Below 1m Fruit", "AutoUnstoreBelowFruit", false, { global = true, save =
 			tbl16:CreateToggle(v27, "Auto Complete Dungeon", "AutoDungeonFull", false, { global = true, stop = true })
 			tbl16:CreateToggle(v27, "Auto Destroy Shrines and Vents", "AutoDungeonShrine", false, { global = true, stop = true })
 			tbl16:CreateDropdown(v27, "Select Cards", "CardsSelection", 1, tbl17.DungeonCards or {}, { global = true }, true)
-			tbl16:CreateToggle(v27, "Auto Select 
-Cards", "AutoCardsDungeon", false, { global = true })
+			tbl16:CreateToggle(v27, "Auto Select Cards", "AutoCardsDungeon", false, { global = true })
 
 			v27:addButton("Unlock Next Difficulty", tbl19.UnlockDungeonDifficulty or function()
 			end)
@@ -8608,8 +8420,7 @@ Cards", "AutoCardsDungeon", false, { global = true })
 			v27:addButton("Return to Previous Sea", tbl19.TPDungeonBack or function()
 			end)
 
-			
-tbl16:CreateToggle(v25:addMenu("Law Menu"), "Start Law Raid Farm", "AutoLawRaid", false, { global = true, stop = true, save = true })
+			tbl16:CreateToggle(v25:addMenu("Law Menu"), "Start Law Raid Farm", "AutoLawRaid", false, { global = true, stop = true, save = true })
 			local v28 = tbl15.Raid:addSection()
 			local v29 = v28:addMenu("Fruit Menu")
 
@@ -8619,8 +8430,7 @@ tbl16:CreateToggle(v25:addMenu("Law Menu"), "Start Law Raid Farm", "AutoLawRaid"
 			v29:addButton("Open Advanced Shop", tbl19.OpenAdvFruitShop or function()
 			end)
 
-			tbl16:CreateToggle(v29, "Auto Roll Fruit", "Random_Auto", false, { global = 
-true, save = true })
+			tbl16:CreateToggle(v29, "Auto Roll Fruit", "Random_Auto", false, { global = true, save = true })
 			tbl16:CreateToggle(v29, "Auto Store Fruit", "AutoStoreFruit", false, { global = true, save = true })
 			local v30 = v29:addLabel("Fruit Spawn Status", "Scanning for fruit...")
 
@@ -8644,8 +8454,7 @@ true, save = true })
 			v31:addButton("Buy Trinket", tbl19.BuyTrinket or function()
 			end)
 
-			tbl16:CreateToggle(v31, "Auto Buy 
-Trinkets", "AutoBuyTrinkets", false, {
+			tbl16:CreateToggle(v31, "Auto Buy Trinkets", "AutoBuyTrinkets", false, {
 				global = true,
 				save = true,
 				description = "Automatically buys trinkets when fragments/currency available",
@@ -8657,8 +8466,7 @@ Trinkets", "AutoBuyTrinkets", false, {
 			tbl16:CreateToggle(v31, "Auto Fuse / Merge Trinkets", "AutoFuseTrinkets", false, {
 				global = true,
 				save = true,
-				description = "Automatically merges 3 matching trinkets to upgrade 
-grade",
+				description = "Automatically merges 3 matching trinkets to upgrade grade",
 			})
 
 			v31:addButton("Reforge / Refine Trinket", tbl19.RefineTrinket or function()
@@ -8669,8 +8477,7 @@ grade",
 			v31:addButton("Open Trinket Merge GUI", tbl19.OpenTrinketMergeGUI or function()
 			end)
 
-			v31:addButton("Open Trinket 
-Refiner GUI", tbl19.OpenTrinketRefineGUI or function()
+			v31:addButton("Open Trinket Refiner GUI", tbl19.OpenTrinketRefineGUI or function()
 			end)
 
 			v31:addButton("Open Trinket Scrap / Trash GUI", tbl19.OpenTrinketScrapGUI or function()
@@ -8697,8 +8504,7 @@ Refiner GUI", tbl19.OpenTrinketRefineGUI or function()
 
 			tbl16:CreateToggle(Trials, "Auto (Activate) Race", "AutoActiveRacenear", false, {
 				global = true,
-				description = "instantly activates the race the moment 2+ accounts are 
-ready there",
+				description = "instantly activates the race the moment 2+ accounts are ready there",
 			})
 
 			tbl16:CreateToggle(Trials, "Auto Complete Trials", "AutoFinishTrial", false, { global = true, stop = true })
@@ -8780,8 +8586,7 @@ ready there",
 
 			local v27 = v25:addMenu("Island Travel")
 			tbl6._ActiveIslands = tbl17.ActiveIslands or {}
-			tbl16:CreateDropdown(v27, "Select Island", "TeleportIslandSelect", "walang kayo sorry", tbl17.IslandsList or {}, 
-{ global = true })
+			tbl16:CreateDropdown(v27, "Select Island", "TeleportIslandSelect", "walang kayo sorry", tbl17.IslandsList or {}, { global = true })
 			tbl6._TravelToggle = tbl16:CreateToggle(v27, "Start Traveling", "TeleportToIsland", false, { global = true, stop = true })
 			local v28 = v25:addMenu("NPC Travel")
 			tbl16:CreateDropdown(v28, "Select Npc", "NpcTween", 1, tbl17.NPCList or {}, { global = true })
@@ -8789,8 +8594,7 @@ ready there",
 			local v29 = tbl15.Travel:addSection()
 			local v30 = v29:addMenu("Server Travel")
 			tbl16:CreateTextbox(v30, "JobID [" .. game.PlaceId .. "]", "JobID", { save = false, callback = tbl19.TeleportJobID })
-			tbl16:CreateTextbox(v30, "Quantum 
-Premium [" .. game.PlaceId .. "]", "QuantumPremium", { save = false, callback = tbl19.TeleportQuantumPremium })
+			tbl16:CreateTextbox(v30, "Quantum Premium [" .. game.PlaceId .. "]", "QuantumPremium", { save = false, callback = tbl19.TeleportQuantumPremium })
 
 			v30:addButton("Copy Current Job ID", function()
 				setclipboard(tostring(game.JobId))
@@ -8858,8 +8662,7 @@ Premium [" .. game.PlaceId .. "]", "QuantumPremium", { save = false, callback = 
 			end)
 
 			local v33 = v29:addMenu("AFK Quantum Joiner")
-			tbl16:CreateSlider(v33, "Hop Delay 
-(s)", "HopDelay", 1, 60, 10, { global = true, save = true })
+			tbl16:CreateSlider(v33, "Hop Delay (s)", "HopDelay", 1, 60, 10, { global = true, save = true })
 			tbl16:CreateToggle(v33, "Auto Afk Join Castle Raid", "AutoAfkJoinCastleRaid", false, { locked = false, save = true, global = true })
 			tbl16:CreateToggle(v33, "Auto Afk Join Factory Raid", "AutoAfkJoinFactoryRaid", false, { locked = false, global = true, save = true })
 			tbl16:CreateToggle(v33, "Auto Afk Join Boss Raid", "AutoAfkJoinBossRaid", false, { locked = false, global = true, save = true })
@@ -8873,8 +8676,7 @@ Premium [" .. game.PlaceId .. "]", "QuantumPremium", { save = false, callback = 
 			local v25 = tbl15.Shop:addSection()
 			local v26 = v25:addMenu("Selection Shop")
 			tbl16:CreateDropdown(v26, "Select Melee", "SelectMelee", 1, tbl17.MeleeNames or {}, { global = true })
-			tbl16:CreateToggle(v26, "Auto Buy Melee", "AutoBuyMelee", false, { global 
-= true, stop = true })
+			tbl16:CreateToggle(v26, "Auto Buy Melee", "AutoBuyMelee", false, { global = true, stop = true })
 			tbl16:CreateDropdown(v26, "Abilities", "BuyAbility", "Geppo", tbl17.AbilityNames or {}, { global = true })
 
 			v26:addButton("Buy Ability", function()
@@ -8885,8 +8687,7 @@ Premium [" .. game.PlaceId .. "]", "QuantumPremium", { save = false, callback = 
 
 			tbl16:CreateDropdown(v26, "Gun list", "GunSelect", "Slingshot", tbl17.GunNames or {}, { global = true })
 
-			v26:addButton("Buy Gun", 
-function()
+			v26:addButton("Buy Gun", function()
 				if tbl.GunSelect and tbl19.BuyItem then
 					tbl19.BuyItem(tbl.GunSelect, "Gun")
 				end
@@ -8906,8 +8707,7 @@ function()
 			tbl16:CreateToggle(v27, "Buy True Triple Katana", "BuyTTK", false, { global = true, save = true })
 			local v28 = tbl15.Shop:addSection()
 			local v29 = v28:addMenu("Normal Fruit Dealer")
-			tbl16:CreateDropdown(v29, "Select Fruit to Buy", "SelectFruitDealerFruit", "Buddha-Buddha", 
-tbl17.DealerFruitList or {}, { global = true, save = true })
+			tbl16:CreateDropdown(v29, "Select Fruit to Buy", "SelectFruitDealerFruit", "Buddha-Buddha", tbl17.DealerFruitList or {}, { global = true, save = true })
 			tbl16:CreateToggle(v29, "Auto Buy Fruit (Normal Dealer)", "AutoBuyFruitDealer", false, { global = true, save = true })
 
 			v29:addButton("Buy Selected Fruit", tbl19.BuySelectedFruit or function()
@@ -8958,8 +8758,7 @@ tbl17.DealerFruitList or {}, { global = true, save = true })
 				tbl6:FireInvoke("SetTeam", "Marines")
 			end)
 
-			v26:addButton("Join Pirates Team", 
-function()
+			v26:addButton("Join Pirates Team", function()
 				tbl6:FireInvoke("SetTeam", "Pirates")
 			end)
 
@@ -8972,15 +8771,13 @@ function()
 			end)
 
 			v25:addMenu("Fake Admin"):addButtonGrid("Admin Panel", tbl17.AdminPanelGrid or {})
-			local v28 = 
-tbl15.Misc:addSection():addMenu("Players Clients")
+			local v28 = tbl15.Misc:addSection():addMenu("Players Clients")
 			tbl16:CreateToggle(v28, "Remove Observation Effect", "RemoveObservationEffect", false, { global = true, save = true })
 			tbl16:CreateSlider(v28, "Walk Speed", "WalkSpeed", 50, 500, 50, { callback = tbl19.SetWalkSpeed })
 			tbl16:CreateSlider(v28, "Jump Power", "JumpPower", 50, 500, 50, { callback = tbl19.SetJumpPower })
 			tbl16:CreateToggle(v28, "X-ray Vision", "XrayVision", false, { callback = tbl19.ToggleXray })
 			tbl16:CreateToggle(v28, "Infinite Zoom", "InfiniteZoom", false, { callback = tbl19.ToggleInfiniteZoom })
-			tbl16:CreateToggle(v28, "White Screen", "White_Screen", false, 
-{ callback = tbl19.ToggleWhiteScreen })
+			tbl16:CreateToggle(v28, "White Screen", "White_Screen", false, { callback = tbl19.ToggleWhiteScreen })
 			tbl16:CreateToggle(v28, "Black Screen", "BlackScreen", false, { callback = tbl19.ToggleBlackScreen })
 
 			v28:addButton("Redeem all Codes", tbl19.RedeemAllCodes or function()
@@ -9022,16 +8819,14 @@ tbl15.Misc:addSection():addMenu("Players Clients")
 			tbl16:CreateToggle(v27, "Send Webhook Kitsune", "SendWebhookKitsune", false, { global = true, save = true })
 			tbl16:CreateToggle(v27, "Send Webhook Mirage", "SendWebhookMirage", false, { global = true, save = true })
 			tbl16:CreateToggle(v27, "Send Webhook Rolled Fruit", "SendWebhookRolledFruit", false, { global = true, save = true })
-			tbl16:CreateToggle(v27, "Send Webhook Store Fruit", 
-"SendWebhookStoreFruit", false, { global = true, save = true })
+			tbl16:CreateToggle(v27, "Send Webhook Store Fruit", "SendWebhookStoreFruit", false, { global = true, save = true })
 			local v28 = tbl15.Web:addSection()
 			local v29 = v28:addMenu("Data Log & Farm Tracker")
 			tbl16:CreateToggle(v29, "Enable Data Log Webhook", "SendWebhookDataLog", false, { global = true, save = true })
 			tbl16:CreateTextbox(v29, "DataLog Webhook URL (Optional)", "DataLogWebhookUrl", { save = true, global = true })
 			tbl16:CreateSlider(v29, "Data Log Interval (Minutes)", "DataLogInterval", 1, 60, 5, { global = true, save = true })
 			tbl16:CreateToggle(v29, "Send on Level Up", "SendWebhookLevelUp", false, { global = true, save = true })
-			tbl16:CreateToggle(v29, "Include 
-Inventory in Data Log", "SendWebhookInventory", true, { global = true, save = true })
+			tbl16:CreateToggle(v29, "Include Inventory in Data Log", "SendWebhookInventory", true, { global = true, save = true })
 			tbl16:CreateToggle(v29, "Include Farms All Summary", "SendWebhookFarmsAll", true, { global = true, save = true })
 
 			v29:addButton("Send Data Log Now", tbl19.SendDataLogNow or function()
@@ -9039,8 +8834,7 @@ Inventory in Data Log", "SendWebhookInventory", true, { global = true, save = tr
 
 			local v30 = v28:addMenu("Webhook Ping & Settings")
 			tbl16:CreateTextbox(v30, "Discord User ID (For Ping)", "WebhookPingId", { save = true, global = true })
-			tbl16:CreateToggle(v30, "Ping on Mirage / Kitsune", 
-"WebhookPingOnEvents", false, { global = true, save = true })
+			tbl16:CreateToggle(v30, "Ping on Mirage / Kitsune", "WebhookPingOnEvents", false, { global = true, save = true })
 			tbl16:CreateToggle(v30, "Ping on Mythical Fruit", "WebhookPingOnMythical", false, { global = true, save = true })
 		end)
 	end
@@ -9109,8 +8903,7 @@ Inventory in Data Log", "SendWebhookInventory", true, { global = true, save = tr
 		fn27("ESPMyBoat", 1.5, MyBoatESP)
 
 		fn27("AutoFastMode", 3, function()
-			if not tbl2.Performance.FastMode 
-then
+			if not tbl2.Performance.FastMode then
 				tbl2.Performance.SetFastMode(true)
 			end
 		end)
@@ -9172,8 +8965,7 @@ then
 				local str4 = tbl14[selectBosstoHop] or selectBosstoHop or "Ripindra"
 
 				if selectBosstoHop and str4 then
-					local connectMon = 
-utilities:GetConnectMon(selectBosstoHop)
+					local connectMon = utilities:GetConnectMon(selectBosstoHop)
 					local flag4 = not connectMon
 					local flag5
 
@@ -9377,8 +9169,7 @@ utilities:GetConnectMon(selectBosstoHop)
 					n3 = level.Value
 
 					if tbl.SendWebhookLevelUp and (tbl.AutoWebhook or tbl.SendWebhookDataLog) then
-						tbl2.Webhook:SendDataLog("Level Up 
-Detected!", "**New Level Reached:** " .. fn15(level.Value) .. " *(+" .. n4 .. ")*")
+						tbl2.Webhook:SendDataLog("Level Up Detected!", "**New Level Reached:** " .. fn15(level.Value) .. " *(+" .. n4 .. ")*")
 					end
 				elseif level.Value < n3 then
 					n3 = level.Value
@@ -9394,8 +9185,7 @@ Detected!", "**New Level Reached:** " .. fn15(level.Value) .. " *(+" .. n4 .. ")
 				if autoWebhook then
 					flag5 = autoWebhook
 				else
-					flag5 = tbl.DataLogWebhookUrl 
-and tbl.DataLogWebhookUrl ~= ""
+					flag5 = tbl.DataLogWebhookUrl and tbl.DataLogWebhookUrl ~= ""
 				end
 			else
 				flag5 = sendWebhookDataLog
@@ -9484,8 +9274,7 @@ and tbl.DataLogWebhookUrl ~= ""
 			if not flag4 then
 				flag4 = true
 
-				
-commE.OnClientEvent:Connect(function(arg, arg2, arg3)
+				commE.OnClientEvent:Connect(function(arg, arg2, arg3)
 					if arg == "ItemChanged" and arg3 == "stored" and arg2 and arg2.Name then
 						if tbl.SendWebhookStoreFruit then
 							local getInventory = tbl6:FireInvoke("getInventory")
@@ -9539,8 +9328,7 @@ commE.OnClientEvent:Connect(function(arg, arg2, arg3)
 		end, true)
 
 		fn27("TradeAzureEmber", 0.5, function()
-			local setAzureEmber = 
-tbl.SetAzureEmber
+			local setAzureEmber = tbl.SetAzureEmber
 
 			if utilities:CheckInventory("Material", "Azure Ember") >= setAzureEmber then
 				net:FindFirstChild("RF/KitsuneStatuePray"):InvokeServer()
@@ -9623,8 +9411,7 @@ tbl.SetAzureEmber
 								n5 = tick()
 
 								if pcall(function()
-									return tbl6:FireInvoke("PurchaseRawFruit", 
-f.Name, false)
+									return tbl6:FireInvoke("PurchaseRawFruit", f.Name, false)
 								end) then
 									tbl6:SendNotify("Fruit Dealer", "Auto-bought " .. f.Name .. " for $" .. fn15(n7) .. "!", 6)
 
@@ -9633,8 +9420,7 @@ f.Name, false)
 
 										if dataLogWebhookUrl and dataLogWebhookUrl ~= "" then
 											PostWebhook(dataLogWebhookUrl, WeeboLogs("Fruit Dealer Purchase", {
-												Extra = "**Auto Purchased 
-Fruit:** " .. f.Name .. " ($" .. fn15(n7) .. ")",
+												Extra = "**Auto Purchased Fruit:** " .. f.Name .. " ($" .. fn15(n7) .. ")",
 												Field2 = {
 													name = "Beli Remaining",
 													value = "$" .. fn15((beli and beli.Value or 0) - n7),
@@ -9690,8 +9476,7 @@ Fruit:** " .. f.Name .. " ($" .. fn15(n7) .. ")",
 										local dataLogWebhookUrl = tbl.DataLogWebhookUrl and tbl.DataLogWebhookUrl ~= "" and tbl.DataLogWebhookUrl or tbl.Webhook
 
 										if dataLogWebhookUrl and dataLogWebhookUrl ~= "" then
-											
-PostWebhook(dataLogWebhookUrl, WeeboLogs("Mirage Fruit Dealer Purchase", {
+											PostWebhook(dataLogWebhookUrl, WeeboLogs("Mirage Fruit Dealer Purchase", {
 												Extra = "**Auto Purchased Mirage Fruit:** " .. f.Name .. " ($" .. fn15(n8) .. ")",
 												Field2 = {
 													name = "Beli Remaining",
@@ -9737,8 +9522,7 @@ PostWebhook(dataLogWebhookUrl, WeeboLogs("Mirage Fruit Dealer Purchase", {
 		end, true)
 
 		fn27("AutoActivateObservationHaki", 0.5, function()
-			remotes.CommE:FireServer("Ken", 
-true)
+			remotes.CommE:FireServer("Ken", true)
 		end)
 
 		fn27("AutoSellFish", 0.5, function()
@@ -9750,8 +9534,7 @@ true)
 		end)
 
 		fn27("AutoActiveRaceV4", 0.5, function()
-			if v18.Character and v18.Character:FindFirstChild("RaceEnergy") and 
-v18.Character:FindFirstChild("RaceTransformed") then
+			if v18.Character and v18.Character:FindFirstChild("RaceEnergy") and v18.Character:FindFirstChild("RaceTransformed") then
 				if v18.Character.RaceEnergy.Value >= 1 and not v18.Character.RaceTransformed.Value then
 					v18.Backpack.Awakening.RemoteFunction:InvokeServer({ true })
 				end
@@ -9857,8 +9640,7 @@ v18.Character:FindFirstChild("RaceTransformed") then
 			local spinnerWindow = v18.PlayerGui:FindFirstChild("SpinnerWindow")
 
 			if spinnerWindow then
-				local closeButton = 
-spinnerWindow:FindFirstChild("AboveSpinner") and spinnerWindow.AboveSpinner:FindFirstChild("Navigation") and spinnerWindow.AboveSpinner.Navigation:FindFirstChild("CloseButton")
+				local closeButton = spinnerWindow:FindFirstChild("AboveSpinner") and spinnerWindow.AboveSpinner:FindFirstChild("Navigation") and spinnerWindow.AboveSpinner.Navigation:FindFirstChild("CloseButton")
 
 				if closeButton and closeButton.Visible then
 					pcall(function()
@@ -9871,8 +9653,7 @@ spinnerWindow:FindFirstChild("AboveSpinner") and spinnerWindow.AboveSpinner:Find
 		local tbl17 = {}
 
 		fn27("AutoStoreFruit", 1, function()
-			for _, v23 in ipairs({ v18.Backpack, 
-v18.Character, v2.Characters:FindFirstChild(v18.Name) }) do
+			for _, v23 in ipairs({ v18.Backpack, v18.Character, v2.Characters:FindFirstChild(v18.Name) }) do
 				if v23 then
 					for _, child in ipairs(v23:GetChildren()) do
 						if child:IsA("Tool") and string.find(child.Name, "Fruit") then
@@ -9895,8 +9676,7 @@ v18.Character, v2.Characters:FindFirstChild(v18.Name) }) do
 											pcall(function()
 												local response = Net:RemoteFunction("GetAllItemValues"):InvokeServer()
 
-												if response and 
-typeof(response) == "table" then
+												if response and typeof(response) == "table" then
 													for _, v24 in next, response, nil do
 														if v24.Key == "IsOwned" and v24.Value == true then
 															local ok, result = pcall(function()
@@ -9951,8 +9731,7 @@ typeof(response) == "table" then
 		end)
 
 		fn27("AutoTryLuck", 1, function()
-			tbl6:FireInvoke("gravestoneEv
-ent", 2)
+			tbl6:FireInvoke("gravestoneEvent", 2)
 		end)
 
 		fn27("AutoAttack", 0, function()
@@ -10082,8 +9861,7 @@ ent", 2)
 			end
 
 			if tbl.AutoBerrySafe then
-				if gameData:CheckBerries() or 
-tbl.HopIfNoBerries then
+				if gameData:CheckBerries() or tbl.HopIfNoBerries then
 					tbl6.ActiveFunction = "AutoBerrySafe"
 					return true
 				end
@@ -10357,8 +10135,7 @@ tbl.HopIfNoBerries then
 		fn28("TeleporttoPlayer", function()
 			local nearestPlayer = (tbl.SelectPlayer == "Nearest" or not tbl.SelectPlayer) and gameData:GetNearestPlayer() or v3:FindFirstChild(tbl.SelectPlayer)
 
-			if nearestPlayer and nearestPlayer ~= v18 and nearestPlayer.Character 
-then
+			if nearestPlayer and nearestPlayer ~= v18 and nearestPlayer.Character then
 				local humanoidRootPart3 = nearestPlayer.Character:FindFirstChild("HumanoidRootPart") or nearestPlayer.Character.PrimaryPart
 				local humanoid2 = nearestPlayer.Character:FindFirstChildOfClass("Humanoid")
 
@@ -10382,8 +10159,7 @@ then
 
 			if not pos then
 				if v23 then
-					pos = v23 == "Reef Bandit" or v23 == "Coral Pirate" or v23 == "Sea 
-Chanter" or v23 == "High Disciple" or v23 == "Grand Devotee"
+					pos = v23 == "Reef Bandit" or v23 == "Coral Pirate" or v23 == "Sea Chanter" or v23 == "High Disciple" or v23 == "Grand Devotee"
 				else
 					pos = v23
 				end
@@ -10473,8 +10249,7 @@ Chanter" or v23 == "High Disciple" or v23 == "Grand Devotee"
 				return
 			end
 
-			if tbl.AcceptQuests and not 
-VerifyQuest("Cookie Crafter") then
+			if tbl.AcceptQuests and not VerifyQuest("Cookie Crafter") then
 				return utilities:StartQuest("CakeQuest1", 1, CFrame.new(-2021, 38, -12029))
 			end
 			local enemies2 = utilities:GetEnemies(tbl6.DataList.CakesList)
@@ -10497,8 +10272,7 @@ VerifyQuest("Cookie Crafter") then
 		fn28("AutoTeleportPrehistoric", function()
 			if tbl.AutoTeleportPrehistoric then
 				for _, child in pairs(v2._WorldOrigin.Locations:GetChildren()) do
-					if child.Name == "Prehistoric 
-Island" then
+					if child.Name == "Prehistoric Island" then
 						tweenManager:topos(child.CFrame * CFrame.new(0, 333, 0), true)
 					end
 				end
@@ -10640,8 +10414,7 @@ Island" then
 				local enemies2 = utilities:GetEnemies("Dough King")
 
 				if enemies2 then
-					if 
-v18:GetAttribute("CurrentLocation") ~= "Dimensional Shift" then
+					if v18:GetAttribute("CurrentLocation") ~= "Dimensional Shift" then
 						tweenManager:topos(CFrame.new(-2168, 84, -12397))
 						task.wait(1)
 						return
@@ -10722,8 +10495,7 @@ v18:GetAttribute("CurrentLocation") ~= "Dimensional Shift" then
 				if enemies3 then
 					return subFunction:Attack(enemies3, true)
 				end
-				
-tweenManager:topos(CFrame.new(-16257, 22, 1062))
+				tweenManager:topos(CFrame.new(-16257, 22, 1062))
 			end
 		end, flag3)
 
@@ -10791,8 +10563,7 @@ tweenManager:topos(CFrame.new(-16257, 22, 1062))
 								task.wait(0.1)
 							else
 								tbl6:FireInvoke("TalkTrevor", "1")
-								tbl6:FireInvoke("TalkTrevor", 
-"2")
+								tbl6:FireInvoke("TalkTrevor", "2")
 								tbl6:FireInvoke("TalkTrevor", "3")
 							end
 						end
@@ -10804,8 +10575,7 @@ tweenManager:topos(CFrame.new(-16257, 22, 1062))
 							end
 							utilities:MobsNextSpawn("Don Swan")
 						end
-					elseif 
-tbl6:FireInvoke("ZQuestProgress", "Check") == 0 then
+					elseif tbl6:FireInvoke("ZQuestProgress", "Check") == 0 then
 						if (v18.Character.HumanoidRootPart.Position - v2.Map.IndraIsland.Part.Position).Magnitude > 1000 then
 							tweenManager:topos(CFrame.new(-1926.78772, 12.1678171, 1739.80884, 0.956294656, 0, -0.292404652, 0, 1, 0, 0.292404652, 0, 0.956294656))
 
@@ -10846,8 +10616,7 @@ tbl6:FireInvoke("ZQuestProgress", "Check") == 0 then
 
 			if utilities:CheckMon("rip_indra True Form") or utilities:CheckToolName("Holy Torch") then
 				if not utilities:CheckToolName("Holy Torch") then
-					return 
-tweenManager:topos(CFrame.new(5713, 19, 255))
+					return tweenManager:topos(CFrame.new(5713, 19, 255))
 				end
 				utilities:EquipTool("Holy Torch")
 				local torches = TushitaProgress.Torches or {}
@@ -10933,8 +10702,7 @@ tweenManager:topos(CFrame.new(5713, 19, 255))
 				end
 			end
 
-			if utilities:CheckToolName("Hidden 
-Key") then
+			if utilities:CheckToolName("Hidden Key") then
 				if v18:DistanceFromCharacter(CFrame.new(6571, 299, -6968).Position) > 2 then
 					tweenManager:topos(CFrame.new(6571, 299, -6968))
 				else
@@ -10967,15 +10735,13 @@ Key") then
 								tweenManager:topos(v24.Button.CFrame)
 							end
 						end
-					elseif not v2.Map.Desert.Burn.Part.CanCollide 
-then
+					elseif not v2.Map.Desert.Burn.Part.CanCollide then
 						if tbl6:FireInvoke("ProQuestProgress", "RichSon") ~= 0 and tbl6:FireInvoke("ProQuestProgress", "RichSon") ~= 1 then
 							if not utilities:CheckToolName("Cup") then
 								if (v18.Character.HumanoidRootPart.Position - CFrame.new(1112, 5, 4365).Position).Magnitude < 5 then
 									tweenManager:topos(CFrame.new(1114, 8, 4365))
 									firetouchinterest(v2.Map.Desert.Cup, v18.Character.HumanoidRootPart, 0)
-									firetouchinterest(v2.Map.Desert.Cup, 
-v18.Character.HumanoidRootPart, 1)
+									firetouchinterest(v2.Map.Desert.Cup, v18.Character.HumanoidRootPart, 1)
 									return
 								end
 
@@ -10985,8 +10751,7 @@ v18.Character.HumanoidRootPart, 1)
 
 								if utilities:CheckToolName("Cup") and utilities:CheckToolName("Cup").Handle:FindFirstChild("TouchInterest") then
 									tbl6:FireInvoke("ProQuestProgress", "FillCup", v18.Character:FindFirstChild("Cup"))
-									tbl6:FireInvoke("ProQuestProgress", 
-"SickMan")
+									tbl6:FireInvoke("ProQuestProgress", "SickMan")
 								end
 							end
 						elseif tbl6:FireInvoke("ProQuestProgress", "RichSon") == 0 then
@@ -10996,8 +10761,7 @@ v18.Character.HumanoidRootPart, 1)
 							end
 						elseif tbl6:FireInvoke("ProQuestProgress", "RichSon") == 1 then
 							if not utilities:CheckToolName("Relic") then
-								if (v18.Character.HumanoidRootPart.Position - CFrame.new(-1404, 30, 
-5)).Magnitude > 8 then
+								if (v18.Character.HumanoidRootPart.Position - CFrame.new(-1404, 30, 5)).Magnitude > 8 then
 									tweenManager:topos(CFrame.new(-1404, 30, 5))
 								else
 									tbl6:FireInvoke("ProQuestProgress", "RichSon")
@@ -11032,8 +10796,7 @@ v18.Character.HumanoidRootPart, 1)
 
 		fn28("AutoBartiloQuest", function()
 			if level.Value >= 850 then
-				if 
-tbl6:FireInvoke("BartiloQuestProgress", "Bartilo") == 0 then
+				if tbl6:FireInvoke("BartiloQuestProgress", "Bartilo") == 0 then
 					if VerifyQuest("Swan Pirates") and VerifyQuest("50") and v18.PlayerGui.Main.Quest.Visible then
 						local enemies2 = utilities:GetEnemies("Swan Pirate")
 						if enemies2 then
@@ -11041,8 +10804,7 @@ tbl6:FireInvoke("BartiloQuestProgress", "Bartilo") == 0 then
 						end
 						utilities:MobsNextSpawn("Swan Pirate")
 					elseif (v18.Character.HumanoidRootPart.Position - CFrame.new(-456.28952, 73.0200958, 299.895966).Position).Magnitude > 8 then
-						
-tweenManager:topos(CFrame.new(-456.28952, 73.0200958, 299.895966))
+						tweenManager:topos(CFrame.new(-456.28952, 73.0200958, 299.895966))
 					else
 						tbl6:FireInvoke("StartQuest", "BartiloQuest", 1)
 					end
@@ -11061,8 +10823,7 @@ tweenManager:topos(CFrame.new(-456.28952, 73.0200958, 299.895966))
 					else
 						v18.Character.HumanoidRootPart.CFrame = map.Dressrosa.BartiloPlates[gameData:PlatesBartilo()].CFrame
 						task.wait()
-						firetouchinterest(map.Dressrosa.Bartil
-oPlates[gameData:PlatesBartilo()], v18.Character.HumanoidRootPart, 0)
+						firetouchinterest(map.Dressrosa.BartiloPlates[gameData:PlatesBartilo()], v18.Character.HumanoidRootPart, 0)
 						firetouchinterest(map.Dressrosa.BartiloPlates[gameData:PlatesBartilo()], v18.Character.HumanoidRootPart, 1)
 					end
 				elseif tbl6:FireInvoke("BartiloQuestProgress", "Bartilo") == 3 then
@@ -11086,8 +10847,7 @@ oPlates[gameData:PlatesBartilo()], v18.Character.HumanoidRootPart, 0)
 
 					if IndraTalk == 0 then
 						local tbl17 = {}
-						local cframe = CFrame.new(1002, 
-6, -1354)
+						local cframe = CFrame.new(1002, 6, -1354)
 						local cframe2 = CFrame.new(-4941, 719, -2650)
 						local cframe3 = CFrame.new
 						tbl17[1] = cframe
@@ -11116,8 +10876,7 @@ oPlates[gameData:PlatesBartilo()], v18.Character.HumanoidRootPart, 0)
 
 			if GuitarPuzzleProgress and GuitarPuzzleProgress.Pipes then
 				if not tbl.IgnoreMaterialFarmGuitar then
-					if utilities:CheckInventory("Material", 
-"Ectoplasm") < 250 then
+					if utilities:CheckInventory("Material", "Ectoplasm") < 250 then
 						if not flag2 then
 							tbl6:FireInvoke("TravelDressrosa")
 							return
@@ -11129,8 +10888,7 @@ oPlates[gameData:PlatesBartilo()], v18.Character.HumanoidRootPart, 0)
 						return utilities:MobsNextSpawn("Ship Deckhand")
 					end
 
-					if 
-utilities:CheckInventory("Material", "Dark Fragment") < 1 then
+					if utilities:CheckInventory("Material", "Dark Fragment") < 1 then
 						if not flag2 then
 							tbl6:FireInvoke("TravelDressrosa")
 						else
@@ -11169,8 +10927,7 @@ utilities:CheckInventory("Material", "Dark Fragment") < 1 then
 					if v18:DistanceFromCharacter(Vector3.new(-9680, 6, 6346)) < 5 then
 						tbl6:FireInvoke("soulGuitarBuy", true)
 					else
-						
-tweenManager:topos(CFrame.new(-9680, 6, 6346))
+						tweenManager:topos(CFrame.new(-9680, 6, 6346))
 					end
 
 					return true
@@ -11263,8 +11020,7 @@ tweenManager:topos(CFrame.new(-9680, 6, 6346))
 							Part3 = "Dusty Rose",
 							Part4 = "Storm blue",
 							Part5 = "Really black",
-							Part6 = 
-"Parsley green",
+							Part6 = "Parsley green",
 							Part7 = "Really black",
 							Part8 = "Dusty Rose",
 							Part9 = "Really black",
@@ -11296,8 +11052,7 @@ tweenManager:topos(CFrame.new(-9680, 6, 6346))
 			return true
 		end
 
-		fn28("AutoGetSkullGuitar", fn29, 
-flag3 or flag2)
+		fn28("AutoGetSkullGuitar", fn29, flag3 or flag2)
 		local n3 = 0
 
 		fn28("AutoChest", function()
@@ -11311,8 +11066,7 @@ flag3 or flag2)
 				tweenManager:topos(v22.CFrame * CFrame.new(0, 3, 2))
 				n3 += 1
 				task.wait(0.1)
-			elseif tbl.AutoHopChest or 
-tbl.HopIfNoChest then
+			elseif tbl.AutoHopChest or tbl.HopIfNoChest then
 				if n3 >= (tonumber(tbl.ChestHopCount) or 10) or not v22 then
 					n3 = 0
 					local n4 = tbl and tonumber(tbl.HopDelay) or 10
@@ -11492,8 +11246,7 @@ tbl.HopIfNoChest then
 		end, flag3)
 
 		fn28("AutoStartRaceV2", function()
-			if not 
-data.Race:FindFirstChild("Evolved") then
+			if not data.Race:FindFirstChild("Evolved") then
 				local Alchemist = tbl6:FireInvoke("Alchemist", "1")
 
 				if Alchemist == 0 or Alchemist == 2 then
@@ -11573,8 +11326,7 @@ data.Race:FindFirstChild("Evolved") then
 			elseif Wenlocktoad == 1 then
 				if data.Race.Value == "Mink" then
 					functions.AutoChest.Call()
-				elseif data.Race.Value == "Human" 
-then
+				elseif data.Race.Value == "Human" then
 					if checkv3boss() then
 						local enemies2 = utilities:GetEnemies({ "Diamond", "Orbitus", "Jeremy" })
 						if enemies2 then
@@ -11660,8 +11412,7 @@ then
 
 									if n4 < 500 and n4 > -500 then
 										if not fn23(v23) then
-											local magnitude = (humanoidRootPart3.Position - 
-v18.Character.HumanoidRootPart.Position).Magnitude
+											local magnitude = (humanoidRootPart3.Position - v18.Character.HumanoidRootPart.Position).Magnitude
 
 											if magnitude < huge then
 												huge = magnitude
@@ -11845,8 +11596,7 @@ v18.Character.HumanoidRootPart.Position).Magnitude
 					if child:IsDescendantOf(v2) and child:FindFirstChild("Humanoid") and child.Humanoid.Health > 0 and child:FindFirstChild("HumanoidRootPart") and child.Name ~= "Blank Buddy" and not string.find(string.lower(child.Name), "shadow") then
 						local position3 = child.HumanoidRootPart.Position
 
-						if math.sqrt((position2.X - position3.X) ^ 2 + (position2.Z - 
-position3.Z) ^ 2) < n5 then
+						if math.sqrt((position2.X - position3.X) ^ 2 + (position2.Z - position3.Z) ^ 2) < n5 then
 							table.insert(tbl17, child)
 						end
 					end
@@ -11862,8 +11612,7 @@ position3.Z) ^ 2) < n5 then
 				local dungeonProps = gameData:GetDungeonProps(position2)
 
 				if dungeonProps then
-					local position3 = 
-dungeonProps:GetPivot().Position
+					local position3 = dungeonProps:GetPivot().Position
 
 					if v18:DistanceFromCharacter(position3) > 10 then
 						tweenManager:topos(CFrame.new(position3 + Vector3.new(0, 5, 0)), true)
@@ -12040,8 +11789,7 @@ dungeonProps:GetPivot().Position
 			task.wait(3)
 		end, true, true)
 
-		fn28("AutoOpenColorsTask", 
-function()
+		fn28("AutoOpenColorsTask", function()
 			if v18.Character and v18.Character.PrimaryPart then
 				for _, v22 in next, {
 					{ pos = Vector3.new(-5415, 314, -2212), color = "Pure Red" },
@@ -12105,8 +11853,7 @@ function()
 
 			if proximityPrompt and proximityPrompt.Enabled then
 				if v18:DistanceFromCharacter(activationPrompt.CFrame.Position) <= 50 then
-					
-fireproximityprompt(activationPrompt.ProximityPrompt, math.huge)
+					fireproximityprompt(activationPrompt.ProximityPrompt, math.huge)
 				else
 					tweenManager:topos(activationPrompt.CFrame)
 				end
@@ -12173,8 +11920,7 @@ fireproximityprompt(activationPrompt.ProximityPrompt, math.huge)
 
 								if tool and tool:FindFirstChild("RemoteEvent") then
 									pcall(function()
-										tool.RemoteEvent:FireServer("TAP", 
-position2)
+										tool.RemoteEvent:FireServer("TAP", position2)
 									end)
 								end
 							else
@@ -12200,8 +11946,7 @@ position2)
 			if v18:DistanceFromCharacter(Vector3.new(5867, 1208, 870)) <= 5 then
 				net["RF/InteractDragonQuest"]:InvokeServer({ NPC = "Dojo Trainer", Command = "ClaimQuest" })
 				task.wait(1)
-				net["RF/InteractDragonQuest"]:InvokeServer({ NPC = "Dojo Trainer", Command = 
-"RequestQuest" })
+				net["RF/InteractDragonQuest"]:InvokeServer({ NPC = "Dojo Trainer", Command = "RequestQuest" })
 				task.wait(1)
 			else
 				tweenManager:topos(CFrame.new(5867, 1208, 870))
@@ -12224,8 +11969,7 @@ position2)
 				tweenManager:topos(CFrame.new(5867, 1208, 870))
 			end
 
-			
-functions.AutoTaskEliteHunter.Call()
+			functions.AutoTaskEliteHunter.Call()
 		end, flag3)
 
 		fn28("AutoCollectBones", function()
@@ -12289,8 +12033,7 @@ functions.AutoTaskEliteHunter.Call()
 				return
 			end
 
-			if gameData.CurrentQuest.QuestType == 1 and (gameData.CurrentQuest.Mobs 
-== "Hydra Enforcer" or gameData.CurrentQuest.Mobs == "Venomous Assailant") then
+			if gameData.CurrentQuest.QuestType == 1 and (gameData.CurrentQuest.Mobs == "Hydra Enforcer" or gameData.CurrentQuest.Mobs == "Venomous Assailant") then
 				local enemies2 = utilities:GetEnemies(gameData.CurrentQuest.Mobs)
 				if enemies2 then
 					return subFunction:Attack(enemies2, true)
@@ -12314,8 +12057,7 @@ functions.AutoTaskEliteHunter.Call()
 				if not humanoidRootPart3 then
 					return
 				end
-				local magnitude = 
-(humanoidRootPart3.Position - v22).Magnitude
+				local magnitude = (humanoidRootPart3.Position - v22).Magnitude
 				tweenManager:topos(CFrame.new(v22 + Vector3.new(0, 15, 0)), true)
 				if magnitude > 150 then
 					return
@@ -12416,8 +12158,7 @@ functions.AutoTaskEliteHunter.Call()
 				local children, v23 = mysticIsland:GetChildren()
 
 				for _, v24 in v22, children, v23 do
-					if v24.Name == "Part" and 
-v24:IsA("MeshPart") then
+					if v24.Name == "Part" and v24:IsA("MeshPart") then
 						tweenManager:topos(v24.CFrame)
 					end
 				end
@@ -12430,8 +12171,7 @@ v24:IsA("MeshPart") then
 			end
 
 			if utilities:CheckInventory("Material", "Ectoplasm") < 100 then
-				local enemies2 = utilities:GetEnemies({ "Ship Deckhand", "Ship Engineer", "Ship Steward", "Ship 
-Officer" })
+				local enemies2 = utilities:GetEnemies({ "Ship Deckhand", "Ship Engineer", "Ship Steward", "Ship Officer" })
 				if enemies2 then
 					return subFunction:Attack(enemies2, true)
 				end
@@ -12469,8 +12209,7 @@ Officer" })
 			if flag4 then
 				flag5 = flag4
 			else
-				flag5 = map.CircleIsland and map.CircleIsland:FindFirstChild("RaidS
-ummon") and map.CircleIsland.RaidSummon:FindFirstChild("Button") and map.CircleIsland.RaidSummon.Button:FindFirstChild("Main") and not map.CircleIsland.RaidSummon.Button.Main.CanCollide
+				flag5 = map.CircleIsland and map.CircleIsland:FindFirstChild("RaidSummon") and map.CircleIsland.RaidSummon:FindFirstChild("Button") and map.CircleIsland.RaidSummon.Button:FindFirstChild("Main") and not map.CircleIsland.RaidSummon.Button.Main.CanCollide
 			end
 
 			if flag5 then
@@ -12513,8 +12252,7 @@ ummon") and map.CircleIsland.RaidSummon:FindFirstChild("Button") and map.CircleI
 				fn31("Unlocked")
 				local coreBrain = v18.Backpack:FindFirstChild("Core Brain") or v18.Character and v18.Character:FindFirstChild("Core Brain")
 
-				if coreBrain and coreBrain.Parent 
-== v18.Backpack and v18.Character:FindFirstChildOfClass("Humanoid") then
+				if coreBrain and coreBrain.Parent == v18.Backpack and v18.Character:FindFirstChildOfClass("Humanoid") then
 					v18.Character.Humanoid:EquipTool(coreBrain)
 				end
 
@@ -12535,8 +12273,7 @@ ummon") and map.CircleIsland.RaidSummon:FindFirstChild("Button") and map.CircleI
 					fireclickdetector(map.CircleIsland.RaidSummon.Button.Main.ClickDetector)
 					task.wait(0.5)
 
-					if 
-v18.PlayerGui:FindFirstChild("Notifications") then
+					if v18.PlayerGui:FindFirstChild("Notifications") then
 						for _, child in ipairs(v18.PlayerGui.Notifications:GetChildren()) do
 							if child:IsA("TextLabel") and child.Text and child.Text ~= "" then
 								local v23 = string.lower(child.Text)
@@ -12561,8 +12298,7 @@ v18.PlayerGui:FindFirstChild("Notifications") then
 					if child:IsA("TextLabel") and child.Text and child.Text ~= "" then
 						local v23 = string.lower(child.Text)
 
-						if v23:find("core brain") or 
-v23:find("supply a <core brain>") or v23:find("has been processed") then
+						if v23:find("core brain") or v23:find("supply a <core brain>") or v23:find("has been processed") then
 							fn31("Unlocked")
 							result = "Unlocked"
 						end
@@ -12572,8 +12308,7 @@ v23:find("supply a <core brain>") or v23:find("has been processed") then
 
 			local secretLabDoors = map.CircleIsland and map.CircleIsland:FindFirstChild("SecretLabDoors")
 
-			if not (result == "Unlocked" or secretLabDoors and secretLabDoors:FindFirstChild("colormodel") and secretLabDoors.colormodel.Color.G > secretLabDoors.colormodel.Color.R) 
-then
+			if not (result == "Unlocked" or secretLabDoors and secretLabDoors:FindFirstChild("colormodel") and secretLabDoors.colormodel.Color.G > secretLabDoors.colormodel.Color.R) then
 				if not utilities:CheckToolName("Fist of Darkness") then
 					functions.AutoChest.Call()
 				else
@@ -12601,8 +12336,7 @@ then
 				local microchip = v18.Backpack:FindFirstChild("Microchip") or v18.Character and v18.Character:FindFirstChild("Microchip")
 
 				if microchip and microchip.Parent == v18.Backpack and v18.Character:FindFirstChildOfClass("Humanoid") then
-					
-v18.Character.Humanoid:EquipTool(microchip)
+					v18.Character.Humanoid:EquipTool(microchip)
 				end
 
 				tweenManager:topos(CFrame.new(Vector3.new(-5544, 229, -5938)))
@@ -12637,8 +12371,7 @@ v18.Character.Humanoid:EquipTool(microchip)
 			elseif not utilities:CheckMon("Order") and utilities:CheckToolName("Microchip") then
 				tweenManager:topos(CFrame.new(Vector3.new(-5544, 229, -5938)))
 
-				if (humanoidRootPart.Position - 
-Vector3.new(-5544, 229, -5938)).Magnitude <= 5 then
+				if (humanoidRootPart.Position - Vector3.new(-5544, 229, -5938)).Magnitude <= 5 then
 					fireclickdetector(map.CircleIsland.RaidSummon.Button.Main.ClickDetector)
 				end
 			elseif not tbl6:FireInvoke("BlackbeardReward", "Microchip", "1") then
@@ -12650,8 +12383,7 @@ Vector3.new(-5544, 229, -5938)).Magnitude <= 5 then
 			local v22 = melees[tbl.SelectMelee]
 
 			if v22 then
-				local v23 = workspace:FindFirstChild(v22.npc, 
-true) or game:GetService("ReplicatedStorage").NPCs:FindFirstChild(v22.npc, true)
+				local v23 = workspace:FindFirstChild(v22.npc, true) or game:GetService("ReplicatedStorage").NPCs:FindFirstChild(v22.npc, true)
 				local character2 = v18.Character
 				character2 = character2 and character2:FindFirstChild("HumanoidRootPart")
 
@@ -12660,8 +12392,7 @@ true) or game:GetService("ReplicatedStorage").NPCs:FindFirstChild(v22.npc, true)
 
 					if humanoidRootPart3 then
 						if (character2.Position - humanoidRootPart3.Position).Magnitude > 10 then
-							
-tweenManager:topos(humanoidRootPart3.CFrame * CFrame.new(0, 0, -5))
+							tweenManager:topos(humanoidRootPart3.CFrame * CFrame.new(0, 0, -5))
 							task.wait(0.5)
 						elseif typeof(v22.remote[1]) == "table" then
 							for k in next, v22.remote, nil do
@@ -12691,8 +12422,7 @@ tweenManager:topos(humanoidRootPart3.CFrame * CFrame.new(0, 0, -5))
 
 			if tbl.AutoCraftBait and tbl.SelectedBait then
 				local ok, result = pcall(function()
-					return 
-Net:RemoteFunction("GetAllItemValues"):InvokeServer()
+					return Net:RemoteFunction("GetAllItemValues"):InvokeServer()
 				end)
 
 				ok = ok and result
@@ -12763,8 +12493,7 @@ Net:RemoteFunction("GetAllItemValues"):InvokeServer()
 			end
 			local v22 = GetWaterHeightAtLocation(humanoidRootPart3.Position)
 			local Config = require(v4.FishReplicated.FishingClient.Config)
-			local maxLaunchDistance = Config and Config.Rod and 
-Config.Rod.MaxLaunchDistance or 150
+			local maxLaunchDistance = Config and Config.Rod and Config.Rod.MaxLaunchDistance or 150
 			local lookVector = humanoidRootPart3.CFrame.LookVector
 			local v23, v24 = v2:FindPartOnRayWithIgnoreList(Ray.new(character2:FindFirstChild("Head") and character2.Head.Position or humanoidRootPart3.Position + Vector3.new(0, 2, 0), lookVector * maxLaunchDistance * 0.99751243781094523), { character2, v2.Characters, v2.Enemies })
 			local v25, v26 = v2:FindPartOnRayWithIgnoreList(Ray.new((v24 or humanoidRootPart3.Position + lookVector * 40) + Vector3.new(0, 3, 0), Vector3.new(0, -500, 0)), { character2, v2.Characters, v2.Enemies })
@@ -12776,8 +12505,7 @@ Config.Rod.MaxLaunchDistance or 150
 			local attribute2 = v27:GetAttribute("ServerState")
 			local attribute3 = v27:GetAttribute("State")
 			local fishingReeling = v18.PlayerGui:FindFirstChild("Fishing_Reeling")
-			local flag4 = attribute2 == "Biting" or 
-attribute3 == "Biting"
+			local flag4 = attribute2 == "Biting" or attribute3 == "Biting"
 
 			if fishingReeling and fishingReeling.Enabled then
 				local minigame = fishingReeling:FindFirstChild("Minigame")
@@ -12787,8 +12515,7 @@ attribute3 == "Biting"
 				minigame = minigame and minigame:FindFirstChild("Treasure")
 				fish = tbl.AutoGetChest and minigame and minigame.Visible and minigame or fish
 
-				if reelZone and fish and fish.Visible 
-then
+				if reelZone and fish and fish.Visible then
 					local n6 = fish.Position.X.Scale + fish.Size.X.Scale * 0.5 - reelZone.Position.X.Scale + reelZone.Size.X.Scale * 0.5
 
 					if n6 > 0.03 then
@@ -12825,8 +12552,7 @@ then
 				v8:SendMouseButtonEvent(0, 0, 0, false, game, 1)
 				task.wait(0.15)
 			elseif attribute3 == "ReeledIn" or attribute2 == "ReeledIn" or not attribute2 or attribute2 == "Waiting" then
-				v8:SendMouseButtonEvent(0, 0, 0, 
-true, game, 1)
+				v8:SendMouseButtonEvent(0, 0, 0, true, game, 1)
 				local now3 = tick()
 
 				while true do
@@ -12877,8 +12603,7 @@ true, game, 1)
 
 		fn28("AutoMasterySwords", function()
 			local ok, result = pcall(function()
-				return Net:RemoteFunction("GetAllItemValues
-"):InvokeServer()
+				return Net:RemoteFunction("GetAllItemValues"):InvokeServer()
 			end)
 
 			if not ok or not result then
@@ -12969,8 +12694,7 @@ true, game, 1)
 					tbl6:FireInvoke("LoadItem", "Yama")
 				end
 
-				local cursed = map:FindFirstChild("Turtle") and 
-map.Turtle:FindFirstChild("Cursed")
+				local cursed = map:FindFirstChild("Turtle") and map.Turtle:FindFirstChild("Cursed")
 				local pedestal2 = cursed and cursed:FindFirstChild("Pedestal2")
 
 				if pedestal2 then
@@ -13055,8 +12779,7 @@ map.Turtle:FindFirstChild("Cursed")
 				local hellDimension2 = map:FindFirstChild("HellDimension")
 
 				if hellDimension and v18:DistanceFromCharacter(hellDimension.Position) <= 1000 or hellDimension2 and hellDimension2:FindFirstChild("Exit") and v18:DistanceFromCharacter(hellDimension2.Exit.Position) <= 1000 then
-					if hellDimension2 and hellDimension2:FindFirstChild("Exit") 
-and hellDimension2.Exit.BrickColor == BrickColor.new("Olivine") then
+					if hellDimension2 and hellDimension2:FindFirstChild("Exit") and hellDimension2.Exit.BrickColor == BrickColor.new("Olivine") then
 						if v18:DistanceFromCharacter(hellDimension2.Exit.Position) <= 25 then
 							pcall(function()
 								firetouchinterest(humanoidRootPart, hellDimension2.Exit, 0)
@@ -13101,8 +12824,7 @@ and hellDimension2.Exit.BrickColor == BrickColor.new("Olivine") then
 						tweenManager:topos(enemies2.HumanoidRootPart.CFrame * CFrame.new(0, 0, 3))
 					end
 				else
-					local Bones, v23, v24, v25 = 
-tbl6:FireInvoke("Bones", "Check")
+					local Bones, v23, v24, v25 = tbl6:FireInvoke("Bones", "Check")
 
 					if v25 ~= nil and v25 ~= "00:00" then
 					end
@@ -13112,8 +12834,7 @@ tbl6:FireInvoke("Bones", "Check")
 							utilities:EquipTool("Hallow Essence")
 							tweenManager:topos(CFrame.new(-8932, 142, 6063))
 						elseif v18:DistanceFromCharacter(Vector3.new(-8934, 142, 6036)) <= 50 then
-							tbl6:FireInvoke("Bones", "Buy", 
-1, 1)
+							tbl6:FireInvoke("Bones", "Buy", 1, 1)
 						else
 							tweenManager:topos(CFrame.new(-8934, 142, 6036))
 						end
@@ -13245,8 +12966,7 @@ tbl6:FireInvoke("Bones", "Check")
 				local heavenlyDimension = worldOrigin.Locations:FindFirstChild("Heavenly Dimension")
 				local heavenlyDimension2 = map:FindFirstChild("HeavenlyDimension")
 
-				if heavenlyDimension and v18:DistanceFromCharacter(heavenlyDimension.Position) <= 1000 or heavenlyDimension2 and heavenlyDimension2:FindFirstChild("Exit") and 
-v18:DistanceFromCharacter(heavenlyDimension2.Exit.Position) <= 1000 then
+				if heavenlyDimension and v18:DistanceFromCharacter(heavenlyDimension.Position) <= 1000 or heavenlyDimension2 and heavenlyDimension2:FindFirstChild("Exit") and v18:DistanceFromCharacter(heavenlyDimension2.Exit.Position) <= 1000 then
 					if heavenlyDimension2 and heavenlyDimension2:FindFirstChild("Exit") and heavenlyDimension2.Exit.BrickColor == BrickColor.new("Cloudy grey") then
 						if v18:DistanceFromCharacter(heavenlyDimension2.Exit.Position) <= 25 then
 							pcall(function()
@@ -13301,8 +13021,7 @@ v18:DistanceFromCharacter(heavenlyDimension2.Exit.Position) <= 1000 then
 				if cursed then
 					if v18:DistanceFromCharacter(cursed.Position) <= 12 then
 						if cursed:FindFirstChild("ProximityPrompt") and cursed.ProximityPrompt.Enabled then
-							
-fireproximityprompt(cursed.ProximityPrompt, math.huge)
+							fireproximityprompt(cursed.ProximityPrompt, math.huge)
 						end
 
 						tbl6:FireInvoke("CDKQuest", "StartTrial", "Good")
@@ -13349,8 +13068,7 @@ fireproximityprompt(cursed.ProximityPrompt, math.huge)
 		local cframe5 = CFrame.new(-11892, 931, -8761)
 
 		fn28("GetRainbowHaki", function()
-			for _, v22 in ipairs({ "Stone", "Hydra 
-Leader", "Kilo Admiral", "Captain Elephant", "Beautiful Pirate" }) do
+			for _, v22 in ipairs({ "Stone", "Hydra Leader", "Kilo Admiral", "Captain Elephant", "Beautiful Pirate" }) do
 				if VerifyQuest(v22) then
 					local enemies2 = utilities:GetEnemies(v22)
 					if enemies2 then
@@ -13444,8 +13162,7 @@ Leader", "Kilo Admiral", "Captain Elephant", "Beautiful Pirate" }) do
 						tweenManager:topos(cframe6, true)
 						local flag4 = false
 
-						for _, child in pairs(map.MysticIsland:GetChildren()) 
-do
+						for _, child in pairs(map.MysticIsland:GetChildren()) do
 							if child.Name == "Part" and child:IsA("MeshPart") and child.Transparency == 0 then
 								flag4 = child
 							end
@@ -13491,8 +13208,7 @@ do
 							task.wait()
 						end
 					end
-				elseif not utilities:CheckToolName("Pineapple") 
-then
+				elseif not utilities:CheckToolName("Pineapple") then
 					for _, child in pairs(v2:GetChildren()) do
 						if child.Name == "Pineapple" then
 							tweenManager:topos(CFrame.new(child.Handle.Position))
@@ -13501,8 +13217,7 @@ then
 				end
 
 				if utilities:CheckToolName("Banana") and utilities:CheckToolName("Apple") and utilities:CheckToolName("Pineapple") then
-					tweenManager:topos(CFrame.new(-124
-45, 332, -7673))
+					tweenManager:topos(CFrame.new(-12445, 332, -7673))
 					tbl6:FireInvoke("CitizenQuestProgress", "Citizen")
 				end
 			end
@@ -13556,8 +13271,7 @@ then
 		end, flag2)
 
 		fn28("AutoSharkmanKarate", function()
-			if 
-utilities:CheckToolName("Sharkman Karate") then
+			if utilities:CheckToolName("Sharkman Karate") then
 				return
 			end
 			local v22 = utilities:CheckToolName("Fishman Karate")
@@ -13664,8 +13378,7 @@ utilities:CheckToolName("Sharkman Karate") then
 						if child:FindFirstChild("Humanoid") and child:FindFirstChild("HumanoidRootPart") and child.Humanoid.Health > 0 then
 							while true do
 								task.wait()
-								local tool = v18.Character and 
-v18.Character:FindFirstChildOfClass("Tool")
+								local tool = v18.Character and v18.Character:FindFirstChildOfClass("Tool")
 								local n10 = tool and tool.ToolTip == "Blox Fruit" and tool.Name ~= "Ice-Ice" and tool.Name ~= "Light-Light" and 16 or 40
 								task.wait()
 								utilities:AutoHaki()
@@ -13726,8 +13439,7 @@ v18.Character:FindFirstChildOfClass("Tool")
 					local handle = child:FindFirstChild("Handle") or child:FindFirstChildWhichIsA("BasePart")
 
 					if handle then
-						local magnitude = humanoidRootPart and (handle.Position - 
-humanoidRootPart.Position).Magnitude or 0
+						local magnitude = humanoidRootPart and (handle.Position - humanoidRootPart.Position).Magnitude or 0
 
 						if magnitude < huge then
 							huge = magnitude
@@ -13759,8 +13471,7 @@ humanoidRootPart.Position).Magnitude or 0
 					local attribute2 = parent:GetAttribute("CFrame") or parent:IsA("Model") and parent:GetPivot()
 
 					for k, v26 in pairs(v25:GetAttributes()) do
-						if type(v26) == "string" and #v26 
-> 0 and k:sub(1, 12) == "_BerryCFrame" then
+						if type(v26) == "string" and #v26 > 0 and k:sub(1, 12) == "_BerryCFrame" then
 							local attribute3 = parent:GetAttribute(k)
 							local v27 = attribute2 and attribute3 and attribute2:ToWorldSpace(attribute3)
 
@@ -13788,8 +13499,7 @@ humanoidRootPart.Position).Magnitude or 0
 						local rfClaimBerry = net:FindFirstChild("RF/ClaimBerry")
 
 						if rfClaimBerry then
-							
-rfClaimBerry:InvokeServer(v22.Name, v23)
+							rfClaimBerry:InvokeServer(v22.Name, v23)
 						end
 					end)
 				end
@@ -13883,8 +13593,7 @@ rfClaimBerry:InvokeServer(v22.Name, v23)
 						if tbl6:IsReady(child) then
 							for _, seaEventTarget in ipairs(seaEventTargets) do
 								if seaEventTarget ~= "SeaBeast" and (string.find(child.Name, seaEventTarget) or seaEventTarget == "FishBoat" and child.Name:find("FishBoat")) then
-									local humanoidRootPart3 = 
-child:FindFirstChild("HumanoidRootPart") or child:FindFirstChild("Engine") or child:FindFirstChildWhichIsA("BasePart")
+									local humanoidRootPart3 = child:FindFirstChild("HumanoidRootPart") or child:FindFirstChild("Engine") or child:FindFirstChildWhichIsA("BasePart")
 
 									if humanoidRootPart3 and v18:DistanceFromCharacter(humanoidRootPart3.Position) <= 1500 then
 										v22 = child
@@ -13931,8 +13640,7 @@ child:FindFirstChild("HumanoidRootPart") or child:FindFirstChild("Engine") or ch
 					local humanoidRootPart3 = v22:FindFirstChild("HumanoidRootPart") or v22:FindFirstChildWhichIsA("BasePart")
 
 					if humanoidRootPart3 then
-						local waterBasePlane = workspace.Map:FindFirstChild("Water
-Base-Plane")
+						local waterBasePlane = workspace.Map:FindFirstChild("WaterBase-Plane")
 						waterBasePlane = waterBasePlane and waterBasePlane.Position.Y or 0
 						local dodgefSeabeast = tbl.DodgefSeabeast and gameData:DodgeSeabeast()
 						local n10 = dodgefSeabeast and 400 or 250
@@ -13951,8 +13659,7 @@ Base-Plane")
 						end
 					end
 				elseif str5 == "PirateBrigade" or str5 == "Pirate Grand Brigade" or str5 == "Ghost Ship" or str5 == "FishBoat" or v22:FindFirstChild("Engine") then
-					local health = 
-v22:FindFirstChild("Health")
+					local health = v22:FindFirstChild("Health")
 					local humanoid2 = v22:FindFirstChildOfClass("Humanoid") or v22:FindFirstChild("Humanoid")
 
 					if health then
@@ -13981,8 +13688,7 @@ v22:FindFirstChild("Health")
 						flag5 = humanoid2
 					end
 
-					local flag6 = flag5 or v22:GetAttribute("Dead") == true or 
-v22:GetAttribute("Sunk") == true
+					local flag6 = flag5 or v22:GetAttribute("Dead") == true or v22:GetAttribute("Sunk") == true
 					local engine = v22:FindFirstChild("Engine") or v22.PrimaryPart or v22:FindFirstChildWhichIsA("BasePart")
 
 					if engine and engine.Position.Y < -15 then
@@ -14052,8 +13758,7 @@ v22:GetAttribute("Sunk") == true
 		end, flag3)
 
 		fn28("AutoFindKitsuneIsland", function()
-			if 
-map:FindFirstChild("KitsuneIsland") or worldOrigin.Locations:FindFirstChild("Kitsune Island") then
+			if map:FindFirstChild("KitsuneIsland") or worldOrigin.Locations:FindFirstChild("Kitsune Island") then
 				tweenManager:StopBoatTween()
 
 				if humanoid.Sit then
@@ -14065,8 +13770,7 @@ map:FindFirstChild("KitsuneIsland") or worldOrigin.Locations:FindFirstChild("Kit
 		end, flag3)
 
 		fn28("AutoFindPrehistoricIsland", function()
-			if map:FindFirstChild("PrehistoricIsland") or 
-worldOrigin.Locations:FindFirstChild("Prehistoric Island") then
+			if map:FindFirstChild("PrehistoricIsland") or worldOrigin.Locations:FindFirstChild("Prehistoric Island") then
 				tweenManager:StopBoatTween()
 
 				if humanoid.Sit then
@@ -14080,8 +13784,7 @@ worldOrigin.Locations:FindFirstChild("Prehistoric Island") then
 		end, flag3)
 
 		fn28("CollectAzure", function()
-			local emberTemplate = 
-v2:FindFirstChild("EmberTemplate")
+			local emberTemplate = v2:FindFirstChild("EmberTemplate")
 
 			if emberTemplate and emberTemplate:FindFirstChild("Part") then
 				tweenManager:topos(emberTemplate.Part.CFrame)
@@ -14138,8 +13841,7 @@ v2:FindFirstChild("EmberTemplate")
 					end
 				elseif value == "Fishman" and map:FindFirstChild("FishmanTrial") then
 					if (v18.Character.HumanoidRootPart.Position - map.FishmanTrial:GetPivot().Position).Magnitude < 1000 then
-						local trialOfWater = worldOrigin.Locations:FindFirstChild("
-Trial of Water")
+						local trialOfWater = worldOrigin.Locations:FindFirstChild("Trial of Water")
 
 						if trialOfWater then
 							local v22 = next
@@ -14247,8 +13949,7 @@ Trial of Water")
 
 					for _, v26 in v24, children, v25 do
 						if v26 and v26.Parent and string.find(v26.Name, v23) then
-							local humanoidRootPart3 = 
-v26:FindFirstChild("HumanoidRootPart") or v26:FindFirstChildWhichIsA("BasePart")
+							local humanoidRootPart3 = v26:FindFirstChild("HumanoidRootPart") or v26:FindFirstChildWhichIsA("BasePart")
 							if humanoidRootPart3 and v18:DistanceFromCharacter(humanoidRootPart3.Position) <= 1500 then
 								flag4 = true
 								break
@@ -14273,8 +13974,7 @@ v26:FindFirstChild("HumanoidRootPart") or v26:FindFirstChildWhichIsA("BasePart")
 					tweenManager:topos(vehicleSeat.CFrame * CFrame.new(0, 1.5, 0))
 					task.wait(0.3)
 				end
-			elseif map:FindFirstChild("LeviathanGate") 
-or worldOrigin.Locations:FindFirstChild("Frozen Dimension") then
+			elseif map:FindFirstChild("LeviathanGate") or worldOrigin.Locations:FindFirstChild("Frozen Dimension") then
 				tweenManager:StopBoatTween()
 
 				if humanoid.Sit then
@@ -14289,8 +13989,7 @@ or worldOrigin.Locations:FindFirstChild("Frozen Dimension") then
 
 		fn28("AutoSailbacktoTiki", function()
 			local v22 = GetSelectedBoat()
-			local humanoid2 = character and 
-character:FindFirstChildOfClass("Humanoid")
+			local humanoid2 = character and character:FindFirstChildOfClass("Humanoid")
 
 			if v22 and not humanoid2.Sit then
 				tweenManager:StopBoatTween()
@@ -14310,8 +14009,7 @@ character:FindFirstChildOfClass("Humanoid")
 			topHUDList = topHUDList and topHUDList:FindFirstChild("RaidTimer")
 
 			if topHUDList and topHUDList.Visible then
-				local dracoTrial = 
-map:FindFirstChild("DracoTrial") or v2:FindFirstChild("DracoTrial", true)
+				local dracoTrial = map:FindFirstChild("DracoTrial") or v2:FindFirstChild("DracoTrial", true)
 				if not dracoTrial then
 					return
 				end
@@ -14345,8 +14043,7 @@ map:FindFirstChild("DracoTrial") or v2:FindFirstChild("DracoTrial", true)
 				local doorTouch
 
 				if trialDoor then
-					doorTouch = trialDoor:FindFirstChild("DoorTouch", 
-true) or trialDoor:FindFirstChildWhichIsA("BasePart", true)
+					doorTouch = trialDoor:FindFirstChild("DoorTouch", true) or trialDoor:FindFirstChildWhichIsA("BasePart", true)
 				else
 					doorTouch = trialDoor
 				end
@@ -14371,8 +14068,7 @@ true) or trialDoor:FindFirstChildWhichIsA("BasePart", true)
 			end
 
 			if trialTeleport and trialTeleport:IsA("Part") then
-				
-tweenManager:topos(CFrame.new(trialTeleport:GetPivot().Position + Vector3.zero), true)
+				tweenManager:topos(CFrame.new(trialTeleport:GetPivot().Position + Vector3.zero), true)
 			end
 		end, flag3)
 
@@ -14457,8 +14153,7 @@ tweenManager:topos(CFrame.new(trialTeleport:GetPivot().Position + Vector3.zero),
 		tbl6:SendNotify("Quantum (INFO)", "DevAurora Code -  https://discord.gg/9dAFZsxKPc", 8)
 
 		pcall(function()
-			loadstring(game:HttpGet("https://raw
-.githubusercontent.com/AteneaNyx/DevAuroraCode/refs/heads/main/WeeboDevAurora.lua"))()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/AteneaNyx/DevAuroraCode/refs/heads/main/WeeboDevAurora.lua"))()
 		end)
 	end)
 
